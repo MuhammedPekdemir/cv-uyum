@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniz Arslan — Özgeçmiş</title>
+<style>
+  :root {
+    --ana: #0f5257;       /* koyu petrol */
+    --ikincil: #f2994a;   /* turuncu vurgu */
+    --zemin: #f6f3ee;     /* sağ sütun zemini */
+    --yazi: #1e1e1e;
+    --soluk: #5f6368;
+  }
+  /* Baskı: sayfa kenarsız; iç boşluklar her sayfada tekrarlanır (box-decoration-break) */
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html { background: #e4e1dc; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: var(--yazi);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sayfa {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    background: #fff;
+    box-shadow: 0 1px 10px rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Başlık bandı */
+  header {
+    background: var(--ana);
+    color: #fff;
+    padding: 14mm 14mm 10mm;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute; left: 14mm; bottom: 0;
+    width: 28mm; height: 2.2mm;
+    background: var(--ikincil);
+  }
+  h1 { margin: 0; font-size: 28pt; line-height: 1.05; letter-spacing: .01em; }
+  .unvan { margin: 2mm 0 4mm; font-size: 12.5pt; color: var(--ikincil); font-weight: bold; }
+  .iletisim { font-size: 9.3pt; opacity: .92; }
+  .iletisim span { display: inline-block; margin-right: 5mm; }
+
+  /* Özet şeridi */
+  .ozet { padding: 7mm 14mm 0; font-size: 10.5pt; color: #333; }
+
+  /* Gövde */
+  .govde {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 62mm;
+    gap: 0 8mm;
+    padding: 7mm 14mm 12mm;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .sag { background: var(--zemin); padding: 6mm 6mm; border-radius: 3mm; align-self: start; }
+  section { margin-bottom: 6mm; }
+  section:last-child { margin-bottom: 0; }
+  h2 {
+    margin: 0 0 3mm;
+    font-size: 11.5pt;
+    color: var(--ana);
+    letter-spacing: .04em;
+    display: flex; align-items: center; gap: 2.5mm;
+  }
+  h2::before { content: ""; width: 3.5mm; height: 3.5mm; border-radius: 50%; background: var(--ikincil); flex-shrink: 0; }
+  p { margin: 0; }
+
+  .kayit { margin-bottom: 4mm; padding-left: 3.5mm; border-left: 1.5px solid #e2ddd5; break-inside: avoid; }
+  .kayit:last-child { margin-bottom: 0; }
+  .baslik { font-weight: bold; font-size: 10.5pt; }
+  .tarih { font-size: 8.8pt; color: var(--ana); font-weight: bold; letter-spacing: .03em; }
+  .alt { color: var(--soluk); }
+  ul { margin: 1.2mm 0 0; padding-left: 4.2mm; }
+  li { margin-bottom: .8mm; }
+  li::marker { color: var(--ikincil); }
+
+  .sag p { margin-bottom: 2mm; font-size: 9.5pt; }
+  .sag .ad { display: block; font-weight: bold; color: var(--ana); }
+
+  @media print {
+    html { background: none; }
+    .sayfa { margin: 0; min-height: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sayfa">
+
+  <header>
+    <h1>Deniz Arslan</h1>
+    <p class="unvan">Full-Stack Yazılım Geliştirici</p>
+    <p class="iletisim">
+      <span>İstanbul</span><span>0555 000 00 00</span><span>deniz.arslan@example.com</span><span>linkedin.com/in/denizarslan</span><span>github.com/denizarslan</span>
+    </p>
+  </header>
+
+
+  <div class="ozet"><p>5 yıllık deneyime sahip full-stack yazılım geliştirici. React, TypeScript ve Node.js ile e-ticaret ve lojistik alanlarında yüksek trafikli web uygulamaları geliştirdi. Sayfa yüklenme süresini yarıya indiren performans çalışmalarına ve 6 kişilik bir ekibin kod inceleme sürecinin kurulmasına öncülük etti.</p></div>
+  
+  <div class="govde">
+    <main>
+
+      <section>
+        <h2>İş Deneyimi</h2>
+        
+        <div class="kayit">
+          <div class="tarih">Şub 2023 – Günümüz</div>
+          <div class="baslik">Kıdemli Yazılım Geliştirici</div>
+          <div class="alt">Kuzey Lojistik Teknolojileri · İstanbul</div>
+          <ul>
+            <li>Sevkiyat takip panelini React ve TypeScript ile yeniden yazarak sayfa yüklenme süresini 4,2 saniyeden 1,9 saniyeye indirdim.</li><li>Node.js tabanlı rota planlama servisini geliştirdim; günlük 35.000&#x27;den fazla sevkiyatın planlanmasında kullanılıyor.</li><li>6 kişilik ekipte kod inceleme ve otomatik test sürecini kurdum; canlıya çıkan hata sayısı çeyreklik bazda %40 azaldı.</li><li>2 yeni geliştiricinin işe alışma sürecinde mentorluk yaptım.</li>
+          </ul>
+        </div>
+        
+        <div class="kayit">
+          <div class="tarih">Haz 2020 – Oca 2023</div>
+          <div class="baslik">Yazılım Geliştirici</div>
+          <div class="alt">Pazaryeri A.Ş. · İstanbul</div>
+          <ul>
+            <li>Satıcı panelinin ürün yükleme modülünü geliştirdim; toplu yükleme ile satıcıların ürün girişi süresi ortalama %60 kısaldı.</li><li>Ödeme sayfasında A/B testleri yürüterek sepet terk oranını %8 azalttım.</li><li>PostgreSQL sorgularını optimize ederek raporlama ekranlarının yanıt süresini yarıya indirdim.</li>
+          </ul>
+        </div>
+        
+      </section>
+      
+
+      <section>
+        <h2>Projeler</h2>
+        
+        <div class="kayit">
+          <div class="tarih">2022</div>
+          <div class="baslik">Açık Kaynak Form Kütüphanesi</div>
+          <div class="alt">TypeScript · React · 1.200+ GitHub yıldızı</div>
+          <ul>
+            <li>React için şema tabanlı form doğrulama kütüphanesi geliştirdim ve 14 katkıcıyla birlikte sürdürüyorum.</li>
+          </ul>
+        </div>
+        
+      </section>
+      
+
+      <section>
+        <h2>Eğitim</h2>
+        
+        <div class="kayit">
+          <div class="tarih">2016 – 2020</div>
+          <div class="baslik">Bilgisayar Mühendisliği (Lisans)</div>
+          <div class="alt">Yıldız Teknik Üniversitesi</div>
+          <div class="alt">GNO: 3.21</div>
+        </div>
+        
+      </section>
+          </main>
+
+    <aside class="sag">
+
+      <section>
+        <h2>Yetenekler</h2>
+        <p><span class="ad">Frontend</span>React, TypeScript, Next.js, HTML/CSS, Jest</p><p><span class="ad">Backend</span>Node.js, Express, PostgreSQL, Redis, REST, GraphQL</p><p><span class="ad">Araçlar</span>Git, Docker, GitHub Actions, AWS (EC2, S3)</p>
+      </section>
+      
+
+      <section>
+        <h2>Diller</h2>
+        <p><span class="ad">Türkçe</span>Ana dil</p><p><span class="ad">İngilizce</span>İleri (C1), IELTS 7.0</p>
+      </section>
+      
+
+      <section>
+        <h2>Sertifikalar</h2>
+        <p><span class="ad">AWS Certified Developer – Associate</span>Amazon Web Services · 2023</p>
+      </section>
+      
+
+      <section>
+        <h2>Diğer</h2>
+        <p><span class="ad">Ehliyet</span>B sınıfı</p>
+      </section>
+          </aside>
+  </div>
+
+</div>
+</body>
+</html>

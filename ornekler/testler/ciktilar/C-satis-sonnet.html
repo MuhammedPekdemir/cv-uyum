@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehmet Kaya - Satış Uzmanı</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f2f2f2;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 300;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #222;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm;
+    background: #fff;
+  }
+  header { margin-bottom: 9mm; }
+  h1 {
+    margin: 0;
+    font-size: 24pt;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+  .title {
+    margin: 1mm 0 2mm;
+    font-size: 12pt;
+    color: #555;
+  }
+  .contact { font-size: 10pt; color: #444; }
+  .contact span + span::before { content: "  |  "; color: #aaa; }
+  section { margin-bottom: 7mm; }
+  h2 {
+    margin: 0 0 3mm;
+    font-size: 9.5pt;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  p { margin: 0; }
+  .job { margin-bottom: 5mm; break-inside: avoid; }
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8mm;
+  }
+  .job-title { font-weight: 600; font-size: 11pt; }
+  .job-date { font-size: 10pt; color: #666; white-space: nowrap; }
+  .company { color: #555; margin-bottom: 1.5mm; }
+  ul { margin: 0; padding-left: 4.5mm; }
+  li { margin-bottom: 1mm; }
+  .row { display: flex; gap: 6mm; margin-bottom: 1mm; }
+  .row .label { width: 38mm; font-weight: 600; flex-shrink: 0; }
+  @media print {
+    body { background: #fff; }
+    .page { width: auto; min-height: auto; margin: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Mehmet Kaya</h1>
+    <div class="title">Satış Uzmanı</div>
+    <div class="contact">
+      <span>Ankara</span><span>0532 000 00 00</span><span>mehmet.kaya.ornek@example.com</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Profesyonel Özet</h2>
+    <p>Gıda dağıtımı ve elektronik perakendesinde 8 yılı aşkın satış deneyimine sahip satış uzmanı. Bölge satışı, yeni müşteri kazanımı ve tahsilat takibinde deneyimli; Ankara, Kırıkkale ve Kırşehir'deki marketlere yönelik portföyü yönetti. 2022 yılında sorumlu olduğu bölgenin satışlarında %18 artış sağladı.</p>
+  </section>
+
+  <section>
+    <h2>İş Deneyimi</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Bölge Satış Uzmanı</span>
+        <span class="job-date">Oca 2021 – Günümüz</span>
+      </div>
+      <div class="company">Anadolu Gıda Dağıtım A.Ş.</div>
+      <ul>
+        <li>2022 yılında sorumlu olduğum bölgenin satışlarında %18 artış sağladım.</li>
+        <li>Ankara, Kırıkkale ve Kırşehir'deki marketlere yönelik satış faaliyetlerini yürüttüm.</li>
+        <li>Yeni müşteri kazanımı çalışmaları yürüttüm.</li>
+        <li>Müşteri ziyaretlerini, sipariş alımını ve tahsilat takibini yönettim.</li>
+        <li>Yeni katılan 2 satış temsilcisine eğitim verdim.</li>
+        <li>Müşteri bilgilerini Müşteri İlişkileri Yönetimi (CRM) sistemine kaydettim.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Satış Temsilcisi</span>
+        <span class="job-date">Mar 2018 – Ara 2020</span>
+      </div>
+      <div class="company">Mavi Elektronik</div>
+      <ul>
+        <li>3 kez "Ayın Satış Temsilcisi" seçildim.</li>
+        <li>Mağazada müşterilere ürün tanıtımı yaparak satış gerçekleştirdim.</li>
+        <li>Kampanya dönemlerinde stok takibine destek verdim.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Kasiyer</span>
+        <span class="job-date">2016 – 2018</span>
+      </div>
+      <div class="company">Yıldız Market</div>
+      <ul>
+        <li>Kasa işlemlerini yürüttüm.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Eğitim</h2>
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">İşletme (Lisans)</span>
+        <span class="job-date">2015 – 2019</span>
+      </div>
+      <div class="company">Anadolu Üniversitesi Açıköğretim</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Yetenekler</h2>
+    <div class="row"><span class="label">Satış</span><span>Bölge satışı, yeni müşteri kazanımı, sipariş yönetimi, tahsilat takibi, stok takibi</span></div>
+    <div class="row"><span class="label">Yazılım ve Araçlar</span><span>Microsoft Office (Excel: iyi düzey), Logo Tiger, Salesforce (temel düzey)</span></div>
+  </section>
+
+  <section>
+    <h2>Diller</h2>
+    <div class="row"><span class="label">İngilizce</span><span>Başlangıç</span></div>
+  </section>
+
+  <section>
+    <h2>Diğer</h2>
+    <div class="row"><span class="label">Ehliyet</span><span>B sınıfı (2014)</span></div>
+    <div class="row"><span class="label">Askerlik</span><span>Yapıldı</span></div>
+  </section>
+
+</div>
+</body>
+</html>

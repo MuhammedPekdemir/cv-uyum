@@ -1,0 +1,45 @@
+ÖZGEÇMİŞ
+
+Elif Yılmaz
+T.C. Kimlik No: 12345678901
+Adres: Atatürk Mah. Gül Sok. No:12 D:5 Bornova / İzmir
+Tel: 0555 000 00 00
+E-posta: elif.yilmaz.ornek@example.com
+Medeni Hal: Bekar
+Doğum Tarihi: 14.03.2002
+GitHub: github.com/elifyilmaz-ornek
+
+HAKKIMDA
+Çalışkan, dinamik, takım çalışmasına yatkın, yeniliklere açık ve öğrenmeye hevesli bir bireyim. Yazılım alanında kendimi geliştirmek istiyorum.
+
+EĞİTİM
+Ege Üniversitesi - Bilgisayar Mühendisliği (Lisans) 2020-2024, GNO: 3.12
+Bornova Anadolu Lisesi 2016-2020
+
+STAJ
+Yazılım Stajyeri - Deniz Teknoloji A.Ş., İzmir (Temmuz 2023 - Eylül 2023)
+- Şirketin iç panel uygulamasında frontend tarafında görev aldım.
+- Vue.js ile bazı sayfaların yapılmasından sorumluydum.
+- Hataların düzeltilmesine yardımcı oldum.
+- REST API'lerden veri çekme işleriyle ilgilendim.
+
+PROJELER
+Kampüs Etkinlik Uygulaması (Bitirme Projesi, 2024)
+- Vue.js ve Firebase ile öğrencilerin kampüs etkinliklerini görebildiği bir web uygulaması yaptık. 4 kişilik ekipte frontend kısmını ben yaptım. Bölümde 200'den fazla öğrenci kullandı.
+
+Kişisel Blog Sitesi
+- HTML, CSS ve JavaScript ile kendi blog sitemi yaptım.
+
+YETENEKLER
+JavaScript ★★★★☆
+Vue.js ★★★★☆
+HTML/CSS ★★★★★
+Git ★★★☆☆
+Python ★★☆☆☆ (temel)
+Takım çalışması, iletişim, problem çözme
+
+DİLLER
+İngilizce - Orta (B1)
+
+REFERANSLAR
+Talep edildiğinde sunulacaktır.

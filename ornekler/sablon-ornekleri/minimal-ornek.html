@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniz Arslan — Özgeçmiş</title>
+<style>
+  :root {
+    --yazi: #161616;
+    --soluk: #6b6b6b;
+    --cizgi: #dcdcdc;
+    --etiket-genislik: 36mm;
+  }
+  @page { size: A4; margin: 13mm 16mm; }
+  * { box-sizing: border-box; }
+  html { background: #ececec; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.45;
+    color: var(--yazi);
+  }
+  .sayfa {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 16mm 18mm;
+    background: #fff;
+    box-shadow: 0 1px 8px rgba(0,0,0,.12);
+  }
+
+  header { margin-bottom: 6mm; }
+  h1 { margin: 0; font-size: 24pt; font-weight: 300; letter-spacing: -.01em; line-height: 1.1; }
+  .unvan { margin: 1.5mm 0 2mm; font-size: 11.5pt; color: var(--soluk); }
+  .iletisim { font-size: 9pt; color: var(--soluk); }
+  .iletisim span + span::before { content: "   /   "; white-space: pre; color: var(--cizgi); }
+
+  section {
+    display: grid;
+    grid-template-columns: var(--etiket-genislik) 1fr;
+    gap: 0 6mm;
+    padding-top: 3.5mm;
+    margin-top: 3.5mm;
+    border-top: 1px solid var(--cizgi);
+  }
+  h2 {
+    margin: 0;
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--soluk);
+    padding-top: .6mm;
+  }
+  p { margin: 0; }
+
+  .kayit { margin-bottom: 3.5mm; break-inside: avoid; }
+  .kayit:last-child { margin-bottom: 0; }
+  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+  .baslik { font-weight: 600; }
+  .tarih { white-space: nowrap; font-size: 9pt; color: var(--soluk); }
+  .alt { color: var(--soluk); }
+  ul { margin: 1mm 0 0; padding-left: 4mm; }
+  li { margin-bottom: .6mm; }
+  li::marker { content: "–  "; color: var(--soluk); }
+
+  .satir { margin-bottom: .6mm; }
+  .satir .ad { display: inline-block; min-width: 30mm; color: var(--soluk); }
+
+  @media print {
+    html { background: none; }
+    .sayfa { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sayfa">
+
+  <header>
+    <h1>Deniz Arslan</h1>
+    <p class="unvan">Full-Stack Yazılım Geliştirici</p>
+    <p class="iletisim">
+      <span>İstanbul</span><span>0555 000 00 00</span><span>deniz.arslan@example.com</span><span>linkedin.com/in/denizarslan</span><span>github.com/denizarslan</span>
+    </p>
+  </header>
+
+
+  <section>
+    <h2>Profil</h2>
+    <div><p>5 yıllık deneyime sahip full-stack yazılım geliştirici. React, TypeScript ve Node.js ile e-ticaret ve lojistik alanlarında yüksek trafikli web uygulamaları geliştirdi. Sayfa yüklenme süresini yarıya indiren performans çalışmalarına ve 6 kişilik bir ekibin kod inceleme sürecinin kurulmasına öncülük etti.</p></div>
+  </section>
+  
+
+  <section>
+    <h2>Deneyim</h2>
+    <div>
+      
+      <div class="kayit">
+        <div class="ust"><span class="baslik">Kıdemli Yazılım Geliştirici</span><span class="tarih">Şub 2023 – Günümüz</span></div>
+        <div class="alt">Kuzey Lojistik Teknolojileri, İstanbul</div>
+        <ul>
+          <li>Sevkiyat takip panelini React ve TypeScript ile yeniden yazarak sayfa yüklenme süresini 4,2 saniyeden 1,9 saniyeye indirdim.</li><li>Node.js tabanlı rota planlama servisini geliştirdim; günlük 35.000&#x27;den fazla sevkiyatın planlanmasında kullanılıyor.</li><li>6 kişilik ekipte kod inceleme ve otomatik test sürecini kurdum; canlıya çıkan hata sayısı çeyreklik bazda %40 azaldı.</li><li>2 yeni geliştiricinin işe alışma sürecinde mentorluk yaptım.</li>
+        </ul>
+      </div>
+      
+      <div class="kayit">
+        <div class="ust"><span class="baslik">Yazılım Geliştirici</span><span class="tarih">Haz 2020 – Oca 2023</span></div>
+        <div class="alt">Pazaryeri A.Ş., İstanbul</div>
+        <ul>
+          <li>Satıcı panelinin ürün yükleme modülünü geliştirdim; toplu yükleme ile satıcıların ürün girişi süresi ortalama %60 kısaldı.</li><li>Ödeme sayfasında A/B testleri yürüterek sepet terk oranını %8 azalttım.</li><li>PostgreSQL sorgularını optimize ederek raporlama ekranlarının yanıt süresini yarıya indirdim.</li>
+        </ul>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <section>
+    <h2>Eğitim</h2>
+    <div>
+      
+      <div class="kayit">
+        <div class="ust"><span class="baslik">Bilgisayar Mühendisliği (Lisans)</span><span class="tarih">2016 – 2020</span></div>
+        <div class="alt">Yıldız Teknik Üniversitesi</div>
+        <div class="alt">GNO: 3.21</div>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <section>
+    <h2>Projeler</h2>
+    <div>
+      
+      <div class="kayit">
+        <div class="ust"><span class="baslik">Açık Kaynak Form Kütüphanesi</span><span class="tarih">2022</span></div>
+        <div class="alt">TypeScript · React · 1.200+ GitHub yıldızı</div>
+        <ul>
+          <li>React için şema tabanlı form doğrulama kütüphanesi geliştirdim ve 14 katkıcıyla birlikte sürdürüyorum.</li>
+        </ul>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <section>
+    <h2>Yetenekler</h2>
+    <div>
+      <p class="satir"><span class="ad">Frontend</span>React, TypeScript, Next.js, HTML/CSS, Jest</p><p class="satir"><span class="ad">Backend</span>Node.js, Express, PostgreSQL, Redis, REST, GraphQL</p><p class="satir"><span class="ad">Araçlar</span>Git, Docker, GitHub Actions, AWS (EC2, S3)</p>
+    </div>
+  </section>
+  
+
+  <section>
+    <h2>Sertifikalar</h2>
+    <div>
+      
+      <div class="ust satir"><span>AWS Certified Developer – Associate <span class="alt">· Amazon Web Services</span></span><span class="tarih">2023</span></div>
+      
+    </div>
+  </section>
+  
+
+  <section>
+    <h2>Diller</h2>
+    <div>
+      <p class="satir"><span class="ad">Türkçe</span>Ana dil</p><p class="satir"><span class="ad">İngilizce</span>İleri (C1), IELTS 7.0</p>
+    </div>
+  </section>
+  
+
+  <section>
+    <h2>Diğer</h2>
+    <div>
+      <p class="satir"><span class="ad">Ehliyet</span>B sınıfı</p>
+    </div>
+  </section>
+  
+</div>
+</body>
+</html>

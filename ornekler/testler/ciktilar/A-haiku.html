@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elif Yılmaz - Özgeçmiş</title>
+<style>
+:root{--accent:#1f6f8b;--ink:#1d1d1f;--muted:#5b6470;--side:#eef4f7;}
+@page{size:A4;margin:14mm;}
+*{box-sizing:border-box;}
+body{margin:0;background:#e9ecef;font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.page{width:210mm;min-height:297mm;margin:10mm auto;background:#fff;display:flex;box-shadow:0 0 6px rgba(0,0,0,.15);}
+.side{width:62mm;flex-shrink:0;background:var(--side);padding:12mm 6mm;border-top:6px solid var(--accent);}
+.main{flex:1;padding:12mm 9mm;}
+h1{font-size:20pt;margin:0;line-height:1.15;}
+.role{font-size:11pt;color:var(--accent);font-weight:bold;margin:2mm 0 0;}
+h2{font-size:11.5pt;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--accent);padding-bottom:1mm;margin:5mm 0 2.5mm;}
+.side h2{margin-top:6mm;}
+h3{font-size:10pt;margin:3mm 0 1mm;color:var(--ink);}
+p{margin:0 0 1.5mm;}
+.item{break-inside:avoid;margin-bottom:3.5mm;}
+.item-head{display:flex;justify-content:space-between;gap:4mm;font-weight:bold;}
+.date{color:var(--muted);font-weight:normal;white-space:nowrap;}
+.org{color:var(--muted);margin:.5mm 0 1mm;}
+ul{margin:1mm 0 0;padding-left:4mm;}
+li{margin-bottom:1mm;}
+.side ul{list-style:none;padding:0;margin:0;}
+.side li{margin-bottom:1.2mm;}
+.side p{word-break:break-all;margin-bottom:1.5mm;}
+@media (max-width:800px){
+  body{padding:0;}
+  .page{width:100%;min-height:auto;margin:0;flex-direction:column;}
+  .side{width:100%;}
+  .main{padding:8mm 16px;}
+  .side{padding:8mm 16px;}
+}
+@media print{
+  body{background:#fff;}
+  .page{margin:0;box-shadow:none;width:auto;min-height:auto;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<aside class="side">
+  <h1>Elif Yılmaz</h1>
+  <p class="role">Junior Frontend Developer</p>
+
+  <h2>İletişim</h2>
+  <p>İzmir</p>
+  <p>Tel: 0555 000 00 00</p>
+  <p>E-posta: elif.yilmaz.ornek@example.com</p>
+  <p>GitHub: github.com/elifyilmaz-ornek</p>
+
+  <h2>Yetenekler</h2>
+  <h3>Programlama</h3>
+  <ul>
+    <li>JavaScript</li>
+    <li>HTML5</li>
+    <li>CSS3</li>
+    <li>Python (temel)</li>
+  </ul>
+  <h3>Kütüphane ve Araçlar</h3>
+  <ul>
+    <li>Vue.js</li>
+    <li>REST API</li>
+    <li>Git</li>
+    <li>Firebase</li>
+  </ul>
+
+  <h2>Diller</h2>
+  <ul>
+    <li>İngilizce: Orta (B1)</li>
+  </ul>
+</aside>
+
+<main class="main">
+
+  <h2>Profesyonel Özet</h2>
+  <p>Bilgisayar Mühendisliği mezunu frontend geliştirici adayı. JavaScript ve Vue.js ile arayüz geliştirme konusunda staj ve proje deneyimine sahip. 200'den fazla öğrencinin kullandığı bir kampüs etkinlik uygulamasının frontend tarafını geliştirdi.</p>
+
+  <h2>Eğitim</h2>
+  <div class="item">
+    <div class="item-head"><span>Ege Üniversitesi, Bilgisayar Mühendisliği (Lisans)</span><span class="date">2020 – 2024</span></div>
+    <div class="org">Genel Not Ortalaması (GNO): 3.12</div>
+  </div>
+
+  <h2>Projeler</h2>
+  <div class="item">
+    <div class="item-head"><span>Kampüs Etkinlik Uygulaması (Bitirme Projesi)</span><span class="date">2024</span></div>
+    <div class="org">Vue.js, Firebase</div>
+    <ul>
+      <li>Öğrencilerin kampüs etkinliklerini görüntüleyebildiği bir web uygulamasını Vue.js ve Firebase ile geliştirdim.</li>
+      <li>4 kişilik ekipte frontend tarafını üstlendim.</li>
+      <li>Uygulamayı 200'den fazla öğrenci kullandı.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><span>Kişisel Blog Sitesi</span></div>
+    <div class="org">HTML, CSS, JavaScript</div>
+    <ul>
+      <li>HTML, CSS ve JavaScript ile kişisel blog sitemi geliştirdim.</li>
+    </ul>
+  </div>
+
+  <h2>İş Deneyimi</h2>
+  <div class="item">
+    <div class="item-head"><span>Yazılım Stajyeri, Deniz Teknoloji A.Ş.</span><span class="date">Tem 2023 – Eyl 2023</span></div>
+    <div class="org">İzmir</div>
+    <ul>
+      <li>Şirketin iç panel uygulamasında Vue.js ile bazı sayfaları geliştirdim.</li>
+      <li>REST API'lerden veri çekme işlerini gerçekleştirdim.</li>
+      <li>Uygulamadaki hataların düzeltilmesine katkı sağladım.</li>
+    </ul>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

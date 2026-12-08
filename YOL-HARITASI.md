@@ -1,0 +1,135 @@
+# CV Uyum — Yol Haritası
+
+## Proje özeti
+
+Açık kaynaklı, ücretsiz bir **CV talimat paketi**. Kullanıcı paketi indirir, kendi yapay zekâsına (ChatGPT, Claude, Gemini vb.) talimat dosyasını, kendi CV'sini veya bilgilerini ve isterse iş ilanını verir. Yapay zekâ, paketteki kurallara göre en iyi CV'yi hazırlar ve seçilen şablona yerleştirir.
+
+**Temel ilkeler**
+- **Yerel ve ücretsiz:** Sunucu, API anahtarı, üyelik yok.
+- **Dürüstlük:** Yapay zekâ kişide olmayan yetenek veya deneyim **asla eklemez**. Eksikleri yalnızca raporlar.
+- **Her yapay zekâda çalışma:** Talimatlar tek bir modele bağımlı olmaz.
+- **Kolay katkı:** Yeni şablon eklemek basit olur.
+
+---
+
+## Faz 0 — Hazırlık
+
+- [ ] Açık kararları netleştir (sayfanın sonundaki liste)
+- [x] GitHub deposunu aç (`cv-uyum`) ✅
+- [x] Lisansı ekle (MIT) ✅
+- [x] Klasör yapısını kur ✅ (`sablonlar/`, `ornekler/`, `README.md`)
+
+**Çıktı:** Boş ama düzenli bir depo.
+
+---
+
+## Faz 1 — Ana talimat dosyası (`TALIMAT.md`) — ✅ ilk taslak hazır, Faz 3'te test edilecek
+
+Projenin kalbi. Yapay zekânın nasıl davranacağını tanımlar.
+
+- [x] **Rol ve amaç:** "Sen deneyimli bir İK uzmanı ve CV yazarısın…"
+- [x] **Konuşma akışı:**
+  1. Şablon seçtir (görsel tarif + isim)
+  2. CV / bilgi iste, iş ilanı olup olmadığını sor
+  3. Eksik kritik bilgileri sor (iletişim, tarih aralıkları, sonuçlar)
+  4. CV'yi üret
+  5. Değişiklik özeti ve uyum raporu ver
+- [x] **Yazım kuralları**
+  - Maddeler güçlü fiillerle başlar ("Geliştirdim", "Yönettim", "Azalttım")
+  - Mümkünse ölçülebilir sonuç (%, sayı, süre)
+  - Uzunluk: 0–5 yıl deneyim için 1 sayfa, fazlası için en fazla 2 sayfa
+  - Klişe ve boş ifadeleri ("çalışkan", "takım oyuncusu") temizle
+  - Türkçe yazım, imla ve tutarlı tarih formatı
+- [x] **ATS uyumu:** Standart başlıklar, tablo ve görselin metni bozmaması, anahtar kelimelerin doğal kullanımı
+- [x] **İlana uyarlama modu**
+  - İlandan zorunlu ve tercih edilen yetkinlikleri çıkar
+  - CV ile eşleştir ve **uyum skoru** ver (ör. %72)
+  - Eşleşen deneyimleri öne al, özeti ilana göre yeniden yaz
+  - Eksikleri "Geliştirilebilecek alanlar" listesinde ayrıca göster
+- [x] **Uydurmama kuralı:** Kesin ve tekrarlanan bir kural olarak yaz, örneklerle pekiştir
+- [x] **Türkiye'ye özgü notlar:** Fotoğraf, askerlik durumu, ehliyet gibi alanlar isteğe bağlı olsun. Kullanıcıya sorulsun.
+- [x] **Çıktı formatı:** Seçilen şablonun doldurulmuş tam HTML'i, ardından kısa bir değişiklik özeti
+
+**Çıktı:** Tek başına çalışan `TALIMAT.md` (ilk testler şablonsuz, düz metin çıktıyla yapılabilir).
+
+---
+
+## Faz 2 — Şablonlar (`sablonlar/`) — ✅ hazır
+
+Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazdırmaya (A4) uygun.
+
+- [x] `klasik.html` — tek sütun, sade, kurumsal (ATS'ye en uygun)
+- [x] `modern.html` — ince renk vurgusu, kenar çubuğunda yetenekler
+- [x] `minimal.html` — bol boşluk, tipografi odaklı
+- [x] `yaratici.html` — tasarım ve medya meslekleri için daha renkli
+- [x] Ortak alan standardı: `sablonlar/ALANLAR.md` (talimatın 7.1 bölümünde de özetlendi)
+- [x] Her şablon için önizleme görseli (`sablonlar/onizleme/*.png`)
+- [x] Chrome ile PDF çıktısı doğrulandı: normal veri 1 sayfa, uzun veri 2 sayfa ve sayfa geçişleri düzgün, boş bölümler siliniyor, PDF metni ATS için düzgün okunuyor
+
+**Çıktı:** 4 şablon ve önizlemeleri.
+
+---
+
+## Faz 3 — Test
+
+- [~] Örnek CV'ler: 2 hazır (`ornekler/testler/`: yeni mezun, orta seviye satış). Eksik: kıdemli, kariyer değiştiren, teknik olmayan.
+- [x] Örnek iş ilanları (normal + gizli talimat içeren) ✅
+- [~] Her birini **ChatGPT, Claude, Gemini** ile dene: Claude (Sonnet, Haiku) ile Tur 1 yapıldı, 5/5 geçti. Bkz. `ornekler/testler/SONUCLAR.md`. ChatGPT ve Gemini bekliyor.
+- [ ] Kontrol listesi:
+  - [ ] Akış doğru ilerliyor mu (soru soruyor mu)?
+  - [ ] Uydurma bilgi eklendi mi? (en kritik test)
+  - [ ] HTML bozulmadan, tam olarak geliyor mu?
+  - [ ] PDF tek / iki sayfaya düzgün sığıyor mu?
+  - [ ] Uyum skoru tutarlı mı?
+- [~] Sonuçlara göre talimatı iyileştir: Tur 1 düzeltmeleri uygulandı, yeniden test edilmedi.
+- [ ] Dosya yükleme sınırlarını araştır: Talimat ve şablon ayrı mı yüklenecek, yoksa şablonlar talimatın içine mi gömülecek?
+
+**Çıktı:** Üç büyük yapay zekâda güvenilir çalışan paket ve `ornekler/` klasöründe önce/sonra örnekleri.
+
+---
+
+## Faz 4 — Dokümantasyon ve yayın (v1.0)
+
+- [ ] README: adım adım kullanım (her yapay zekâ için kısa rehber ve ekran görüntüleri)
+- [ ] "Hızlı başlangıç": kopyala-yapıştır tek mesajlık kullanım
+- [ ] Önce/sonra örnek görselleri
+- [ ] `KATKI.md`: yeni şablon nasıl eklenir
+- [ ] Gizlilik notu: verinin kullanıcının kendi yapay zekâ hesabında kaldığı
+- [ ] GitHub Release v1.0 (zip olarak indirilebilir)
+
+**Çıktı:** Herkese açık ilk sürüm.
+
+---
+
+## Faz 5 — Sonrası (v1.x ve sonrası, isteğe bağlı)
+
+- [ ] **İngilizce destek** (talimat ve şablonlar, ya da kullanıcı diline göre otomatik)
+- [ ] **Ön yazı (cover letter)** üretimi: aynı ilandan
+- [ ] **Mülakat hazırlığı:** İlana göre olası sorular
+- [ ] **Claude Skill / Custom GPT / Gemini Gem** sürümleri: tek tıkla kullanım
+- [ ] **LinkedIn profil metni** üretimi
+- [ ] Topluluk şablonları galerisi
+
+---
+
+## Açık kararlar
+
+| Konu | Seçenekler | Öneri |
+|---|---|---|
+| Dil | Sadece Türkçe / Türkçe + İngilizce | v1 Türkçe, Faz 5'te İngilizce |
+| Çıktı formatı | HTML / Markdown / LaTeX | HTML (her yapay zekâ üretir, PDF'e kolay çevrilir) |
+| Şablonlar nerede? | Ayrı dosyalar / talimatın içinde | Faz 3 testlerine göre karar |
+| Lisans | MIT / Apache 2.0 / GPL | MIT |
+| Fotoğraf alanı | Var / yok / isteğe bağlı | İsteğe bağlı |
+
+---
+
+## Riskler
+
+| Risk | Önlem |
+|---|---|
+| Yapay zekâ bilgi uydurur | Talimatta kesin kural, örnekler ve Faz 3'te özel test |
+| Farklı yapay zekâlar farklı davranır | Üç modelde test, model bağımsız sade dil |
+| HTML çıktısı yarıda kesilir (uzun yanıt) | Şablonları sade tut, "devam et" yönergesi ekle |
+| Dosya yükleme sınırları | Tek dosyalık "gömülü" sürüm seçeneği |
+| PDF'te sayfa taşması | A4 yazdırma CSS'i, uzunluk kuralları |

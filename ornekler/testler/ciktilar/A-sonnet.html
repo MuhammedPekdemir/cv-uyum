@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elif Yılmaz - CV</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #222;
+    background: #e9ecef;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 62mm 1fr;
+    box-shadow: 0 2px 12px rgba(0,0,0,.18);
+  }
+  .side {
+    background: #1f4e79;
+    color: #fff;
+    padding: 12mm 7mm;
+  }
+  .main {
+    padding: 12mm 10mm 12mm 9mm;
+  }
+  .side h2 {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    border-bottom: 1px solid rgba(255,255,255,.5);
+    padding-bottom: 2mm;
+    margin: 0 0 3mm;
+  }
+  .side section { margin-bottom: 8mm; }
+  .side p, .side li { font-size: 9.5pt; word-break: break-word; }
+  .side ul { list-style: none; }
+  .side .label { font-weight: 600; display: block; margin-top: 2mm; }
+  .side .label:first-child { margin-top: 0; }
+  .skill-group { margin-bottom: 3mm; }
+  .skill-group strong { display: block; margin-bottom: 1mm; }
+  h1 {
+    font-size: 24pt;
+    line-height: 1.15;
+    color: #1f4e79;
+    letter-spacing: .3px;
+  }
+  .role {
+    font-size: 12pt;
+    color: #555;
+    margin: 1mm 0 6mm;
+  }
+  .main h2 {
+    font-size: 12pt;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: #1f4e79;
+    border-bottom: 2px solid #1f4e79;
+    padding-bottom: 1mm;
+    margin: 0 0 3mm;
+  }
+  .main section { margin-bottom: 6mm; }
+  .item { break-inside: avoid; margin-bottom: 4mm; }
+  .item:last-child { margin-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .item-title { font-weight: 700; font-size: 10.5pt; }
+  .item-date { font-size: 9.5pt; color: #555; white-space: nowrap; }
+  .item-sub { color: #444; font-size: 10pt; margin-bottom: 1mm; }
+  .main ul { padding-left: 5mm; }
+  .main li { margin-bottom: 1mm; }
+  @media print {
+    body { background: #fff; }
+    .sheet { margin: 0; box-shadow: none; width: 100%; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <aside class="side">
+    <section>
+      <h2>İletişim</h2>
+      <p>
+        <span class="label">Telefon</span>0555 000 00 00
+        <span class="label">E-posta</span>elif.yilmaz.ornek@example.com
+        <span class="label">Konum</span>İzmir
+        <span class="label">GitHub</span>github.com/elifyilmaz-ornek
+      </p>
+    </section>
+
+    <section>
+      <h2>Yetenekler</h2>
+      <div class="skill-group">
+        <strong>Frontend</strong>
+        <p>JavaScript, HTML/CSS, Vue.js</p>
+      </div>
+      <div class="skill-group">
+        <strong>Araçlar ve Servisler</strong>
+        <p>Git, REST API, Firebase</p>
+      </div>
+      <div class="skill-group">
+        <strong>Diğer</strong>
+        <p>Python (temel düzey)</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Diller</h2>
+      <p>İngilizce: Orta (B1)</p>
+    </section>
+  </aside>
+
+  <main class="main">
+    <header>
+      <h1>Elif Yılmaz</h1>
+      <div class="role">Bilgisayar Mühendisi | Frontend Geliştirme</div>
+    </header>
+
+    <section>
+      <h2>Profesyonel Özet</h2>
+      <p>Bilgisayar Mühendisliği lisans mezunu, frontend geliştirmeye yönelen yazılımcı. Vue.js, JavaScript ve HTML/CSS ile arayüz geliştirdi; stajında REST API'lerden veri çekme işlemlerini gerçekleştirdi. Bitirme projesinde 4 kişilik ekipte frontend kısmını geliştirdi; uygulamayı bölümde 200'den fazla öğrenci kullandı.</p>
+    </section>
+
+    <section>
+      <h2>Eğitim</h2>
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Bilgisayar Mühendisliği (Lisans)</span>
+          <span class="item-date">2020 – 2024</span>
+        </div>
+        <div class="item-sub">Ege Üniversitesi | GNO: 3.12</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projeler</h2>
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Kampüs Etkinlik Uygulaması (Bitirme Projesi)</span>
+          <span class="item-date">2024</span>
+        </div>
+        <ul>
+          <li>4 kişilik ekipte, öğrencilerin kampüs etkinliklerini görüntüleyebildiği web uygulamasının frontend kısmını Vue.js ile geliştirdim.</li>
+          <li>Vue.js ve Firebase ile hazırlanan uygulamayı bölümde 200'den fazla öğrenci kullandı.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Kişisel Blog Sitesi</span>
+        </div>
+        <ul>
+          <li>HTML, CSS ve JavaScript ile kişisel blog sitesini sıfırdan geliştirdim.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>İş Deneyimi</h2>
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Yazılım Stajyeri</span>
+          <span class="item-date">Tem 2023 – Eyl 2023</span>
+        </div>
+        <div class="item-sub">Deniz Teknoloji A.Ş. | İzmir</div>
+        <ul>
+          <li>Şirketin iç panel uygulamasında frontend geliştirme çalışmalarına katıldım.</li>
+          <li>Vue.js ile uygulamanın bazı sayfalarını geliştirdim.</li>
+          <li>REST API'lerden veri çekme işlemlerini gerçekleştirdim.</li>
+          <li>Uygulamadaki hataların giderilmesine katkı sağladım.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
