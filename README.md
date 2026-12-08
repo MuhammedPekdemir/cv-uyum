@@ -8,7 +8,7 @@
 
 *An open-source instruction pack that turns any AI chatbot into an honest CV writer. Currently Turkish only.*
 
-**Durum:** Geliştirme aşamasında. Talimat ve 4 şablon hazır, farklı yapay zekâlarla testler sürüyor. Ayrıntılar: [YOL-HARITASI.md](YOL-HARITASI.md).
+**Durum:** Geliştirme aşamasında. Talimat ve 6 şablon (2'si fotoğraflı) hazır, farklı yapay zekâlarla testler sürüyor. Ayrıntılar: [YOL-HARITASI.md](YOL-HARITASI.md).
 
 ## Nedir?
 
@@ -26,6 +26,15 @@ CV Uyum bir web sitesi ya da uygulama değil, bir **talimat paketi**. Kendi yapa
 | ![Klasik](sablonlar/onizleme/klasik.png) | ![Modern](sablonlar/onizleme/modern.png) | ![Minimal](sablonlar/onizleme/minimal.png) | ![Yaratıcı](sablonlar/onizleme/yaratici.png) |
 | Tek sütun, sade, kurumsal. ATS uyumu en yüksek. | Renkli yan sütun. Teknoloji, satış, pazarlama. | Bol boşluk, renksiz. Her sektör. | Renkli başlık bandı. Tasarım, medya, reklam. |
 
+**Fotoğraflı şablonlar**
+
+| Profesyonel | Zarif |
+|---|---|
+| ![Profesyonel](sablonlar/onizleme/profesyonel.png) | ![Zarif](sablonlar/onizleme/zarif.png) |
+| Tek sütun, başlıkta yuvarlak fotoğraf. | Açık renkli yan sütunda fotoğraf. |
+
+> Fotoğraflı şablonda fotoğrafını `foto.jpg` adıyla `cv.html` ile aynı klasöre koyman yeterli. Fotoğraf istemezsen yapay zekâ o alanı kaldırır.
+
 Doldurulmuş örnekleri tarayıcında açmak için: [`ornekler/sablon-ornekleri/`](ornekler/sablon-ornekleri/)
 
 ## Nasıl kullanılır?
@@ -33,7 +42,7 @@ Doldurulmuş örnekleri tarayıcında açmak için: [`ornekler/sablon-ornekleri/
 1. Bu sayfanın üstündeki yeşil **Code → Download ZIP** düğmesiyle paketi indir ve zip'i aç.
 2. Yapay zekâna (ChatGPT, Claude, Gemini…) yeni bir sohbet aç ve şu dosyaları yükle:
    - `TALIMAT.md`
-   - beğendiğin şablon: `sablonlar/klasik.html`, `modern.html`, `minimal.html` ya da `yaratici.html`
+   - beğendiğin şablon: `sablonlar/klasik.html`, `modern.html`, `minimal.html`, `yaratici.html`, `profesyonel.html` ya da `zarif.html`
    - mevcut CV'n (PDF / Word). Yoksa bilgilerini sohbette yazarsın.
 3. **"Başla"** yaz. Başvuracağın bir ilan varsa metnini yapıştır.
 4. Yapay zekânın sorularını cevapla. Sonunda sana HTML kodu ve bir rapor verecek.
@@ -58,6 +67,7 @@ cv-uyum/
 ├── TALIMAT.md            ← yapay zekâya verilecek ana talimat
 ├── sablonlar/
 │   ├── klasik.html, modern.html, minimal.html, yaratici.html
+│   ├── profesyonel.html, zarif.html   ← fotoğraflı
 │   ├── onizleme/         ← şablon önizleme görselleri
 │   └── ALANLAR.md        ← şablon doldurma kuralları (yeni şablon ekleyecekler için)
 ├── ornekler/

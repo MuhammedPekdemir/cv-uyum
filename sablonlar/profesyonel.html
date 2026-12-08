@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  CV Uyum — Profesyonel şablon (fotoğraflı)
+  Tek sütun; başlıkta solda yuvarlak fotoğraf, sağda ad ve iletişim.
+  Fotoğraf: {{foto}} yerine resim dosyasının adı yazılır (örn. foto.jpg) ve resim cv.html ile aynı klasöre konur.
+  Fotoğraf istenmezse BOLUM:foto bloğu silinir; başlık fotoğrafsız da düzgün görünür.
+  Rengi değiştirmek için :root içindeki --vurgu değerini değiştirin.
+  Doldurma kuralları: sablonlar/ALANLAR.md
+-->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ad_soyad}} — Özgeçmiş</title>
+<style>
+  :root {
+    --vurgu: #2b4c7e;
+    --yazi: #1f2328;
+    --soluk: #5b6470;
+    --cizgi: #d5dbe3;
+  }
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  html { background: #e7e9ec; }
+  body {
+    margin: 0;
+    font-family: Calibri, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.38;
+    color: var(--yazi);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sayfa {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 13mm 15mm;
+    background: #fff;
+    box-shadow: 0 1px 8px rgba(0,0,0,.15);
+  }
+
+  /* Başlık */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 7mm;
+    padding-bottom: 4.5mm;
+    margin-bottom: 1mm;
+    border-bottom: 2px solid var(--vurgu);
+  }
+  .foto {
+    flex: none;
+    width: 31mm;
+    height: 31mm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--cizgi);
+  }
+  h1 { margin: 0; font-size: 24pt; line-height: 1.1; color: var(--vurgu); letter-spacing: .01em; }
+  .unvan { margin: 1.2mm 0 2.5mm; font-size: 12pt; color: var(--soluk); }
+  .iletisim { margin: 0; font-size: 9.5pt; color: #333; }
+  header > div { min-width: 0; }
+  .iletisim span { display: inline-block; white-space: nowrap; }
+  .iletisim span + span::before { content: "  |  "; white-space: pre; color: #9aa3ad; }
+
+  /* Bölümler */
+  section { margin-top: 4mm; }
+  h2 {
+    margin: 0 0 2mm;
+    padding-bottom: .8mm;
+    border-bottom: 1px solid var(--cizgi);
+    font-size: 11pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--vurgu);
+  }
+  p { margin: 0; }
+
+  .kayit { margin-bottom: 3mm; break-inside: avoid; }
+  .kayit:last-child { margin-bottom: 0; }
+  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+  .baslik { font-weight: 700; }
+  .tarih { white-space: nowrap; font-size: 9.5pt; color: var(--soluk); }
+  .alt { color: var(--soluk); }
+  ul { margin: .8mm 0 0; padding-left: 5mm; }
+  li { margin-bottom: .4mm; }
+  li::marker { color: var(--vurgu); }
+  .satir { margin-bottom: .6mm; }
+
+  @media print {
+    html { background: none; }
+    .sayfa { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sayfa">
+
+  <header>
+    <!-- BOLUM:foto --><img class="foto" src="{{foto}}" alt="{{ad_soyad}}"><!-- /BOLUM:foto -->
+    <div>
+      <h1>{{ad_soyad}}</h1>
+      <p class="unvan">{{unvan}}</p>
+      <p class="iletisim">
+        <span>{{telefon}}</span><span>{{eposta}}</span><span>{{konum}}</span><!-- TEKRAR:baglanti --><span>{{baglanti}}</span><!-- /TEKRAR:baglanti -->
+      </p>
+    </div>
+  </header>
+
+  <!-- BOLUM:ozet -->
+  <section>
+    <h2>Profil</h2>
+    <p>{{ozet}}</p>
+  </section>
+  <!-- /BOLUM:ozet -->
+
+  <!-- BOLUM:deneyim -->
+  <section>
+    <h2>İş Deneyimi</h2>
+    <!-- TEKRAR:deneyim -->
+    <div class="kayit">
+      <div class="ust"><span class="baslik">{{pozisyon}}</span><span class="tarih">{{tarih}}</span></div>
+      <div class="alt">{{kurum}} · {{yer}}</div>
+      <ul>
+        <!-- TEKRAR:madde --><li>{{madde}}</li><!-- /TEKRAR:madde -->
+      </ul>
+    </div>
+    <!-- /TEKRAR:deneyim -->
+  </section>
+  <!-- /BOLUM:deneyim -->
+
+  <!-- BOLUM:egitim -->
+  <section>
+    <h2>Eğitim</h2>
+    <!-- TEKRAR:egitim -->
+    <div class="kayit">
+      <div class="ust"><span class="baslik">{{bolum}}</span><span class="tarih">{{tarih}}</span></div>
+      <div class="alt">{{okul}}</div>
+      <div data-bos-ise-sil>{{egitim_detay}}</div>
+    </div>
+    <!-- /TEKRAR:egitim -->
+  </section>
+  <!-- /BOLUM:egitim -->
+
+  <!-- BOLUM:projeler -->
+  <section>
+    <h2>Projeler</h2>
+    <!-- TEKRAR:proje -->
+    <div class="kayit">
+      <div class="ust"><span class="baslik">{{proje_adi}}</span><span class="tarih" data-bos-ise-sil>{{tarih}}</span></div>
+      <div class="alt" data-bos-ise-sil>{{proje_detay}}</div>
+      <ul>
+        <!-- TEKRAR:madde --><li>{{madde}}</li><!-- /TEKRAR:madde -->
+      </ul>
+    </div>
+    <!-- /TEKRAR:proje -->
+  </section>
+  <!-- /BOLUM:projeler -->
+
+  <!-- BOLUM:yetenekler -->
+  <section>
+    <h2>Yetenekler</h2>
+    <!-- TEKRAR:yetenek_grubu --><p class="satir"><b>{{grup}}:</b> {{yetenekler}}</p><!-- /TEKRAR:yetenek_grubu -->
+  </section>
+  <!-- /BOLUM:yetenekler -->
+
+  <!-- BOLUM:sertifikalar -->
+  <section>
+    <h2>Sertifikalar</h2>
+    <!-- TEKRAR:sertifika -->
+    <div class="ust satir"><span><b>{{sertifika}}</b>, {{veren}}</span><span class="tarih">{{tarih}}</span></div>
+    <!-- /TEKRAR:sertifika -->
+  </section>
+  <!-- /BOLUM:sertifikalar -->
+
+  <!-- BOLUM:diller -->
+  <section>
+    <h2>Diller</h2>
+    <!-- TEKRAR:dil --><p class="satir"><b>{{dil}}:</b> {{seviye}}</p><!-- /TEKRAR:dil -->
+  </section>
+  <!-- /BOLUM:diller -->
+
+  <!-- BOLUM:diger -->
+  <section>
+    <h2>Diğer</h2>
+    <!-- TEKRAR:diger --><p class="satir"><b>{{etiket}}:</b> {{deger}}</p><!-- /TEKRAR:diger -->
+  </section>
+  <!-- /BOLUM:diger -->
+
+</div>
+</body>
+</html>

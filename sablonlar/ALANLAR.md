@@ -23,6 +23,7 @@ Doldurma bittiğinde bütün `BOLUM` ve `TEKRAR` yorumları ile `data-bos-ise-si
 | `{{telefon}}` | 0555 000 00 00 |
 | `{{eposta}}` | elif@example.com |
 | `{{konum}}` | İzmir |
+| `BOLUM:foto` → `{{foto}}` | foto.jpg (yalnızca fotoğraflı şablonlarda; fotoğraf yoksa blok silinir, resim `cv.html` ile aynı klasöre konur) |
 | `TEKRAR:baglanti` → `{{baglanti}}` | linkedin.com/in/elifyilmaz, github.com/elifyilmaz |
 
 ### Bölümler

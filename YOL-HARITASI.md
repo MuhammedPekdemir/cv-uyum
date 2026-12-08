@@ -62,11 +62,12 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] `modern.html` — ince renk vurgusu, kenar çubuğunda yetenekler
 - [x] `minimal.html` — bol boşluk, tipografi odaklı
 - [x] `yaratici.html` — tasarım ve medya meslekleri için daha renkli
+- [x] `profesyonel.html`, `zarif.html` — fotoğraflı şablonlar (fotoğraf isteğe bağlı, `{{foto}}` alanı)
 - [x] Ortak alan standardı: `sablonlar/ALANLAR.md` (talimatın 7.1 bölümünde de özetlendi)
 - [x] Her şablon için önizleme görseli (`sablonlar/onizleme/*.png`)
 - [x] Chrome ile PDF çıktısı doğrulandı: normal veri 1 sayfa, uzun veri 2 sayfa ve sayfa geçişleri düzgün, boş bölümler siliniyor, PDF metni ATS için düzgün okunuyor
 
-**Çıktı:** 4 şablon ve önizlemeleri.
+**Çıktı:** 6 şablon (2'si fotoğraflı) ve önizlemeleri.
 
 ---
 
