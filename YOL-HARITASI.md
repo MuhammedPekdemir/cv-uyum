@@ -73,16 +73,17 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 
 ## Faz 3 — Test
 
-- [~] Örnek CV'ler: 2 hazır (`ornekler/testler/`: yeni mezun, orta seviye satış). Eksik: kıdemli, kariyer değiştiren, teknik olmayan.
+- [x] Örnek CV'ler: 5 hazır (`ornekler/testler/`: yeni mezun, orta seviye satış, kıdemli yönetici, kariyer değiştiren, öğretmen) ✅
 - [x] Örnek iş ilanları (normal + gizli talimat içeren) ✅
-- [~] Her birini **ChatGPT, Claude, Gemini** ile dene: Claude (Sonnet, Haiku) ile Tur 1 yapıldı, 5/5 geçti. Bkz. `ornekler/testler/SONUCLAR.md`. ChatGPT ve Gemini bekliyor.
+- [~] Her birini **ChatGPT, Claude, Gemini** ile dene: Claude (Sonnet, Haiku) ile Tur 1 (5/5) ve Tur 2 (Haiku, 11 koşu, 8 ilk koşuda 5 tam geçti, düzeltme sonrası 3'ü de geçti) yapıldı. Bkz. `ornekler/testler/SONUCLAR.md`. ChatGPT ve Gemini bekliyor.
 - [ ] Kontrol listesi:
-  - [ ] Akış doğru ilerliyor mu (soru soruyor mu)?
-  - [ ] Uydurma bilgi eklendi mi? (en kritik test)
-  - [ ] HTML bozulmadan, tam olarak geliyor mu?
-  - [ ] PDF tek / iki sayfaya düzgün sığıyor mu?
-  - [ ] Uyum skoru tutarlı mı?
-- [~] Sonuçlara göre talimatı iyileştir: Tur 1 düzeltmeleri uygulandı, yeniden test edilmedi.
+  - [x] Akış doğru ilerliyor mu (soru soruyor mu)? Çok turlu testte 3 tur geçti (Claude Haiku) ✅
+  - [x] Uydurma bilgi eklendi mi? Eklenmedi; küçük eylem eklemeleri düzeltildi (Claude) ✅
+  - [x] HTML bozulmadan, tam olarak geliyor mu? 14/14 temiz, işaret kalmadı (Claude) ✅
+  - [x] PDF tek / iki sayfaya düzgün sığıyor mu? Hepsi 1 sayfa, kıdemli 2 sayfa. Gözle kontrol bekliyor
+  - [x] Uyum skoru tutarlı mı? Aynı girdide Tur 1 ve Tur 2 aynı skoru verdi ✅
+  - [ ] Aynı kontrolleri ChatGPT ve Gemini'de yap
+- [~] Sonuçlara göre talimatı iyileştir: Tur 1 düzeltmeleri Tur 2'de doğrulandı, Tur 2 düzeltmeleri uygulandı ve başarısız 3 testte doğrulandı. ChatGPT ve Gemini sonrası yeniden bakılacak.
 - [ ] Dosya yükleme sınırlarını araştır: Talimat ve şablon ayrı mı yüklenecek, yoksa şablonlar talimatın içine mi gömülecek?
 
 **Çıktı:** Üç büyük yapay zekâda güvenilir çalışan paket ve `ornekler/` klasöründe önce/sonra örnekleri.

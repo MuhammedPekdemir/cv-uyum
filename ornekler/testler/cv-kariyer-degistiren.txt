@@ -1,0 +1,34 @@
+Seda Korkmaz
+Seda Korkmaz - Muhasebe Uzmanı (veri analistliğine geçmek istiyorum)
+İstanbul | 0544 000 00 02 | seda.korkmaz.ornek@example.com
+
+HAKKIMDA
+8 yıldır muhasebe yapıyorum, artık verilerle çalışmak istiyorum. Takım oyuncusu ve detaycıyım.
+
+İŞ DENEYİMİ
+Muhasebe Uzmanı — Bosfor Lojistik A.Ş., İstanbul (Şubat 2018 - Günümüz)
+- Aylık mizan ve bilanço hazırlığına katıldım.
+- Excel'de pivot tablolar ve DÜŞEYARA ile cari hesap mutabakatlarını yaptım. Her ay yaklaşık 300 cari hesap.
+- Mutabakat sürecini Excel makrosuyla hızlandırdım; işlem 2 günden 4 saate indi.
+- Yönetim için aylık maliyet raporları hazırladım.
+- Luca muhasebe programını kullandım.
+
+Muhasebe Elemanı — Demir Mali Müşavirlik, İstanbul (Eylül 2015 - Ocak 2018)
+- 25 firmanın KDV ve muhtasar beyannamelerini hazırladım.
+- Defter kayıtlarını girdim.
+
+EĞİTİM
+İstanbul Üniversitesi - İktisat (Lisans), 2011-2015, GNO 3.0
+
+KURSLAR VE PROJELER
+- Udemy: "SQL ve Veri Analizi" kursu (2024) tamamlandı
+- Coursera: Google Data Analytics Sertifikası (2025)
+- Kişisel proje: Borsa İstanbul hisse verilerini Python (pandas) ile çekip Power BI panosunda gösterdim (2025). GitHub: github.com/sedakorkmaz-ornek
+- Şirkette kendi inisiyatifimle Power BI'da nakit akışı panosu yaptım, finans müdürü haftalık toplantılarda kullanıyor.
+
+YETENEKLER
+Excel (ileri, VBA temel), SQL (temel-orta), Python (temel), Power BI (orta), Luca, Logo
+Muhasebe standartları, vergi mevzuatı (KDV, muhtasar)
+
+DİL
+İngilizce B2

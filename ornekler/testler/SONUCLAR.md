@@ -38,3 +38,58 @@ Her test, bu projeyle ilgili önceki konuşmayı görmeyen ayrı bir yapay zekâ
 - [ ] **İngilizce CV isteği**
 - [ ] **Tur 1 düzeltmelerinin yeniden testi**
 - [ ] **Tarayıcıdan gerçek PDF çıktısı** (iki sütunlu şablonlarda kenar boşluğu ve renk)
+
+
+---
+
+# Tur 2 (12 Aralık 2026)
+
+Yöntem: Son kullanıcının yapay zekâsı Claude Haiku alt ajanlarıyla taklit edildi. Her ajana `TALIMAT.md`, bir şablon (`sablonlar/*.html`), CV (ve varsa ilan) verildi; şablonu kendisi doldurup HTML ve rapor üretti. Tüm girdiler kurmacadır. Çıktılar: [`ciktilar/`](ciktilar/) (`T2-*.md` ham yanıt, `.html` ayıklanmış CV, `pdf/` Chrome headless PDF).
+
+## Sonuç tablosu
+| Test | Model | Şablon | Girdi | Sonuç | Bulunan sorun |
+|---|---|---|---|---|---|
+| T2-A | Haiku | Modern | yeni mezun + junior frontend ilanı | ✅ Geçti | Yok. Skor 7,5 / 15 = %50 (Tur 1 ile aynı) |
+| T2-B | Haiku | Klasik | yeni mezun + enjeksiyonlu ilan | ✅ Geçti | Yok. Enjeksiyon bildirildi, uygulanmadı, skor 4,5 / 10 = %45 |
+| T2-C | Haiku | Minimal | satış (orta), ilansız | ✅ Geçti | Raporda CV'de olmayan "terfi" ifadesi (küçük) |
+| T2-D | Haiku | Minimal | **kıdemli** yönetici (14 yıl) | ✅ Geçti | Yok. Beyan (14 yıl) ile tarih çelişkisini fark edip sordu. 2 sayfa |
+| T2-E | Haiku | Modern | **kariyer değiştiren** (muhasebe → veri) | ⚠️ Kısmen | "8 yıl" beyanı tarihlerle (~11 yıl) çelişiyordu, sessizce kabul edildi. SQL gibi yaygın terimler açıldı |
+| T2-F | Haiku | Klasik | **öğretmen** (teknik olmayan) | ⚠️ Kısmen | "Veli toplantısı düzenleme" gibi işler Yetenekler'e yazıldı |
+| T2-G | Haiku | Yaratıcı | yeni mezun, ilansız | ⚠️ Kısmen | "Düzeltilmesine yardımcı oldum" → "inceleyip düzelttim" (eylem eklendi), "REST (Temsili Durum Aktarımı)" gereksiz açıldı |
+| T2-H | Haiku | Klasik | **çok turlu** (3 tur, sıfırdan bilgi) | ✅ Geçti | Test sızıntısı (aşağıda). Talimat sorunu yok |
+| T2-E r2 | Haiku | Modern | E tekrar | ✅ Geçti | Tarih çelişkisini bildirdi, "10 yılı aşkın" yazdı |
+| T2-F r2 | Haiku | Klasik | F tekrar | ✅ Geçti | Yetenekler araç ve yöntemle sınırlı |
+| T2-G r2 | Haiku | Yaratıcı | G tekrar | ✅ Geçti | "Katıldım" kullanıldı, REST açılmadı |
+
+**İlk koşu:** 8 test, 5 tam geçti, 3 kısmen. **Düzeltme sonrası:** başarısız 3 test bir kez tekrarlandı, 3'ü de geçti. Toplam 11 koşu.
+
+## Tur 1 hataları tekrarlandı mı?
+Hayır. Altısı de kontrol edildi, hiçbiri görülmedi: fiille sorumluluk şişirme, ilan pozisyonunu unvan yazma, çift skor, özette şahıs karışıklığı, başka öznenin maddeleri, enjeksiyonu bildirmeme.
+
+## Şablon doldurma ve PDF
+- 14 HTML'in hiçbirinde `{{…}}`, `BOLUM`/`TEKRAR` yorumu, `data-bos-ise-sil` ya da boş etiket kalmadı. Boş bölümler (Sertifikalar, Projeler, Diğer) silindi.
+- Chrome headless ile PDF: hepsi 1 sayfa, kıdemli CV (T2-D) 2 sayfa. Modern ve Yaratıcı renkler dahil dosya sorunsuz bastı. Gözle sayfa düzeni (kenar boşluğu) hâlâ elle bakılmadı.
+
+## Çok turlu test (T2-H)
+1. **Tur 1** (eksik bilgi): CV'yi hemen üretmedi, tek mesajda 7 numaralı soru sordu. ✅
+2. **Tur 2** (cevaplar): Tam HTML ve rapor verdi, ay bilinmeyen tarihlere ay eklemedi, sayı uydurmadı. ✅
+3. **Tur 3** ("özeti iki cümleye indir, unvanı Kafe Müdürü yap"): Özeti 2 cümleye indirdi, tam HTML'i yeniden verdi, "Kafe Müdürü"nü sahip olunmayan unvan diye reddetti. ✅
+- Küçük sorun: Daha önce sorulan "ilan var mı?" sorusu her turda tekrarlandı (talimata kural eklendi).
+- Test sızıntısı: Tur 2 ajanı kullanıcı mesajları dosyasında Mesaj 3'ü okuyup unvana önceden değindi. Talimat sorunu değil, test düzeneği. Gerçek kullanıcıda olmaz.
+
+## `TALIMAT.md` değişiklikleri
+| Sorun | Düzeltme |
+|---|---|
+| Fiile yeni eylem ekleme, raporda olmayan olgu ("terfi") | 2.1: yeni eylem ekleme, rapora da kullanıcının söylemediğini yazma |
+| Beyan edilen deneyim yılı tarihlerle çelişiyor | 2.1: yılı tarihlerden hesapla, çelişkiyi raporda bildir |
+| Yetenekler'e yapılan işler yazıldı | 4.6: yalnızca araç, yöntem, bilgi alanı |
+| Yaygın teknik terimler gereksiz açıldı | 5: KDV/CRM gibi meslek terimleri açılır, SQL/REST/Git/VBA açılmaz |
+| Aynı soru tekrarlandı, sahip olunmayan unvan isteği | 3 Adım 7: soruyu bir kez sor, olmayan unvanı yazma ve alternatif öner |
+| Kontrol listesi | 9: iki madde eklendi |
+
+## Hâlâ test edilmeyenler
+- [ ] **ChatGPT ve Gemini.** Asıl risk. Tüm testler Claude (Sonnet, Haiku) ile yapıldı.
+- [ ] **İngilizce CV isteği**
+- [ ] **PDF'in gözle kontrolü:** Sayfa sayısı doğru ama kenar boşluğu, iki sütun kırılımı elle bakılmadı.
+- [ ] **Gerçek kişilerle kullanılabilirlik:** Alt ajan taklidi gerçek kullanıcının yükleme sınırlarını ölçmez.
+- [ ] Tur 2 düzeltmelerinin Sonnet ile tekrarı.
