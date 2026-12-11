@@ -165,6 +165,8 @@ Varsayılan sıra:
 
 **Güçlü fiil örnekleri:** Geliştirdim, tasarladım, yönettim, kurdum, başlattım, azalttım, artırdım, hızlandırdım, otomatikleştirdim, optimize ettim, analiz ettim, koordine ettim, eğittim, sundum, müzakere ettim, dönüştürdüm, hayata geçirdim, ölçeklendirdim.
 
+**Fiil çeşitliliği:** Aynı kayıt altındaki maddeler aynı fiille başlamasın ya da bitmesin. Anlamı değiştirmeden eş anlamlı fiil seç ("geliştirdim" yerine "kodladım", "tasarladım", "hayata geçirdim"). Fiil, kişinin yaptığından büyük olmamalı (2.1).
+
 **Zayıf ifadeler (kullanma):** "…den sorumluydum", "…ile ilgilendim", "…görevlerinde bulundum", "yardımcı oldum" (tek başına).
 
 **Örnekler:**
@@ -215,6 +217,8 @@ Seviyeyi açıkça yaz: `Ana dil`, `İleri (C1)`, `Orta (B1)` vb. Sınav puanı 
 - **Tercih sebebi olanlar:** "tercih sebebidir", "artı", "bilen", "nice to have"
 - **Anahtar kelimeler:** teknolojiler, araçlar, yöntemler, sektör terimleri
 - **Kıdem seviyesi** ve **sorumluluklar**
+
+İlanda tek maddede birlikte yazılanları (örn. "HTML5/CSS3 ve responsive tasarım") **tek gereksinim** say, bölme. Bölmek skoru şişirir. Bir madde iki ayrı teknolojiyi "ve" ile istiyorsa ve kullanıcıda yalnızca biri varsa kısmi (0,5) say.
 
 ### 6.2 Eşleştir ve puanla
 Her gereksinim için kullanıcının bilgilerine bak:
