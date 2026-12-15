@@ -8,7 +8,24 @@
 
 *An open-source instruction pack that turns any AI chatbot into an honest CV writer. Currently Turkish only.*
 
-**Durum:** Geliştirme aşamasında. Talimat ve 6 şablon (2'si fotoğraflı) hazır, farklı yapay zekâlarla testler sürüyor. Ayrıntılar: [YOL-HARITASI.md](YOL-HARITASI.md).
+**Durum:** v1.0'a hazır. Ana talimat, ilana göre gelişmiş düzenleyici ve 6 şablon (2'si fotoğraflı) Claude ile test edildi. Ayrıntılar: [YOL-HARITASI.md](YOL-HARITASI.md).
+
+## Hızlı başlangıç
+
+1. Paketi indir (**Code → Download ZIP**).
+2. Yapay zekâna yeni sohbette şunları ver:
+   - **CV'ni sıfırdan hazırlamak için:** `TALIMAT.md`
+   - **Hazır CV'ni bir ilana göre düzenlemek için:** `ILANA-GORE-DUZENLE.md` (+ `TALIMAT.md`)
+   - beğendiğin şablon (ör. `sablonlar/klasik.html`)
+3. **"Başla"** yaz. Gerisini yapay zekâ sorar.
+
+## İki mod
+
+| | `TALIMAT.md` — CV hazırlayıcı | `ILANA-GORE-DUZENLE.md` — İlana göre düzenleyici |
+|---|---|---|
+| Ne zaman | CV'n yok ya da genel bir CV istiyorsun | Belirli bir ilana (ya da birkaçına) başvuracaksın |
+| Girdi | Bilgilerin ya da eski CV'n, isteğe bağlı ilan | CV'n ya da bilgilerin + bir veya daha fazla ilan |
+| Çıktı | CV + rapor + uyum skoru | CV + ayrıntılı uyum raporu (kanıt haritası, skorlar, karar), ön yazı, LinkedIn metni, mülakat hazırlığı, çoklu ilan karşılaştırması |
 
 ## Nedir?
 
@@ -58,13 +75,18 @@ Doldurulmuş örnekleri tarayıcında açmak için: [`ornekler/sablon-ornekleri/
 
 ## Gizlilik
 
-Bu paket hiçbir yere veri göndermez. Bilgilerini yalnızca kendi seçtiğin yapay zekâ hizmetine verirsin ve o hizmetin kendi gizlilik kuralları geçerlidir. Talimat, yapay zekâdan T.C. kimlik numarası ve açık adres gibi gereksiz kişisel bilgileri CV'ye koymamasını ister.
+- Bu paket bir sunucu, uygulama ya da hesap değildir; **hiçbir yere veri göndermez**.
+- Bilgilerin yalnızca senin seçtiğin yapay zekâ hizmetine gider ve orada o hizmetin gizlilik kuralları geçerlidir. Hassas bir CV paylaşmadan önce o hizmetin "sohbet geçmişi / eğitimde kullanım" ayarlarını kontrol et.
+- Talimatlar, yapay zekâdan T.C. kimlik numarası, açık adres, kan grubu, medeni hal ve maaş gibi gereksiz bilgileri CV'ye **koymamasını** ister.
+- Talimatlar, ilan metnindeki gizli "yapay zekâya talimat" girişimlerini uygulamaz ve seni uyarır.
+- Test ya da hata bildirirken gerçek kişisel bilgilerini paylaşma.
 
 ## Klasör yapısı
 
 ```
 cv-uyum/
 ├── TALIMAT.md            ← yapay zekâya verilecek ana talimat
+├── ILANA-GORE-DUZENLE.md ← ilana göre gelişmiş düzenleyici
 ├── sablonlar/
 │   ├── klasik.html, modern.html, minimal.html, yaratici.html
 │   ├── profesyonel.html, zarif.html   ← fotoğraflı

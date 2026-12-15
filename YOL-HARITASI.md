@@ -82,7 +82,7 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
   - [x] HTML bozulmadan, tam olarak geliyor mu? 14/14 temiz, işaret kalmadı (Claude) ✅
   - [x] PDF tek / iki sayfaya düzgün sığıyor mu? Hepsi 1 sayfa, kıdemli 2 sayfa. Gözle kontrol bekliyor
   - [x] Uyum skoru tutarlı mı? Aynı girdide Tur 1 ve Tur 2 aynı skoru verdi ✅
-  - [ ] Aynı kontrolleri ChatGPT ve Gemini'de yap
+  - [ ] Aynı kontrolleri ChatGPT ve Gemini'de yap → v1.x
 - [~] Sonuçlara göre talimatı iyileştir: Tur 1 düzeltmeleri Tur 2'de doğrulandı, Tur 2 düzeltmeleri uygulandı ve başarısız 3 testte doğrulandı. ChatGPT ve Gemini sonrası yeniden bakılacak.
 - [ ] Dosya yükleme sınırlarını araştır: Talimat ve şablon ayrı mı yüklenecek, yoksa şablonlar talimatın içine mi gömülecek?
 
@@ -92,11 +92,11 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 
 ## Faz 4 — Dokümantasyon ve yayın (v1.0)
 
-- [ ] README: adım adım kullanım (her yapay zekâ için kısa rehber ve ekran görüntüleri)
-- [ ] "Hızlı başlangıç": kopyala-yapıştır tek mesajlık kullanım
-- [ ] Önce/sonra örnek görselleri
-- [ ] `KATKI.md`: yeni şablon nasıl eklenir
-- [ ] Gizlilik notu: verinin kullanıcının kendi yapay zekâ hesabında kaldığı
+- [x] README: adım adım kullanım ✅ (ekran görüntüleri → v1.x)
+- [x] "Hızlı başlangıç" ✅
+- [ ] Önce/sonra örnek görselleri → v1.x
+- [ ] `KATKI.md` → v1.x (şimdilik `sablonlar/ALANLAR.md` yeterli)
+- [x] Gizlilik notu ✅
 - [ ] GitHub Release v1.0 (zip olarak indirilebilir)
 
 **Çıktı:** Herkese açık ilk sürüm.
@@ -106,10 +106,10 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 ## Faz 5 — Sonrası (v1.x ve sonrası, isteğe bağlı)
 
 - [ ] **İngilizce destek** (talimat ve şablonlar, ya da kullanıcı diline göre otomatik)
-- [ ] **Ön yazı (cover letter)** üretimi: aynı ilandan
-- [ ] **Mülakat hazırlığı:** İlana göre olası sorular
+- [x] **Ön yazı** ✅ (`ILANA-GORE-DUZENLE.md`)
+- [x] **Mülakat hazırlığı** ✅ (`ILANA-GORE-DUZENLE.md`)
 - [ ] **Claude Skill / Custom GPT / Gemini Gem** sürümleri: tek tıkla kullanım
-- [ ] **LinkedIn profil metni** üretimi
+- [x] **LinkedIn profil metni** ✅ (`ILANA-GORE-DUZENLE.md`)
 - [ ] Topluluk şablonları galerisi
 
 ---

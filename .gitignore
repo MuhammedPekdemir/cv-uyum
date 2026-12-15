@@ -14,3 +14,6 @@ desktop.ini
 # Geçici dosyalar
 *.tmp
 *.pdf
+
+# Kişisel test verisi (gerçek CV, git dışı)
+ornekler/testler/ozel/
