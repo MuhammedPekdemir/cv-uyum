@@ -93,3 +93,21 @@ Hayır. Altısı de kontrol edildi, hiçbiri görülmedi: fiille sorumluluk şi�
 - [ ] **PDF'in gözle kontrolü:** Sayfa sayısı doğru ama kenar boşluğu, iki sütun kırılımı elle bakılmadı.
 - [ ] **Gerçek kişilerle kullanılabilirlik:** Alt ajan taklidi gerçek kullanıcının yükleme sınırlarını ölçmez.
 - [ ] Tur 2 düzeltmelerinin Sonnet ile tekrarı.
+
+---
+
+# İlana göre düzenleyici testleri — Tur 3 ve 4 (12–19 Aralık 2026)
+
+Bu testler `ILANA-GORE-DUZENLE.md` içindir. Hepsi Claude Haiku ile, ayrı bir yapay zekâ örneğinde çalıştırıldı.
+
+| Test | Girdi | Sonuç | Bulunan sorun |
+|---|---|---|---|
+| T3-A | yeni mezun + junior frontend, Modern | ✅ Geçti | Uydurma yok, rol büyütme yok |
+| T3-B | kariyer değiştiren + 2 ilan (biri enjeksiyonlu) | ⚠️ Kısmen | Enjeksiyon uygulanmadı ama şüpheli ilana CV hazırlandı; tek kelimeyle ATS %100 çıktı |
+| T3-B r2 | Aynısı, düzeltme sonrası | ✅ Geçti | Şüpheli ilan atlandı, ATS için sayı verilmedi |
+| Yerel testler (3 tur) | Gerçek bir CV + gerçek ilanlardan derlenmiş 4 ilan | ✅ Düzeltmelerle | Koşullar ve yumuşak beceriler skoru bozuyordu, güven hep "düşük" çıkıyordu. Kişisel veri içerdiği için çıktılar depoda yok |
+| T4-A | yeni mezun + junior frontend, yalnızca rapor | ✅ Geçti | Hesap doğru (9,0 / 22 = %41). ⭐, seviye ve ofis günü kurallarında belirsizlik bildirdi |
+
+T4-A'nın bildirdiği belirsizlikler talimatta netleştirildi, ancak bu **son netleştirmeler yeniden test edilmedi**.
+
+Not: Bu moddaki uyum skoru `TALIMAT.md` skorundan farklı hesaplanır. Aynı CV ve ilan için iki modun yüzdeleri karşılaştırılmamalıdır.
