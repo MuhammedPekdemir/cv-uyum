@@ -95,6 +95,7 @@ cv-uyum/
 ├── ornekler/
 │   ├── sablon-ornekleri/ ← örnek verilerle doldurulmuş şablonlar
 │   └── testler/          ← test CV'leri, ilanlar ve sonuçlar
+├── KATKI.md              ← katkı rehberi
 ├── YOL-HARITASI.md       ← proje planı
 ├── LICENSE
 └── README.md
@@ -102,7 +103,7 @@ cv-uyum/
 
 ## Katkı
 
-Her türlü katkıya açığız:
+Her türlü katkıya açığız. Adım adım anlatım: [KATKI.md](KATKI.md).
 
 - **Test:** Paketi ChatGPT ya da Gemini ile dene, sonucu bir [issue](../../issues) olarak paylaş. Hangi yapay zekâ, ne oldu, ne beklenirdi? (Gerçek kişisel bilgilerini paylaşma.)
 - **Yeni şablon:** [`sablonlar/ALANLAR.md`](sablonlar/ALANLAR.md) dosyasındaki kurallara uyan tek bir HTML dosyası yeterli.

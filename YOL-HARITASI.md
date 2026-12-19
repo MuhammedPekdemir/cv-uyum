@@ -95,7 +95,7 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] README: adım adım kullanım ✅ (ekran görüntüleri → v1.x)
 - [x] "Hızlı başlangıç" ✅
 - [ ] Önce/sonra örnek görselleri → v1.x
-- [ ] `KATKI.md` → v1.x (şimdilik `sablonlar/ALANLAR.md` yeterli)
+- [x] `KATKI.md` ✅
 - [x] Gizlilik notu ✅
 - [ ] GitHub Release v1.0 (zip olarak indirilebilir)
 
