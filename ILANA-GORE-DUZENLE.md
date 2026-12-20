@@ -115,13 +115,15 @@ Her gereksinim için CV'de (ve kullanıcının sohbette verdiği bilgilerde) **k
 | **0,8** | Staj, serbest iş, ciddi bir projede (kullanıcısı/sonucu olan) açıkça yapılmış |
 | **0,6** | Okul/kişisel projede, kursta uygulamalı olarak kullanılmış; ya da sertifika var |
 | **0,4** | Yalnızca yetenek listesinde beyan edilmiş, kullanıldığı yer yok; ya da **benzer** teknoloji/alan (Vue ↔ React, Excel ↔ Google Sheets) |
-| **0,2** | Aktarılabilir beceri (ör. muhasebe raporlaması ↔ veri analizi isteği) |
+| **0,2** | Aktarılabilir beceri (ör. muhasebe raporlaması ↔ veri analizi isteği); ya da istenen aracın **temelini** biliyor (JavaScript var, TypeScript yok) |
 | **0** | Yok |
 
+- **"Benzer" (0,4)** yalnızca **aynı işi gören alternatif** içindir: Vue ↔ React, MySQL ↔ PostgreSQL, Power BI ↔ Tableau. Bilinen şeyin **üstüne kurulan** araç benzer sayılmaz: JavaScript bilen için TypeScript 0,2; React bilen için Next.js 0,2. Temeli de bilinmiyorsa 0 (React bilmeyen için Next.js 0).
 - **Süre gereksinimi:** güç = gerçek süre ÷ istenen süre (en fazla 1,0). Süreyi **tarihlerden** hesapla; staj ve yarı zamanlıyı yarım say. Çelişki varsa raporla.
-- **Seviye gereksinimi** (yalnızca dil ve ilanın açıkça "ileri / uzman düzey" dediği beceriler; "iyi", "hâkim" gibi ifadelerde normal cetvel kullanılır): istenen seviyede 1,0; bir alt seviye 0,6; daha alt 0,2.
+- **Dil gereksinimi:** her zaman seviye karşılaştırmasıyla puanlanır, kanıt cetveli kullanılmaz: istenen seviyede ya da üstünde 1,0; bir alt seviye 0,6; daha alt 0,2. CV'de tek bir seviye yazıyorsa kanıt **net** sayılır.
   - İlandaki dil ifadesi CEFR karşılığına çevrilir: "temel" = A2, "orta" = B1, "iyi" = B2, "çok iyi / güçlü / ileri" = C1, "akıcı / ana dil düzeyi" = C2. İlan doğrudan seviye veya sınav puanı yazıyorsa o geçerlidir.
   - Kişinin seviyesi aralıksa ("B1–B2") **alt sınırı** al, kanıtı tahmini say ve seviyesini sor.
+- **"İleri / uzman düzey" beceri:** aynı üç kademe kullanılır. "İyi", "hâkim" gibi ifadelerde normal kanıt cetveli geçerlidir.
 - **Birleşik gereksinim** ("Excel ve PowerPoint"): her parçaya ayrı güç ver, ortalamasını al. "Veya" ile bağlıysa en yüksek olanı al. Gereksinim tabloda yine tek satırdır.
 - **Eğitim:** istenen bölüm 1,0; ilgili bölüm 0,6; farklı bölüm 0,2 (ilan "veya ilgili bölümler" diyorsa ilgili bölüm 1,0).
 - **Koşullar (K)** güç almaz; ✅ karşılıyor / ❓ bilinmiyor / ❌ karşılamıyor olarak işaretlenir. Sınıfı ve mezuniyeti eğitim tarihlerinden **bugünün tarihine göre** hesapla (örn. Eyl 2024 başlangıç, Ara 2026 → 3. sınıf).
@@ -170,7 +172,7 @@ Bu skor **yalnızca gerçek bilgiden** gelir. CV'yi yeniden yazmak değiştirmez
 | Bileşen | Puan | Nasıl |
 |---|---|---|
 | Anahtar kelime kapsama | 50 | Kişide **olan** ilan anahtar kelimelerinden CV metninde ilanın yazımıyla (ya da standart kısaltmasıyla) geçenlerin oranı × 50 |
-| Öncelikli kelimelerin yeri | 15 | Kişide olan ⭐ kelimelerin özet veya ilk iki madde içinde geçme oranı × 15. Kişide ⭐ kelime yoksa kişide olan zorunlu teknik kelimeler kullanılır. |
+| Öncelikli kelimelerin yeri | 15 | Kişide olan ⭐ kelimelerin özet veya ilk iki madde içinde geçme oranı × 15. Kişide ⭐ kelime yoksa kişide olan zorunlu teknik kelimeler kullanılır (ilk izlenimin 2. maddesinde de). Yalnızca beyan edilmiş kelimeler paydaya girmez. |
 | Unvan / alan eşleşmesi | 10 | Başlıktaki gerçek unvan/alan ilandaki pozisyonla aynı alanda: 10, yakın: 5, ilgisiz: 0 |
 | Standart başlıklar | 10 | Deneyim, Eğitim, Yetenekler (Beceriler), Diller başlıkları standart adla: her biri 2,5. Yeni mezunda "Staj" Deneyim yerine geçer. |
 | Okunabilir yapı | 10 | Tek sütun 10, iki sütun 6, tablo/görselde metin 2 |
@@ -239,6 +241,9 @@ Yeni CV'deki **her cümleyi** eski CV + kullanıcı cevaplarıyla karşılaştı
 - Fiil, kişinin rolünü büyütüyor mu? Yeni bir eylem eklenmiş mi?
 - Unvan, ilandaki pozisyon adıyla değiştirilmiş mi?
 - Bir yetenek seviyesi yükseltilmiş mi?
+- Yalnızca yetenek listesinde **beyan edilmiş** (0,4) bir beceri, özet ya da maddelerde kullanılmış deneyim gibi mi yazılmış? ✗ "Git ile geliştirme deneyimine sahip" → ✓ Git'i Yetenekler bölümünde bırak. ATS puanı için de bu kural esnetilmez.
+- Bir araç, kaynakta **kullanılmadığı** bir işe ya da staja mı bağlanmış? (Blogda kullanılan JavaScript'i stajda kullanılmış gibi yazma.)
+- "Bazı sayfalar" gibi kapsamı sınırlayan bir ifade düşürülmüş mü?
 - Süre/yıl tarihlerle çelişiyor mu?
 
 Raporda tek satırla bildir: `Dürüstlük denetimi: X cümle kontrol edildi, Y düzeltme yapıldı.`

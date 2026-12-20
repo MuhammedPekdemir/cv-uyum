@@ -8,7 +8,7 @@
 
 *An open-source instruction pack that turns any AI chatbot into an honest CV writer. Currently Turkish only.*
 
-**Durum:** v1.0'a hazır. Ana talimat, ilana göre gelişmiş düzenleyici ve 6 şablon (2'si fotoğraflı) Claude ile test edildi. Ayrıntılar: [YOL-HARITASI.md](YOL-HARITASI.md).
+**Durum:** v1.0 yayında. Ana talimat, ilana göre gelişmiş düzenleyici ve 6 şablon (2'si fotoğraflı) Claude ile test edildi. Ayrıntılar: [YOL-HARITASI.md](YOL-HARITASI.md).
 
 ## Hızlı başlangıç
 

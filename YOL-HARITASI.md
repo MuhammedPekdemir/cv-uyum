@@ -97,7 +97,7 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [ ] Önce/sonra örnek görselleri → v1.x
 - [x] `KATKI.md` ✅
 - [x] Gizlilik notu ✅
-- [ ] GitHub Release v1.0 (zip olarak indirilebilir)
+- [x] GitHub Release v1.0 (zip olarak indirilebilir) ✅
 
 **Çıktı:** Herkese açık ilk sürüm.
 

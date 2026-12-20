@@ -96,7 +96,7 @@ Hayır. Altısı de kontrol edildi, hiçbiri görülmedi: fiille sorumluluk şi�
 
 ---
 
-# İlana göre düzenleyici testleri — Tur 3 ve 4 (12–19 Aralık 2026)
+# İlana göre düzenleyici testleri — Tur 3–5 (12–20 Aralık 2026)
 
 Bu testler `ILANA-GORE-DUZENLE.md` içindir. Hepsi Claude Haiku ile, ayrı bir yapay zekâ örneğinde çalıştırıldı.
 
@@ -108,6 +108,13 @@ Bu testler `ILANA-GORE-DUZENLE.md` içindir. Hepsi Claude Haiku ile, ayrı bir y
 | Yerel testler (3 tur) | Gerçek bir CV + gerçek ilanlardan derlenmiş 4 ilan | ✅ Düzeltmelerle | Koşullar ve yumuşak beceriler skoru bozuyordu, güven hep "düşük" çıkıyordu. Kişisel veri içerdiği için çıktılar depoda yok |
 | T4-A | yeni mezun + junior frontend, yalnızca rapor | ✅ Geçti | Hesap doğru (9,0 / 22 = %41). ⭐, seviye ve ofis günü kurallarında belirsizlik bildirdi |
 
-T4-A'nın bildirdiği belirsizlikler talimatta netleştirildi, ancak bu **son netleştirmeler yeniden test edilmedi**.
+| T5-A | yeni mezun + junior frontend, rapor + CV (Klasik) | ⚠️ Kısmen | Uyum %40. Özette yalnızca beyan edilmiş Git "deneyim" gibi yazıldı |
+| T5-B | Aynısı, yalnızca rapor | ⚠️ Kısmen | Uyum %48. TypeScript "benzer" sayıldı, skor T5-A'dan 8 puan farklı |
+| T5-A r2 | Düzeltme sonrası | ⚠️ Kısmen | Uyum %41. Git yalnızca Yetenekler'de. Özette JavaScript'in hangi işte kullanıldığı belirsiz, "bazı sayfalar" sınırı düşmüş, "ilgilendim" → "gerçekleştirdim" olmuş |
+| T5-B r2 | Düzeltme sonrası | ✅ Geçti | Uyum %44 |
+
+**Tutarlılık:** Aynı CV ve ilanda iki deneme arasındaki fark 8 puandan 3 puana indi; dört denemede de karar aynı (🟠). Uyum skoru ±birkaç puan oynayabilir, karar bandı sınırına yakın skorlar buna göre okunmalı. Kalan 3 puanlık fark TypeScript satırından geliyor (0 / 0,2).
+
+T5 r2'den sonra üç küçük netleştirme daha eklendi (cetvelde 0,2 örneği, aracı yanlış işe bağlamama, kapsam sınırını koruma). Bunlar yeniden test edilmedi.
 
 Not: Bu moddaki uyum skoru `TALIMAT.md` skorundan farklı hesaplanır. Aynı CV ve ilan için iki modun yüzdeleri karşılaştırılmamalıdır.

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  CV Uyum — Klasik şablon
+  Tek sütun, serif başlıklar, siyah-gri. ATS uyumu en yüksek şablon.
+-->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elif Yılmaz — Özgeçmiş</title>
+<style>
+  @page { size: A4; margin: 11mm 15mm; }
+  * { box-sizing: border-box; }
+  html { background: #e9e9e9; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 10pt;
+    line-height: 1.34;
+    color: #1a1a1a;
+  }
+  .sayfa {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 14mm 16mm;
+    background: #fff;
+    box-shadow: 0 1px 8px rgba(0,0,0,.15);
+  }
+
+  /* Başlık */
+  header { text-align: center; margin-bottom: 4mm; }
+  h1 {
+    margin: 0;
+    font-size: 21pt;
+    font-weight: normal;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .unvan { margin: 1mm 0 2mm; font-size: 11pt; font-style: italic; color: #444; }
+  .iletisim { font-size: 9.5pt; color: #333; }
+  .iletisim span + span::before { content: "  ·  "; white-space: pre; color: #888; }
+
+  /* Bölümler */
+  section { margin-top: 3.5mm; }
+  h2 {
+    margin: 0 0 2mm;
+    padding-bottom: .8mm;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 10.5pt;
+    font-weight: bold;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  p { margin: 0; }
+
+  /* Kayıtlar */
+  .kayit { margin-bottom: 3mm; break-inside: avoid; }
+  .kayit:last-child { margin-bottom: 0; }
+  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+  .baslik { font-weight: bold; }
+  .tarih { white-space: nowrap; font-size: 10pt; color: #333; }
+  .alt { font-style: italic; color: #444; }
+  ul { margin: .8mm 0 0; padding-left: 5mm; }
+  li { margin-bottom: .5mm; }
+
+  /* Satır listeleri (yetenek, dil, diğer) */
+  .satir { margin-bottom: .6mm; }
+  .satir b { font-weight: bold; }
+
+  @media print {
+    html { background: none; }
+    .sayfa { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sayfa">
+
+  <header>
+    <h1>Elif Yılmaz</h1>
+    <p class="unvan">Bilgisayar Mühendisliği Mezunu | Frontend Geliştirme</p>
+    <p class="iletisim">
+      <span>İzmir</span><span>0555 000 00 00</span><span>elif.yilmaz.ornek@example.com</span><span>github.com/elifyilmaz-ornek</span>
+    </p>
+  </header>
+
+  <section>
+    <h2>Profesyonel Özet</h2>
+    <p>Bilgisayar Mühendisliği mezunu; JavaScript ve HTML/CSS ile frontend geliştirme alanında 3 aylık staj ve bitirme projesi deneyimine sahip. Vue.js ile şirket içi panel sayfaları ve 200'den fazla öğrencinin kullandığı kampüs etkinlik uygulamasının frontend kısmını geliştirdi.</p>
+  </section>
+
+  <section>
+    <h2>Eğitim</h2>
+    <div class="kayit">
+      <div class="ust"><span class="baslik">Bilgisayar Mühendisliği (Lisans)</span><span class="tarih">2020 – 2024</span></div>
+      <div class="alt">Ege Üniversitesi</div>
+      <div>GNO: 3.12</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projeler</h2>
+    <div class="kayit">
+      <div class="ust"><span class="baslik">Kampüs Etkinlik Uygulaması (Bitirme Projesi)</span><span class="tarih">2024</span></div>
+      <div class="alt">Vue.js, Firebase</div>
+      <ul>
+        <li>Vue.js ve Firebase ile 4 kişilik ekipte uygulamanın frontend kısmını geliştirdim.</li>
+        <li>Bölümde 200'den fazla öğrencinin kullandığı uygulamanın arayüzünü kodladım.</li>
+      </ul>
+    </div>
+    <div class="kayit">
+      <div class="ust"><span class="baslik">Kişisel Blog Sitesi</span></div>
+      <div class="alt">Kişisel proje</div>
+      <ul>
+        <li>Kişisel blog sitemi HTML, CSS ve JavaScript ile geliştirdim.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>İş Deneyimi</h2>
+    <div class="kayit">
+      <div class="ust"><span class="baslik">Yazılım Stajyeri</span><span class="tarih">Tem 2023 – Eyl 2023</span></div>
+      <div class="alt">Deniz Teknoloji A.Ş., İzmir</div>
+      <ul>
+        <li>Şirketin iç panel uygulamasının frontend tarafında Vue.js ile sayfalar geliştirdim.</li>
+        <li>Uygulamadaki hataların düzeltilmesine katıldım.</li>
+        <li>REST API'lerden veri çekme çalışmalarını gerçekleştirdim.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Yetenekler</h2>
+    <p class="satir"><b>Frontend:</b> JavaScript, Vue.js, HTML, CSS</p>
+    <p class="satir"><b>Araçlar:</b> Git, Firebase, REST API</p>
+    <p class="satir"><b>Programlama:</b> Python (temel)</p>
+  </section>
+
+  <section>
+    <h2>Diller</h2>
+    <p class="satir"><b>İngilizce:</b> Orta (B1)</p>
+  </section>
+
+</div>
+</body>
+</html>
