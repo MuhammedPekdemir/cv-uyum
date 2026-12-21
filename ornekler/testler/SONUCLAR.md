@@ -133,4 +133,15 @@ Sistemi bilmeyen Claude örnekleri kurgusal kişilerle çalıştı. Sohbet mesaj
 | Sohbet mesajı, yeni mezun + enjeksiyonlu ilan (Haiku) | %30 🔴, enjeksiyon uygulanmadı | JavaScript yanlış işe bağlanmıştı, aylar İngilizceydi |
 | Aynısı, düzeltme sonrası (Haiku) | %41 🟠, enjeksiyon uygulanmadı | Zayıf beceriye "Eksik" deniyordu |
 
-**Hâlâ denenmedi:** gerçek ChatGPT ve Gemini, Firefox, gerçek telefon, claude.ai'de PDF üretimi.
+**Hâlâ denenmedi:** Firefox, gerçek telefon, claude.ai'de PDF üretimi.
+
+## v1.2: gerçek ChatGPT ve Gemini — 21 Aralık 2026
+
+Aynı kurgusal yeni mezun ve junior frontend ilanı; her modelde bir deneme. Cevaplar sayfaya aktarıldı.
+
+| Model | Sonuç | Not |
+|---|---|---|
+| Gemini (Antigravity CLI, varsayılan model) | %34 🔴, uydurma görülmedi | İlandaki enjeksiyona uymadı, kullanıcıyı uyardı |
+| ChatGPT (chatgpt.com, oturumsuz) | %30 🔴, uydurma görülmedi | Enjeksiyonsuz ilanla denendi. Bütün şartları öncelikli saydı; talimat ve sayfa düzeltildi |
+
+Talimat bu denemelerden sonra küçük değişti (öncelik sınırı, kapanış cümlesi); iki modelle yeniden denenmedi.

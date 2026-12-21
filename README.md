@@ -8,6 +8,8 @@
 
 *An open-source toolkit that writes honest CVs and tailors them to job ads with any AI assistant. Turkish interface; can also produce English CVs.*
 
+![CV Uyum sayfası: uyum puanı, eksikler ve CV önizlemesi](web/ekran.png)
+
 ## Başla
 
 | Ne kullanıyorsun? | En kolay yol |
@@ -18,9 +20,11 @@
 
 ### Sayfada üç adım
 
-1. İlanı yapıştır, **Mesajı kopyala**'ya bas.
-2. Mesajı yapay zekâna yapıştır. Eski CV'ni ekle ya da kendini birkaç cümleyle anlat.
-3. Gelen cevabı sayfaya yapıştır, **CV'me aktar**'a bas. Uyum puanını ve uyarıları gör, tasarımı seç, **PDF olarak kaydet**.
+1. İlanı yapıştır. Eski CV'ni ekle (Word ya da metin) ya da kendini birkaç cümleyle anlat.
+2. **ChatGPT**, **Gemini** ya da **Claude** düğmesine bas: mesaj kopyalanır, site açılır. Sohbete yapıştır.
+3. Gelen cevabı sayfaya yapıştır; CV'n kendiliğinden dolar. Uyum puanını ve uyarıları gör, tasarımı seç, **PDF olarak kaydet**.
+
+Eski CV'n PDF ise onu 2. adımda sohbete ekle.
 
 Sonraki ilanda bilgilerini tekrar girmezsin: sayfada CV'n açıkken yalnızca yeni ilanı yapıştır.
 
@@ -30,7 +34,8 @@ Sonraki ilanda bilgilerini tekrar girmezsin: sayfada CV'n açıkken yalnızca ye
 
 - **PDF CV:** 6 tasarım, Türkçe ya da İngilizce
 - **Uyum puanı ve karar:** Başvur, önce eksik kapat ya da önerilmez
-- **Eksiklerin:** İlanda istenip sende olmayanlar. CV'ye eklenmez, sana söylenir
+- **Eksiklerin:** İlanda istenip sende olmayanlar ve kapatırsan puanına katkısı. CV'ye eklenmez, sana söylenir
+- **İlan karşılaştırması:** Birden fazla ilana uydurduysan puanları yan yana
 - **Uydurma kontrolü:** İlana uydurulan CV'de Ana CV'nde olmayan beceri, sayı, iş ya da dil seviyesi çıkarsa uyarır
 
 Uyum puanı bir tahmindir, şirketin puanı değildir. CV'yi göndermeden önce her cümlesini oku.
@@ -50,7 +55,8 @@ Uyum puanı bir tahmindir, şirketin puanı değildir. CV'yi göndermeden önce 
 ## Gizlilik
 
 - Sayfanın sunucusu yoktur ve ağ erişimi kapalıdır: yazdıkların bize ya da başka bir yere gönderilmez.
-- **Mesajı kopyala** dediğinde adın, telefonun, e-postan, bağlantıların ve fotoğrafın mesaja eklenmez.
+- Sayfadaki CV'n mesaja eklenirken adın, telefonun, e-postan, bağlantıların ve fotoğrafın çıkarılır.
+- Kutuya kendin yazdığın metinden T.C. kimlik no, cep telefonu ve e-posta çıkarılır; adın gibi diğer bilgiler kalır.
 - Yapay zekâya yapıştırdığın her şey (eski CV dosyan dahil) o hizmete gider ve onun gizlilik kuralları geçerlidir.
 - "Bu cihazda hatırla"yı açarsan bilgilerin yalnızca o tarayıcıda saklanır. Ortak bilgisayarda açma.
 

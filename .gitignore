@@ -17,3 +17,6 @@ desktop.ini
 
 # Kişisel test verisi (gerçek CV, git dışı)
 ornekler/testler/ozel/
+
+# Test sırasında oluşan geçici tarayıcı profili
+web/p-*/

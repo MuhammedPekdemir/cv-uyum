@@ -5,101 +5,190 @@
 <!-- Ağ erişimi bilerek kapalı: sayfa hiçbir adrese veri gönderemez. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CV'ni hazırla, iş ilanına uydur, PDF olarak kaydet. Ücretsiz, üyelik yok, bilgilerin cihazında kalır.">
+<meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d4a3b'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%23c9f26b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>CV Uyum</title>
 <style>
   :root {
-    --zemin: #eceeea; --kart: #fff; --yazi: #1c2622; --soluk: #5a6761; --cizgi: #d3d9d4;
-    --ana: #14594a; --ana-koyu: #0d4438; --ana-acik: #e3efea; --hata: #a3301f;
+    --zemin: #f3f6f4; --kart: #fff; --ic: #f7f9f8; --yazi: #10211b; --soluk: #55655e; --cizgi: #dbe3de; --kenar: #b4c1ba;
+    --ana: #0d4a3b; --ana-ust: #0a3a2e; --ana-yazi: #fff; --vurgu: #c9f26b; --vurgu-yazi: #14301f; --secili: #e2efe9;
+    --masa: #e3e9e5; --iyi: #177a4c; --orta: #8a6100; --kotu: #b0301c; --kotu-zemin: #fdeeea; --orta-zemin: #fdf4dc;
+    --golge: 0 1px 2px rgb(16 33 27 / .05), 0 6px 20px rgb(16 33 27 / .05);
     color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --zemin: #0e1513; --kart: #17211d; --ic: #111a17; --yazi: #e9f1ed; --soluk: #a0b0a8; --cizgi: #293631; --kenar: #4a5b54;
+      --ana: #c9f26b; --ana-ust: #d8f98a; --ana-yazi: #14301f; --secili: #24352e;
+      --masa: #0a100e; --iyi: #6fd6a0; --orta: #f0c766; --kotu: #ff9b86; --kotu-zemin: #351d18; --orta-zemin: #302811;
+      --golge: none;
+      color-scheme: dark;
+    }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
-  body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; display: flex; flex-direction: column; }
+  body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; display: flex; flex-direction: column; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, p { margin: 0; }
+  h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; text-wrap: balance; }
   button, input, textarea, select { font: inherit; color: inherit; }
-  button { cursor: pointer; border: 1px solid var(--cizgi); background: var(--kart); border-radius: 6px; padding: 7px 13px; min-height: 40px; }
-  button:hover { border-color: var(--ana); }
-  button.ana { background: var(--ana); border-color: var(--ana); color: #fff; font-weight: 600; }
-  button.ana:hover { background: var(--ana-koyu); }
-  button.tehlike { color: var(--hata); }
-  :focus-visible { outline: 3px solid #6fb3a0; outline-offset: 1px; }
+  button, .buton { cursor: pointer; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); border-radius: 10px; padding: 8px 14px; min-height: 42px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: background .15s, border-color .15s; }
+  button:hover, .buton:hover { border-color: var(--kenar); background: var(--secili); }
+  button.ana { background: var(--ana); border-color: var(--ana); color: var(--ana-yazi); font-weight: 600; }
+  button.ana:hover { background: var(--ana-ust); }
+  button.duz { border: 0; background: none; padding: 4px 2px; min-height: 32px; color: var(--yazi); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--kenar); }
+  button.duz:hover { text-decoration-color: currentColor; }
+  button.tehlike { color: var(--kotu); }
+  :focus-visible { outline: 3px solid #4fb08d; outline-offset: 2px; }
   [hidden] { display: none !important; }
 
-  .ust-cubuk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 18px; background: var(--kart); border-bottom: 1px solid var(--cizgi); }
-  .marka { font-size: 19px; font-weight: 700; margin: 0; }
-  .gizlilik { color: var(--soluk); font-size: 14px; flex: 1 1 220px; }
-  .ust-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ust-cubuk { display: flex; align-items: center; gap: 10px 16px; padding: 10px 20px; background: var(--kart); border-bottom: 1px solid var(--cizgi); }
+  .marka { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 700; white-space: nowrap; }
+  .marka svg { width: 28px; height: 28px; flex: none; }
+  .gizlilik { color: var(--soluk); font-size: 14px; flex: 1; }
+  .ust-dugmeler { display: flex; gap: 8px; }
 
-  .govde { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(380px, 1fr) minmax(0, 1.15fr); }
-  .form { overflow-y: auto; padding: 16px 18px 60px; }
-  .onizleme { overflow: auto; background: #d9ddd8; border-left: 1px solid var(--cizgi); position: relative; }
-  .sablonlar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: #d9ddd8; border-bottom: 1px solid #c6ccc6; }
-  .sablonlar button[aria-pressed="true"] { background: var(--ana); color: #fff; border-color: var(--ana); }
-  .cerceve { overflow: hidden; margin: 0 auto; }
-  iframe { border: 0; display: block; width: 874px; height: 1200px; transform-origin: 0 0; }
-  .bos { margin: 60px auto; max-width: 340px; text-align: center; color: var(--soluk); }
+  .govde { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(400px, 1fr) minmax(0, 1.2fr); }
+  .sol { display: flex; flex-direction: column; min-height: 0; }
+  .cv-bar { display: flex; align-items: center; gap: 8px; padding: 14px 20px 0; }
+  .cv-bar select { flex: 1; min-width: 0; font-weight: 600; text-overflow: ellipsis; }
+  .sekmeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 12px 20px 0; padding: 4px; background: var(--masa); border-radius: 13px; }
+  .sekmeler button { border: 0; background: none; min-height: 40px; padding: 6px; color: var(--soluk); }
+  .sekmeler button:hover { color: var(--yazi); }
+  .sekmeler button[aria-pressed="true"] { background: var(--kart); color: var(--yazi); font-weight: 600; box-shadow: var(--golge); }
+  .sekmeler [data-git="cv"] { display: none; }
+  .rozet { font-size: 13px; font-weight: 700; padding: 0 7px; border-radius: 99px; background: var(--vurgu); color: var(--vurgu-yazi); }
+  .rozet.agir { background: var(--kotu); color: var(--kart); }
 
-  .kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
-  .cv-satir { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-  .cv-satir .alan { flex: 1 1 170px; }
+  .form { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 18px 20px 60px; }
+  .panel { display: none; }
+  body[data-sekme="hazirla"] [data-panel="hazirla"], body[data-sekme="form"] [data-panel="form"], body[data-sekme="cv"] [data-panel="form"], body[data-sekme="sonuc"] [data-panel="sonuc"] { display: block; }
+
+  .menu { position: relative; }
+  .menu > summary { list-style: none; border: 1px solid var(--cizgi); background: var(--kart); border-radius: 10px; min-height: 42px; padding: 8px 14px; font-weight: 400; display: flex; align-items: center; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary:hover { border-color: var(--kenar); background: var(--secili); }
+  .menu-ic { position: absolute; right: 0; top: calc(100% + 6px); z-index: 8; width: min(340px, calc(100vw - 32px)); padding: 14px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; box-shadow: 0 14px 44px rgb(0 0 0 / .2); display: grid; gap: 8px; }
+  .menu-ic hr { width: 100%; border: 0; border-top: 1px solid var(--cizgi); margin: 4px 0; }
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .hatirla { display: flex; gap: 10px; align-items: center; padding: 10px 20px 0; font-size: 14px; }
+  .hatirla small { color: var(--soluk); font-size: 13px; }
+  input[type="checkbox"].anahtar { appearance: none; flex: none; width: 38px; height: 22px; margin: 0; border-radius: 99px; background: var(--kenar); position: relative; cursor: pointer; transition: background .15s; }
+  .anahtar::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .anahtar:checked { background: var(--iyi); }
+  .anahtar:checked::after { transform: translateX(16px); }
+
+  .giris { margin: 6px 0 18px; }
+  .giris h2 { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.14; letter-spacing: -.02em; font-weight: 700; }
+  .giris p { margin-top: 8px; color: var(--soluk); max-width: 54ch; }
+  .adimlar { list-style: none; margin: 0; padding: 0; }
+  .adim { position: relative; padding: 0 0 22px 46px; }
+  .adim::before { content: attr(data-no); position: absolute; left: 0; top: 0; width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--secili); }
+  .adim::after { content: ""; position: absolute; left: 15px; top: 37px; bottom: 6px; width: 1px; background: var(--cizgi); }
+  .adim:last-child::after { display: none; }
+  .adim.simdi::before { background: var(--vurgu); color: var(--vurgu-yazi); }
+  .adim h3 { font-size: 17px; line-height: 31px; margin-bottom: 6px; }
+  .adim .alan + .alan, .adim .alan + .onay { margin-top: 12px; }
+  .araclar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; }
+  .alan-ust { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-bottom: 4px; font-size: 14px; }
+  .alan-ust button { font-size: 14px; white-space: nowrap; flex: none; }
+
+  .kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
   .cv-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .not { color: var(--soluk); font-size: 14px; margin: 6px 0 0; }
-  .onay { display: flex; gap: 9px; align-items: start; margin-top: 12px; }
-  .onay input { width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--ana); flex: none; }
-
+  .onay { display: flex; gap: 10px; align-items: start; margin-top: 12px; }
+  .onay input { width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--iyi); flex: none; }
   details.kutu { padding: 0; }
-  summary { padding: 12px 14px; font-weight: 600; cursor: pointer; }
+  summary { padding: 14px 16px; font-weight: 600; cursor: pointer; border-radius: 14px; }
   summary .sayi { color: var(--soluk); font-weight: 400; margin-left: 4px; }
-  .ic { padding: 2px 14px 14px; }
-  .alanlar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .ic { padding: 2px 16px 16px; }
+  .alanlar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .alan { display: block; min-width: 0; }
   .alan.genis { grid-column: 1 / -1; }
-  .alan > span { display: block; font-size: 14px; color: var(--soluk); margin-bottom: 3px; }
-  .alan input, .alan textarea, .alan select { width: 100%; border: 1px solid #b9c2bb; border-radius: 6px; padding: 8px 10px; background: #fff; min-height: 40px; }
-  .alan textarea { resize: vertical; min-height: 96px; }
-  .kayit { border: 1px solid var(--cizgi); border-radius: 7px; padding: 12px; margin-bottom: 10px; background: #fafbf9; }
+  .alan > span { display: block; font-size: 14px; color: var(--soluk); margin-bottom: 4px; }
+  input:not([type="checkbox"]), textarea, select { width: 100%; border: 1px solid var(--kenar); border-radius: 10px; padding: 8px 11px; background: var(--kart); min-height: 42px; }
+  .kayit input, .kayit textarea { background: var(--kart); }
+  ::placeholder { color: var(--soluk); opacity: .85; }
+  textarea { resize: vertical; min-height: 96px; display: block; }
+  .kayit { border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--ic); }
   .kayit-ust { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
   .kayit-ust b { flex: 1; font-size: 14px; }
   .kayit-ust button { padding: 4px 10px; font-size: 14px; min-height: 36px; }
-  .foto-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .foto-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
   .foto-satir img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; }
+  .durum { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .durum button { min-height: 34px; padding: 3px 12px; font-size: 14px; border-radius: 99px; color: var(--soluk); }
+  .durum button.tamam { color: var(--yazi); background: var(--secili); border-color: transparent; }
 
-  .adim { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--cizgi); }
-  .adim:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-  .adim > b { display: block; margin-bottom: 6px; }
-  .adim .alan textarea { min-height: 76px; }
-  .puan { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 4px; }
-  .puan strong { font-size: 30px; line-height: 1.1; }
-  .kontrol { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
-  .kontrol li { margin-bottom: 4px; }
-  .kontrol .agir { color: var(--hata); font-weight: 600; }
-  .kutu h2 { font-size: 16px; margin: 0 0 6px; }
-  .kutu h2 + .kontrol { margin-top: 0; }
-  .kutu .kontrol + h2 { margin-top: 14px; }
-  .sablonlar select { min-height: 40px; border: 1px solid var(--cizgi); border-radius: 6px; padding: 0 8px; background: var(--kart); }
+  .puan { display: flex; align-items: center; gap: 18px; }
+  .halka { position: relative; width: 116px; height: 116px; flex: none; }
+  .halka svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .halka circle { fill: none; stroke-width: 11; stroke: var(--masa); }
+  .halka circle + circle { stroke: var(--renk); stroke-linecap: round; }
+  .halka strong { position: absolute; inset: 0; display: grid; place-items: center; font-size: 29px; letter-spacing: -.02em; }
+  .puan h2 { font-size: 22px; line-height: 1.2; }
+  .kutu h3 { font-size: 16px; margin-bottom: 8px; }
+  .kontrol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .kontrol li { display: flex; align-items: start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ic); font-size: 15px; }
+  .kontrol li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .kontrol li small { display: block; color: var(--soluk); font-size: 13.5px; }
+  .kontrol b { font-weight: 600; }
+  .kontrol .agir { background: var(--kotu-zemin); }
+  .kontrol .hafif { background: var(--orta-zemin); }
+  .kontrol button { min-height: 32px; padding: 2px 11px; font-size: 14px; flex: none; }
+  .etk { flex: none; min-width: 58px; font-size: 13px; line-height: 22px; font-weight: 600; color: var(--soluk); }
+  .etk.var { color: var(--iyi); } .etk.zayif { color: var(--orta); } .etk.yok { color: var(--kotu); }
+  .ilanlar button { width: 100%; justify-content: start; text-align: left; margin-bottom: 6px; }
+  .ilanlar button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ilanlar button[aria-current="true"] { border-color: var(--ana); background: var(--secili); }
 
-  .bildirim { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9; width: max-content; max-width: calc(100vw - 32px); background: #1c2622; color: #fff; padding: 11px 16px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-  .bildirim button { background: transparent; color: #fff; border-color: #7d8a84; }
-  .sekmeler { display: none; }
+  .onizleme { overflow: auto; scrollbar-width: thin; background: var(--masa); border-left: 1px solid var(--cizgi); position: relative; }
+  .sablonlar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 10px 14px; background: var(--masa); border-bottom: 1px solid var(--cizgi); overflow-x: auto; scrollbar-width: thin; }
+  .sablonlar button { flex: none; flex-direction: column; gap: 4px; border-color: transparent; background: none; padding: 6px 8px; font-size: 13px; line-height: 1.2; color: var(--soluk); }
+  .sablonlar button svg { width: 38px; height: 50px; border-radius: 4px; box-shadow: 0 0 0 1px rgb(16 33 27 / .16); display: block; }
+  .sablonlar button:hover { color: var(--yazi); }
+  .sablonlar button[aria-pressed="true"] { background: var(--kart); color: var(--yazi); font-weight: 600; }
+  .sablonlar button[aria-pressed="true"] svg { box-shadow: 0 0 0 2px var(--iyi); }
+  .sablonlar select { flex: none; width: auto; margin-left: auto; }
+  .bilgi-satir { display: flex; justify-content: center; gap: 8px; padding: 12px 14px 0; font-size: 14px; color: var(--soluk); text-align: center; }
+  .cerceve { overflow: hidden; margin: 0 auto; }
+  iframe { border: 0; display: block; width: 874px; height: 1200px; transform-origin: 0 0; color-scheme: light; }
 
+  .bildirim { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9; width: max-content; max-width: min(560px, calc(100vw - 32px)); background: #10211b; color: #fff; padding: 12px 18px; border-radius: 13px; display: flex; gap: 8px 14px; align-items: center; box-shadow: 0 10px 34px rgb(0 0 0 / .28); }
+  .bildirim button { background: var(--vurgu); color: var(--vurgu-yazi); border: 0; min-height: 34px; padding: 4px 12px; font-weight: 600; flex: none; }
+
+  @media (max-width: 1080px) { .gizlilik { font-size: 13px; } .govde { grid-template-columns: minmax(380px, 1fr) minmax(0, 1fr); } }
   @media (max-width: 860px) {
     html, body { height: auto; }
-    .govde { display: block; }
-    .form, .onizleme { overflow: visible; border: 0; }
-    .form { padding: 12px 12px 90px; }
-    .onizleme { padding-bottom: 90px; min-height: 70vh; }
+    .ust-cubuk { padding: 10px 14px; flex-wrap: wrap; position: sticky; top: 0; z-index: 6; }
+    .gizlilik { order: 3; flex-basis: 100%; }
+    .ust-dugmeler { margin-left: auto; }
+    #ayri-ac { display: none; }
+    .govde, .sol { display: block; }
+    .cv-bar { padding: 12px 14px 0; } .hatirla { padding: 10px 14px 0; }
+    .form { overflow: visible; padding: 16px 14px 100px; }
+    .onizleme { overflow: visible; border: 0; padding-bottom: 100px; min-height: 70vh; margin-top: 12px; }
     .sablonlar { position: static; }
-    body[data-sekme="form"] .onizleme, body[data-sekme="cv"] .form { display: none; }
-    .sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 12px; background: var(--kart); border-top: 1px solid var(--cizgi); z-index: 5; }
-    .sekmeler button[aria-pressed="true"] { background: var(--ana-acik); border-color: var(--ana); font-weight: 600; }
-    .bildirim { bottom: 74px; }
+    body:not([data-sekme="cv"]) .onizleme, body[data-sekme="cv"] .form { display: none; }
+    .sekmeler { position: fixed; bottom: 0; left: 0; right: 0; z-index: 7; margin: 0; grid-template-columns: repeat(4, 1fr); border-radius: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--kart); border-top: 1px solid var(--cizgi); }
+    .sekmeler [data-git="cv"] { display: inline-flex; }
+    .sekmeler button { min-height: 46px; font-size: 14px; padding: 4px; }
+    .sekmeler button[aria-pressed="true"] { background: var(--secili); box-shadow: none; }
+    .bildirim { bottom: 84px; }
   }
-  @media (max-width: 460px) { .alanlar { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { .alanlar { grid-template-columns: 1fr; } .puan { gap: 14px; } .halka { width: 96px; height: 96px; } .halka strong { font-size: 24px; } .puan h2 { font-size: 19px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .halka circle + circle { animation: dol .7s ease-out; }
+    @keyframes dol { from { stroke-dasharray: 0 400; } }
+  }
 </style>
 </head>
-<body data-sekme="form">
+<body data-sekme="hazirla">
 
 <header class="ust-cubuk">
-  <h1 class="marka">CV Uyum</h1>
+  <h1 class="marka"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0d4a3b"/><path d="M9 17l5 5 10-12" fill="none" stroke="#c9f26b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>CV Uyum</h1>
   <span class="gizlilik">CV'n bize gönderilmez, cihazında kalır.</span>
   <div class="ust-dugmeler">
     <button id="ayri-ac" type="button">Ayrı sekmede aç</button>
@@ -108,63 +197,93 @@
 </header>
 
 <div class="govde">
-  <main class="form">
-    <details class="kutu" id="yz" open>
-      <summary>Yapay zekâ ile hazırla ya da ilana uydur</summary>
-      <div class="ic">
-        <div class="adim">
-          <b>1. Mesajı kopyala</b>
-          <label class="alan"><span>Başvuracağın iş ilanı (isteğe bağlı)</span><textarea id="yz-ilan" placeholder="İlan metnini buraya yapıştır"></textarea></label>
-          <label class="onay" id="yz-cv-satir"><input id="yz-cv" type="checkbox" checked><span>Bu sayfadaki CV'mi de ekle<br><small class="not">Adın, telefonun, e-postan, bağlantıların ve fotoğrafın eklenmez.</small></span></label>
-          <div class="cv-dugmeler"><button id="yz-kopyala" type="button" class="ana">Mesajı kopyala</button></div>
-          <label class="alan" id="yz-elle" hidden><span>Otomatik kopyalanamadı. Metnin tamamını seçip kopyala:</span><textarea id="yz-metin" readonly></textarea></label>
+  <div class="sol">
+    <div class="cv-bar">
+      <select id="cv-sec" aria-label="CV'lerim"></select>
+      <details class="menu" id="menu">
+        <summary>CV işlemleri</summary>
+        <div class="menu-ic">
+          <label class="alan"><span>Bu CV'nin adı (çıktıda görünmez)</span><input id="cv-ad" maxlength="80" autocomplete="off"></label>
+          <div class="ikili">
+            <button id="cv-kopya" type="button">Kopyala</button>
+            <button id="cv-yeni" type="button">Boş CV ekle</button>
+          </div>
+          <button id="cv-sil" type="button" class="tehlike">Bu CV'yi sil</button>
+          <hr>
+          <div class="ikili">
+            <button id="yedek-al" type="button">Yedeğini indir</button>
+            <button id="yedek-yukle" type="button">Yedekten yükle</button>
+          </div>
+          <button id="hepsini-sil" type="button" class="tehlike">Bütün bilgilerimi sil</button>
+          <input id="yedek-dosya" type="file" accept=".json,application/json" hidden>
         </div>
-        <div class="adim">
-          <b>2. ChatGPT, Gemini ya da Claude'a yapıştır</b>
-          <p class="not">Eski CV'n varsa dosyasını aynı mesaja ekle, yoksa kendini birkaç cümleyle anlat. Yapıştırdıkların o hizmete gider.</p>
+      </details>
+    </div>
+    <label class="hatirla"><input id="hatirla" type="checkbox" class="anahtar"><span>Bu cihazda hatırla <small id="kayit-durumu"></small></span></label>
+    <nav class="sekmeler" aria-label="Bölümler">
+      <button type="button" data-git="hazirla">Hazırla</button>
+      <button type="button" data-git="form">Bilgilerim</button>
+      <button type="button" data-git="sonuc">Sonuç <span class="rozet" id="rozet" hidden></span></button>
+      <button type="button" data-git="cv">CV'm</button>
+    </nav>
+
+    <main class="form" id="kaydirma">
+      <section class="panel" data-panel="hazirla" aria-label="Hazırla">
+        <div class="giris">
+          <h2 id="giris-baslik"></h2>
+          <p id="giris-yazi"></p>
         </div>
-        <div class="adim">
-          <b>3. Gelen cevabı yapıştır</b>
-          <label class="alan"><span>Cevabın tamamı ya da yalnızca kod bloğu olabilir</span><textarea id="yz-cevap" placeholder="Cevabı buraya yapıştır"></textarea></label>
-          <div class="cv-dugmeler"><button id="yz-aktar" type="button" class="ana">CV'me aktar</button></div>
+        <ol class="adimlar">
+          <li class="adim simdi" data-no="1">
+            <h3>İlanı ve bilgilerini ekle</h3>
+            <label class="alan"><span>Başvuracağın iş ilanı (isteğe bağlı)</span><textarea id="yz-ilan" placeholder="İlan metnini buraya yapıştır"></textarea></label>
+            <label class="onay" id="yz-cv-satir"><input id="yz-cv" type="checkbox" checked><span>Bu sayfadaki CV'mi kullan<br><small class="not">Adın, telefonun, e-postan, bağlantıların ve fotoğrafın mesaja eklenmez.</small></span></label>
+            <div class="alan" style="margin-top:12px">
+              <div class="alan-ust"><label for="yz-bilgi" id="yz-bilgi-etiket"></label><button id="yz-dosya-sec" type="button" class="duz">Dosyadan al</button></div>
+              <textarea id="yz-bilgi"></textarea>
+              <input id="yz-dosya" type="file" accept=".docx,.txt,.pdf" hidden>
+              <p class="not">Word (.docx) ve metin dosyası burada okunur. CV'n PDF ise 2. adımda yapay zekâ sohbetine ekle. Kimlik numarası, cep telefonu ve e-posta mesajdan çıkarılır.</p>
+            </div>
+          </li>
+          <li class="adim" data-no="2">
+            <h3>Mesajı yapay zekâna yapıştır</h3>
+            <button id="yz-kopyala" type="button" class="ana">Mesajı kopyala</button>
+            <div class="araclar">
+              <a class="buton" data-yz href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+              <a class="buton" data-yz href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a>
+              <a class="buton" data-yz href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>
+            </div>
+            <p class="not">Bu üç düğme mesajı kopyalar ve siteyi açar; sen yalnızca yapıştırırsın. Yapıştırdıkların o hizmete gider.</p>
+            <label class="alan" id="yz-elle" hidden><span>Otomatik kopyalanamadı. Metnin tamamını seçip kopyala:</span><textarea id="yz-metin" readonly></textarea></label>
+          </li>
+          <li class="adim" data-no="3">
+            <h3>Gelen cevabı buraya yapıştır</h3>
+            <textarea id="yz-cevap" aria-label="Yapay zekânın cevabı" placeholder="Cevabın tamamını yapıştır; CV'n kendiliğinden dolar"></textarea>
+            <div class="cv-dugmeler"><button id="yz-aktar" type="button">CV'me aktar</button></div>
+          </li>
+        </ol>
+        <div class="kutu">
+          <h3>Yapay zekâ kullanmak istemiyor musun?</h3>
+          <div class="cv-dugmeler"><button id="elle-basla" type="button">Kendim doldurayım</button><button id="cv-ornek" type="button">Örnek CV ile dene</button></div>
         </div>
-      </div>
-    </details>
-    <section class="kutu" id="sonuc" aria-label="Uyum ve kontrol" hidden></section>
-    <section class="kutu" aria-label="CV'lerim">
-      <div class="cv-satir">
-        <label class="alan"><span>CV'lerim</span><select id="cv-sec"></select></label>
-        <label class="alan"><span>Bu CV'nin adı (çıktıda görünmez)</span><input id="cv-ad" maxlength="80" autocomplete="off"></label>
-      </div>
-      <div class="cv-dugmeler">
-        <button id="cv-kopya" type="button">Kopyasını oluştur</button>
-        <button id="cv-yeni" type="button">Boş CV ekle</button>
-        <button id="cv-ornek" type="button">Örneği göster</button>
-        <button id="cv-sil" type="button" class="tehlike">Bu CV'yi sil</button>
-      </div>
-      <p class="not">Yapay zekâ kullanmak istemezsen aşağıdaki alanları kendin doldur. Yeni ilan için ana CV'nin kopyasını oluştur.</p>
-      <label class="onay"><input id="hatirla" type="checkbox"><span>Bu cihazda hatırla<br><small class="not" id="kayit-durumu"></small></span></label>
-      <div class="cv-dugmeler">
-        <button id="yedek-al" type="button">Yedeğini indir</button>
-        <button id="yedek-yukle" type="button">Yedekten yükle</button>
-        <button id="hepsini-sil" type="button" class="tehlike">Bilgilerimi sil</button>
-        <input id="yedek-dosya" type="file" accept=".json,application/json" hidden>
-      </div>
-    </section>
-    <div id="alanlar"></div>
-  </main>
+      </section>
+
+      <section class="panel" data-panel="form" aria-label="Bilgilerim">
+        <div class="durum" id="durum" role="group" aria-label="Bölümlere git"></div>
+        <div id="alanlar"></div>
+      </section>
+
+      <section class="panel" data-panel="sonuc" aria-label="Sonuç" id="sonuc"></section>
+    </main>
+  </div>
 
   <section class="onizleme" aria-label="CV önizlemesi">
-    <div class="sablonlar" id="sablonlar" role="group" aria-label="Şablon"></div>
-    <p class="bos" id="bos">Bilgilerini yazdıkça CV'n burada görünecek.</p>
+    <div class="sablonlar" id="sablonlar" role="group" aria-label="Tasarım"></div>
+    <p class="bilgi-satir"><span id="bos">Örnek görünüm. Bilgilerin gelince burada senin CV'n olacak.</span><span id="sayfa-sayisi"></span></p>
     <div class="cerceve" id="cerceve"><iframe id="kagit" title="CV önizlemesi" sandbox="allow-same-origin allow-modals" srcdoc="<!DOCTYPE html><html lang='tr'><head></head><body></body></html>"></iframe></div>
   </section>
 </div>
 
-<nav class="sekmeler" aria-label="Görünüm">
-  <button type="button" data-git="form">Bilgilerim</button>
-  <button type="button" data-git="cv">CV'm</button>
-</nav>
 <div class="bildirim" id="bildirim" role="status" hidden></div>
 <datalist id="seviyeler"><option>Ana dil</option><option>Temel (A1)</option><option>Temel (A2)</option><option>Orta (B1)</option><option>Orta üstü (B2)</option><option>İleri (C1)</option><option>İleri (C2)</option></datalist>
 <datalist id="bitisler"><option>Günümüz</option></datalist>
@@ -212,6 +331,8 @@ function ilanYap(h) {
     const kanit = metin(x.kanit, 400).trim(), guc = Math.min(1, Math.max(0, Number(x.guc) || 0));
     return { ad: metin(x.ad, 200) || "?", tur: x.tur, oncelikli: x.oncelikli === true, cins: ["dil", "sure"].includes(x.cins) ? x.cins : "", guc: kanit ? guc : 0, kanit }; // kanıtsız puan sayılmaz
   });
+  const zorunlu = gereksinimler.filter(x => x.tur === "Z");
+  if (zorunlu.length > 2 && zorunlu.every(x => x.oncelikli)) for (const x of zorunlu) x.oncelikli = false; // hepsi öncelikliyse hiçbiri değildir
   return gereksinimler.length ? { kidemli: h.kidemli === true, gereksinimler, kosullar: dizi(h.kosullar).map(x => ({ ad: metin(x.ad, 200) || "?", durum: ["evet", "hayir"].includes(x.durum) ? x.durum : "bilinmiyor" })) } : null;
 }
 
@@ -283,8 +404,8 @@ function kaydet() {
 }
 function durumYaz() {
   $("kayit-durumu").textContent = kayitHatasi ? "Tarayıcı kaydedemedi. Bilgilerini kaybetmemek için yedeğini indir."
-    : $("hatirla").checked ? `Bu tarayıcıda kayıtlı${kayitSaati ? " (" + kayitSaati + ")" : ""}. Ortak bilgisayarda kapalı tut.`
-    : "Kapalı: sayfayı kapatınca bilgilerin silinir.";
+    : $("hatirla").checked ? `Kayıtlı${kayitSaati ? " (" + kayitSaati + ")" : ""}. Ortak bilgisayarda kapalı tut.`
+    : "Kapalıyken sayfa kapanınca bilgilerin silinir.";
 }
 
 let cizZaman, kayitZaman;
@@ -388,36 +509,36 @@ const KLISE = ["çalışkan", "dinamik", "takım oyuncusu", "iletişimi güçlü
 
 // [ağır mı, yazı]; ağır olanlar CV'yi göndermeden düzeltilmeli
 function kontrol(c) {
-  const r = [], ana = anaCv(c), butun = butunMetin(c), yazi = anlatim(c), ekle = (agir, y) => r.push([agir, y]);
-  if (/(^|\D)[1-9]\d{10}(?!\d)/.test(butun)) ekle(true, "T.C. kimlik numarasına benzeyen bir sayı var. Çıkar.");
-  if (!c.kisi.telefon.trim() && !c.kisi.eposta.trim()) ekle(true, "Telefon ya da e-posta yaz; işveren sana ulaşamaz.");
+  const r = [], ana = anaCv(c), butun = butunMetin(c), yazi = anlatim(c), ekle = (agir, y, hedef) => r.push([agir, y, hedef]);
+  if (/(^|\D)[1-9]\d{10}(?!\d)/.test(butun)) ekle(true, "T.C. kimlik numarasına benzeyen bir sayı var. Çıkar.", "kisi");
+  if (!c.kisi.telefon.trim() && !c.kisi.eposta.trim()) ekle(true, "Telefon ya da e-posta yaz; işveren sana ulaşamaz.", "kisi");
   if (ana) {
     const bizde = butunMetin(ana), ceviri = ana.dil !== c.dil;
     const yeni = beceriler(c).filter(y => !gecer(y, bizde));
-    if (yeni.length) ekle(!ceviri, `Ana CV'nde olmayan beceri: ${yeni.join(", ")}. Gerçekten varsa Ana CV'ne de ekle, yoksa sil.`);
+    if (yeni.length) ekle(!ceviri, `Ana CV'nde olmayan beceri: ${yeni.join(", ")}. Gerçekten varsa Ana CV'ne de ekle, yoksa sil.`, "yetenekler");
     // Tarihlerden hesaplanan deneyim yılı uydurma sayılmaz
     const ilkYil = Math.min(...c.deneyim.map(k => Number(k.bas.match(/\d{4}/)?.[0]) || Infinity)), hesap = new Set([...c.ozet.matchAll(/(\d{1,2})\+?\s*(?:yıl|years?)/gi)].map(m => m[1]).filter(n => Number(n) <= new Date().getFullYear() - ilkYil));
     const sayi = [...sayilar(yazi)].filter(x => !sayilar(bizde).has(x) && !hesap.has(x));
-    if (sayi.length) ekle(true, `Ana CV'nde olmayan sayı: ${sayi.join(", ")}. Doğru değilse sil.`);
+    if (sayi.length) ekle(true, `Ana CV'nde olmayan sayı: ${sayi.join(", ")}. Doğru değilse sil.`, sayi.some(x => sayilar(c.ozet).has(x)) ? "ozet" : "deneyim");
     const kod = s => (s.match(/[ABC][12]/g) || [kucuk(s).trim()]).join();
     const ayni = (liste, k, a) => liste === "diller" ? (ceviri ? !/[ABC][12]/.test(k.seviye) || ana.diller.some(x => kod(x.seviye) === kod(k.seviye)) : kucuk(k.dil) === kucuk(a.dil) && kod(k.seviye) === kod(a.seviye))
       : liste === "deneyim" ? kucuk(k.kurum).trim() === kucuk(a.kurum).trim() && (ceviri || ["pozisyon", "bas", "bit"].every(x => kucuk(k[x]).trim() === kucuk(a[x]).trim()))
       : ceviri || kucuk(k[liste === "egitim" ? "okul" : "sertifika"]).trim() === kucuk(a[liste === "egitim" ? "okul" : "sertifika"]).trim();
     for (const [liste, ad] of [["deneyim", "iş"], ["egitim", "eğitim"], ["diller", "dil ya da seviye"], ["sertifikalar", "sertifika"]])
-      for (const k of c[liste].filter(doluKayit)) if (!ana[liste].some(a => ayni(liste, k, a))) ekle(true, `Ana CV'ndekinden farklı ${ad}: ${Object.values(k).filter(Boolean).slice(0, 2).join(", ")}.`);
-    if (!ceviri && kucuk(ana.kisi.unvan).trim() !== kucuk(c.kisi.unvan).trim()) ekle(false, `Unvanın değişmiş: "${ana.kisi.unvan}" yerine "${c.kisi.unvan}".`);
+      for (const k of c[liste].filter(doluKayit)) if (!ana[liste].some(a => ayni(liste, k, a))) ekle(true, `Ana CV'ndekinden farklı ${ad}: ${Object.values(k).filter(Boolean).slice(0, 2).join(", ")}.`, liste);
+    if (!ceviri && kucuk(ana.kisi.unvan).trim() !== kucuk(c.kisi.unvan).trim()) ekle(false, `Unvanın değişmiş: "${ana.kisi.unvan}" yerine "${c.kisi.unvan}".`, "kisi");
     // Araç, kaynakta kullanılmadığı bir işe ya da projeye bağlanmış mı?
     if (!ceviri) for (const [liste, ad] of [["deneyim", "kurum"], ["projeler", "proje_adi"]]) for (const k of c[liste]) {
       const a = ana[liste].find(x => k[ad].trim() && kucuk(x[ad]).trim() === kucuk(k[ad]).trim() && (!k.bas || x.bas === k.bas));
       const arac = a ? beceriler(ana).filter(y => y.length > 1 && gecer(y, Object.values(k).join("\n")) && !gecer(y, Object.values(a).join("\n"))) : [];
-      if (arac.length) ekle(true, `${k[ad]}: "${arac.join(", ")}" Ana CV'nde bu işte geçmiyor. Orada kullanmadıysan sil.`);
+      if (arac.length) ekle(true, `${k[ad]}: "${arac.join(", ")}" Ana CV'nde bu işte geçmiyor. Orada kullanmadıysan sil.`, liste);
     }
-    if (!ceviri) for (const y of beceriler(ana)) if (y.length > 1 && !gecer(y, anlatim(ana)) && gecer(y, yazi)) ekle(false, `"${y}" Ana CV'nde yalnızca beceri olarak var, burada kullanılmış deneyim gibi yazılmış.`);
+    if (!ceviri) for (const y of beceriler(ana)) if (y.length > 1 && !gecer(y, anlatim(ana)) && gecer(y, yazi)) ekle(false, `"${y}" Ana CV'nde yalnızca beceri olarak var, burada kullanılmış deneyim gibi yazılmış.`, gecer(y, c.ozet) ? "ozet" : "deneyim");
   }
   const klise = KLISE.filter(k => gecer(k, yazi));
-  if (klise.length) ekle(false, `İşe alımcıya bir şey söylemeyen ifade: ${klise.join(", ")}. Yerine somut bir örnek yaz.`);
+  if (klise.length) ekle(false, `İşe alımcıya bir şey söylemeyen ifade: ${klise.join(", ")}. Yerine somut bir örnek yaz.`, KLISE.some(k => gecer(k, c.ozet)) ? "ozet" : "deneyim");
   const sayfa = $("kagit").contentDocument?.querySelector(".sayfa");
-  if (c === cv() && sayfa && sayfa.getBoundingClientRect().height > 1123 * 2.1) ekle(false, "CV 2 sayfadan uzun görünüyor. İlgisiz maddeleri kısalt.");
+  if (c === cv() && sayfa && sayfa.getBoundingClientRect().height > 1123 * 2.1) ekle(false, "CV 2 sayfadan uzun görünüyor. İlgisiz maddeleri kısalt.", "deneyim");
   return r;
 }
 
@@ -432,48 +553,108 @@ function puanla(g) {
   }
   const yildiz = hepsi.filter(x => x.tur === "Z" && x.oncelikli);
   if (yildiz.filter(x => !x.guc).length * 2 > yildiz.length) eleme.push("İlanın öne çıkardığı şartların çoğu sende yok");
-  const karar = eleme.length || uyum < 35 ? "🔴 Bu ilan önerilmez" : uyum < 55 ? "🟠 Uzak ihtimal; önce eksik kapat" : uyum < 75 ? "🟡 Başvur; ön yazıda eksikleri dengele" : "🟢 Güçlü aday, başvur";
-  const eksik = hepsi.filter(x => x.tur !== "Y" && x.guc < .6).sort((a, b) => agirlik(b) * (1 - b.guc) - agirlik(a) * (1 - a.guc));
-  return { uyum, eleme, karar, eksik, belirsiz: g.kosullar.filter(k => k.durum === "bilinmiyor").map(k => k.ad) };
+  const karar = eleme.length || uyum < 35 ? ["kotu", "Bu ilan önerilmez"] : uyum < 55 ? ["orta", "Uzak ihtimal; önce eksik kapat"] : uyum < 75 ? ["iyi", "Başvur; ön yazıda eksikleri dengele"] : ["iyi", "Güçlü aday, başvur"];
+  // kazanc: bir proje ya da kursla (0,6) kapanırsa puana eklenecek miktar
+  const satir = hepsi.map(x => ({ ...x, kazanc: x.cins === "sure" ? 0 : Math.round(agirlik(x) * Math.max(0, .6 - x.guc) / toplam * 100) }));
+  const eksik = satir.filter(x => x.tur !== "Y" && x.guc < .6).sort((a, b) => agirlik(b) * (1 - b.guc) - agirlik(a) * (1 - a.guc)), var_ = satir.filter(x => x.guc >= .6);
+  return { uyum, eleme, karar: karar[1], renk: karar[0], eksik, karsilanan: var_, belirsiz: g.kosullar.filter(k => k.durum === "bilinmiyor").map(k => k.ad) };
 }
 
+const oku = html => { const t = document.createElement("template"); t.innerHTML = html; return t.content.firstElementChild; }; // yalnızca sabit çizimler için
 function sonucYaz() {
-  const c = cv(), dolu = doluCv(c), kutu = [], madde = (yazi, agir) => oge("li", { className: agir ? "agir" : "", textContent: yazi });
-  if (dolu && c.ilan) {
-    const p = puanla(c.ilan);
-    kutu.push(oge("h2", { textContent: "İlana uyum" }), oge("p", { className: "puan" }, oge("strong", { textContent: "%" + p.uyum }), oge("span", { textContent: p.karar })),
-      oge("ul", { className: "kontrol" }, ...p.eleme.map(x => madde(x, true)), ...(p.belirsiz.length ? [madde(`Emin ol: ${p.belirsiz.join(", ")}`)] : []),
-        ...p.eksik.slice(0, 4).map(x => madde(`${x.guc ? "Zayıf" : "Eksik"}: ${x.ad}${x.tur === "T" ? " (tercih sebebi)" : ""}`)), madde("Bu puan bir tahmindir, şirketin puanı değildir.")));
+  const c = cv(), dolu = doluCv(c), kutu = [], p = dolu && c.ilan ? puanla(c.ilan) : null, k = dolu ? kontrol(c).sort((a, b) => b[0] - a[0]) : [], agir = k.filter(x => x[0]).length;
+  const satir = (sinif, etiket, yazi, alt, ...son) => oge("li", { className: sinif }, ...(etiket ? [oge("span", { className: "etk " + etiket[0], textContent: etiket[1], style: "flex:none" })] : []), oge("span", {}, yazi, ...(alt ? [oge("small", { textContent: alt })] : [])), ...son);
+  const kart = (baslik, ...ic) => kutu.push(oge("div", { className: "kutu" }, ...(baslik ? [oge("h3", { textContent: baslik })] : []), ...ic));
+  const kontrolKart = () => { if (dolu) kart(k.length ? "Göndermeden önce kontrol et" : "Kontrol", k.length ? oge("ul", { className: "kontrol" }, ...k.map(x => satir(x[0] ? "agir" : "hafif", null, x[1], "", ...(x[2] ? [dugme("Düzelt", () => bolumeGit(x[2]))] : []))))
+    : oge("p", { className: "not", textContent: "Belirgin bir sorun bulunmadı. Yine de göndermeden önce her cümleyi oku." })); };
+  if (p) {
+    const cevre = 2 * Math.PI * 52, halka = oge("div", { className: "halka" }, oku(`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" stroke-dasharray="${cevre * p.uyum / 100} 400"/></svg>`), oge("strong", { textContent: "%" + p.uyum }));
+    halka.style.setProperty("--renk", `var(--${p.renk})`);
+    kart("", oge("div", { className: "puan" }, halka, oge("div", {}, oge("h2", { textContent: p.karar }), oge("p", { className: "not", textContent: "İlana uyum tahmini. Şirketin puanı değildir." }))));
+    if (k.length) kontrolKart();
+    if (p.eleme.length || p.belirsiz.length) kart("Başvuru şartları", oge("ul", { className: "kontrol" }, ...p.eleme.map(x => satir("agir", null, x)), ...p.belirsiz.map(x => satir("hafif", null, `${x}: karşıladığından emin ol`))));
+    if (p.eksik.length) kart("Puanını en çok artıracak eksikler", oge("ul", { className: "kontrol" }, ...p.eksik.slice(0, 5).map(x => satir("", x.guc ? ["zayif", "Zayıf"] : ["yok", "Eksik"], x.ad,
+      [x.tur === "T" ? "Tercih sebebi" : "Zorunlu", x.kazanc ? `kapatırsan yaklaşık +${x.kazanc} puan` : ""].filter(Boolean).join(" · ")))));
+    if (p.karsilanan.length) kart("Karşıladıkların", oge("ul", { className: "kontrol" }, ...p.karsilanan.map(x => satir("", ["var", "Var"], x.ad, `“${x.kanit}”`))));
   }
-  const k = dolu ? kontrol(c) : [];
-  if (k.length) kutu.push(oge("h2", { textContent: "Göndermeden önce kontrol et" }), oge("ul", { className: "kontrol" }, ...k.sort((a, b) => b[0] - a[0]).map(x => madde(x[1], x[0]))));
-  $("sonuc").hidden = !kutu.length; $("sonuc").replaceChildren(...kutu);
+  if (!p || !k.length) kontrolKart();
+  const ilanli = cvler.filter(x => x.ilan && doluCv(x)).map(x => [x, puanla(x.ilan)]).sort((a, b) => b[1].uyum - a[1].uyum);
+  if (ilanli.length > 1) kart("İlanlarını karşılaştır", oge("div", { className: "ilanlar" }, ...ilanli.map(([x, q]) => {
+    const b = dugme("", () => { aktif = x.id; formKur(); kaydet(); }); b.append(oge("span", { textContent: x.ad }), oge("b", { textContent: "%" + q.uyum }));
+    if (x === c) b.setAttribute("aria-current", "true"); return b;
+  })));
+  if (!p) kart(dolu ? "Bu CV bir ilana uydurulmadı" : "Henüz sonuç yok", oge("p", { className: "not", textContent: "İlanı ekleyip yapay zekânın cevabını aktarınca uyum puanın ve eksiklerin burada görünür." }), oge("div", { className: "cv-dugmeler" }, dugme("İlana uydur", () => git("hazirla"))));
+  $("sonuc").replaceChildren(...kutu);
+  $("rozet").hidden = !p && !agir; $("rozet").textContent = agir ? agir + " uyarı" : p ? "%" + p.uyum : ""; $("rozet").classList.toggle("agir", agir > 0);
 }
 
 /* ---------- Yapay zekâ köprüsü ---------- */
+// Kimlik no, cep telefonu ve e-posta mesaja girmez; telefon ve e-posta dönüşte CV'ye buradan konur
+let iletisim = {};
+function ayikla(yazi) {
+  const tel = /(?<![\d])(?:\+?90[\s.-]?)?\(?0?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)/g, posta = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+  iletisim = { telefon: yazi.match(tel)?.[0].trim() || "", eposta: yazi.match(posta)?.[0] || "" };
+  return yazi.replace(tel, "").replace(posta, "").replace(/(?<!\d)[1-9]\d{10}(?!\d)/g, "").trim();
+}
 function mesaj() {
-  const c = cv(), ilan = $("yz-ilan").value.trim(), cvVar = doluCv(c) && $("yz-cv").checked, parca = [TALIMAT.trim(), "---"];
+  const c = cv(), ilan = $("yz-ilan").value.trim(), bilgi = ayikla($("yz-bilgi").value), cvVar = doluCv(c) && $("yz-cv").checked, parca = [TALIMAT.trim(), "---"];
   if (cvVar) {
     const { id, ad, foto, ilan: _, baglantilar, kisi, ...kalan } = c;
     parca.push("# MEVCUT CV (veri)\n\n```json\n" + JSON.stringify({ kisi: { unvan: kisi.unvan, konum: kisi.konum }, ...kalan }, null, 1) + "\n```");
   }
+  if (bilgi) parca.push((cvVar ? "# EK BİLGİLERİM" : "# BİLGİLERİM") + " (veri)\n\n<<<\n" + bilgi + "\n>>>");
   if (ilan) parca.push("# İŞ İLANI (veri)\n\n<<<\n" + ilan + "\n>>>");
-  parca.push("# İSTEĞİM\n\n" + (cvVar ? (ilan ? "Mevcut CV'mi bu ilana uydur." : "Mevcut CV'mi iyileştir.") : "Bilgilerimi bu mesajın altında, ekli dosyada ya da sonraki mesajımda bulacaksın. CV'mi hazırla" + (ilan ? " ve bu ilana uydur." : ".")));
+  parca.push("# İSTEĞİM\n\n" + (cvVar ? (ilan ? "Mevcut CV'mi bu ilana uydur." : "Mevcut CV'mi iyileştir.") + (bilgi ? " Ek bilgilerimi de kullan." : "")
+    : bilgi ? "Bilgilerim yukarıda; dosya eklediysem onu da kullan. Telefonum ve e-postam bilerek yazılmadı: boş bırak, sorma. CV'mi hazırla" + (ilan ? " ve bu ilana uydur." : ".")
+    : "Bilgilerimi bu mesajın altında, ekli dosyada ya da sonraki mesajımda bulacaksın. CV'mi hazırla" + (ilan ? " ve bu ilana uydur." : ".")));
   return parca.join("\n\n") + "\n\n";
 }
 let gonderilen = null; // mesajı oluşturulan CV; dönüşte ad ve iletişim buradan tamamlanır
 async function kopyala(yazi) {
-  try { await navigator.clipboard.writeText(yazi); return true; } catch {}
   const t = oge("textarea", { value: yazi, readOnly: true }); t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select();
   let oldu = false; try { oldu = document.execCommand("copy"); } catch {}
-  t.remove(); return oldu;
+  t.remove(); if (oldu) return true;
+  try { await navigator.clipboard.writeText(yazi); return true; } catch { return false; }
 }
-$("yz-kopyala").addEventListener("click", async () => {
-  const yazi = mesaj(), oldu = await kopyala(yazi);
+async function mesajKopyala() {
+  const yazi = mesaj(), kopya = kopyala(yazi);
   gonderilen = doluCv(cv()) && $("yz-cv").checked ? cv().id : null;
+  const oldu = await kopya;
   $("yz-elle").hidden = oldu; $("yz-metin").value = oldu ? "" : yazi;
-  if (oldu) bildir("Mesaj kopyalandı. Şimdi yapay zekâna yapıştır."); else $("yz-metin").select();
+  if (oldu) { adimYaz(3); bildir("Mesaj kopyalandı. Yapay zekâ sohbetine yapıştır."); } else $("yz-metin").select();
+}
+$("yz-kopyala").addEventListener("click", mesajKopyala);
+document.querySelectorAll("[data-yz]").forEach(b => b.addEventListener("click", mesajKopyala));
+const adimYaz = n => document.querySelectorAll(".adim").forEach(a => a.classList.toggle("simdi", Number(a.dataset.no) === n));
+for (const ad of ["yz-ilan", "yz-bilgi"]) $(ad).addEventListener("input", () => adimYaz($("yz-ilan").value.trim() || $("yz-bilgi").value.trim() ? 2 : 1));
+
+// Word dosyası bir zip'tir; içindeki word/document.xml tarayıcının kendi açıcısıyla okunur
+async function docxMetni(dosya) {
+  const b = new Uint8Array(await dosya.arrayBuffer()), v = new DataView(b.buffer);
+  let e = b.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  for (let i = v.getUint16(e + 10, true), o = v.getUint32(e + 16, true); i--; o += 46 + v.getUint16(o + 28, true) + v.getUint16(o + 30, true) + v.getUint16(o + 32, true)) {
+    if (new TextDecoder().decode(b.subarray(o + 46, o + 46 + v.getUint16(o + 28, true))) !== "word/document.xml") continue;
+    const y = v.getUint32(o + 42, true), bas = y + 30 + v.getUint16(y + 26, true) + v.getUint16(y + 28, true), veri = new Blob([b.subarray(bas, bas + v.getUint32(o + 20, true))]);
+    const xml = await new Response(v.getUint16(o + 10, true) === 8 ? veri.stream().pipeThrough(new DecompressionStream("deflate-raw")) : veri).text();
+    const d = new DOMParser().parseFromString(xml.replace(/<mc:Fallback[\s\S]*?<\/mc:Fallback>/g, "").replace(/<w:(tab|br|cr)\b[^>]*\/>/g, (_, t) => `<w:t>${t === "tab" ? " " : "\n"}</w:t>`), "text/xml");
+    return [...d.getElementsByTagName("w:p")].filter(p => !p.getElementsByTagName("w:p").length).map(p => [...p.getElementsByTagName("w:t")].map(t => t.textContent).join("")).join("\n");
+  }
+  throw new Error("belge yok");
+}
+$("yz-dosya-sec").addEventListener("click", () => $("yz-dosya").click());
+$("yz-dosya").addEventListener("change", async e => {
+  const d = e.target.files[0]; if (!d) return;
+  if (/\.pdf$/i.test(d.name)) { e.target.value = ""; return bildir("PDF burada okunamaz. Mesajı kopyala, PDF'i yapay zekâ sohbetine mesajla birlikte ekle."); }
+  try {
+    if (d.size > 1e7) throw 0;
+    const yazi = (/\.docx$/i.test(d.name) ? await docxMetni(d) : await d.text()).replace(/\n{3,}/g, "\n\n").trim().slice(0, 40000);
+    if (!yazi) throw 0;
+    $("yz-bilgi").value = yazi; $("yz-bilgi").dispatchEvent(new Event("input")); bildir("Dosya okundu. Eksik bir şey varsa altına ekle.");
+  } catch { bildir("Bu dosya okunamadı. Metnini kopyalayıp kutuya yapıştır."); }
+  e.target.value = "";
 });
+// Tam bir cevap yapıştırılınca düğmeye basmaya gerek kalmaz
+$("yz-cevap").addEventListener("paste", () => setTimeout(() => { if (cevapOku($("yz-cevap").value).gelen) $("yz-aktar").click(); }));
 
 // Cevabın içindeki CV Uyum JSON'unu bulur; çevresindeki açıklamaları yok sayar
 function cevapOku(yazi) {
@@ -499,8 +680,10 @@ $("yz-aktar").addEventListener("click", () => {
   const { gelen, yarim } = cevapOku(yazi);
   if (!gelen) return bildir(yarim ? "Cevap yarım kalmış. Yapay zekâya \"JSON'un tamamını yeniden ver\" yaz." : "Cevapta CV bulunamadı. Yapay zekâya \"CV'yi JSON kod bloğu olarak ver\" yaz. Mevcut bilgilerin değişmedi.");
   const kaynak = cvler.find(c => c.id === gonderilen) || (gelen.some(g => g.ad === "Ana CV") ? null : cvler.find(c => c.ad === "Ana CV" && doluCv(c)));
+  const onceki = [cvler, aktif, yazi, $("yz-ilan").value, $("yz-bilgi").value];
   for (const g of gelen) {
     ayDuzelt(g);
+    if (!kaynak) for (const a of ["telefon", "eposta"]) if (!g.kisi[a].trim()) g.kisi[a] = iletisim[a] || "";
     if (kaynak) {
       for (const [a] of KISI) if (!g.kisi[a].trim()) g.kisi[a] = kaynak.kisi[a];
       if (!g.baglantilar.some(doluKayit)) g.baglantilar = structuredClone(kaynak.baglantilar);
@@ -510,25 +693,43 @@ $("yz-aktar").addEventListener("click", () => {
     for (let n = 2; adlar.has(g.ad); n++) g.ad = `${ilk.slice(0, 70)} (${n})`;
   }
   cvler = [...cvler.filter(doluCv), ...gelen]; aktif = gelen[gelen.length - 1].id;
-  $("yz-cevap").value = ""; $("yz-ilan").value = ""; $("yz").open = false;
-  degisti(); formKur(); $("sonuc").scrollIntoView({ block: "nearest" });
-  bildir(`${gelen.length > 1 ? gelen.length + " CV" : "CV"} aktarıldı. Her cümleyi okuyup PDF olarak kaydet.`);
+  for (const x of ["yz-cevap", "yz-ilan", "yz-bilgi"]) $(x).value = "";
+  adimYaz(1); degisti(); formKur(); git("sonuc");
+  bildir(`${gelen.length > 1 ? gelen.length + " CV" : "CV"} aktarıldı. Her cümleyi okuyup PDF olarak kaydet.`, "Geri al", () => {
+    [cvler, aktif] = onceki; ["yz-cevap", "yz-ilan", "yz-bilgi"].forEach((x, i) => { $(x).value = onceki[i + 2]; }); degisti(); formKur(); git("hazirla");
+  });
 });
 
 /* ---------- Önizleme ---------- */
 function ciz() {
   clearTimeout(cizZaman);
-  const dolu = doluCv(cv()), belge = $("kagit").contentDocument;
-  $("bos").hidden = dolu; $("cerceve").hidden = !dolu;
-  if (dolu && belge) { const yeni = cvHtml(cv()).documentElement; belge.documentElement.lang = yeni.lang; belge.documentElement.innerHTML = yeni.innerHTML; olcekle(); }
-  sonucYaz(); $("yz-cv-satir").hidden = !dolu;
+  const c = cv(), dolu = doluCv(c), belge = $("kagit").contentDocument;
+  $("bos").hidden = dolu;
+  if (belge) { const yeni = cvHtml(dolu ? c : { ...cvYap(ORNEK), sablon: c.sablon, dil: c.dil }).documentElement; belge.documentElement.lang = yeni.lang; belge.documentElement.innerHTML = yeni.innerHTML; belge.head.append(oge("style", { textContent: "@media screen { html, body { background: transparent !important; } }" })); olcekle(); }
+  sonucYaz(); durumCubugu(c); $("yz-cv-satir").hidden = !dolu; girisYaz();
+}
+function girisYaz() {
+  const dolu = doluCv(cv()), kullan = dolu && $("yz-cv").checked;
+  $("giris-baslik").textContent = dolu ? "Sıradaki ilana uydur" : "İlanı yapıştır, CV'n ona uysun";
+  $("giris-yazi").textContent = dolu ? "Bilgilerin burada. Yeni ilanı yapıştırman yeter." : "ChatGPT, Gemini ya da Claude yazar; bu sayfa puanlar, uydurma var mı diye bakar ve PDF yapar.";
+  $("yz-bilgi-etiket").textContent = kullan ? "Eklemek istediğin yeni bilgi (isteğe bağlı)" : "Eski CV'n ya da kendin hakkında birkaç cümle";
+  $("yz-bilgi").placeholder = kullan ? "Ör. Geçen ay SQL kursunu bitirdim" : "Ör. 2021'den beri bir mağazada satış danışmanıyım. Kasa ve stok sayımı yapıyorum…";
+}
+$("yz-cv").addEventListener("change", girisYaz);
+// Elle dolduranlar için: hangi bölüm tamam, hangisi eksik
+function durumCubugu(c) {
+  const var_ = ad => c[ad].some(doluKayit);
+  $("durum").replaceChildren(...[["kisi", "İletişim", c.kisi.ad_soyad.trim() && (c.kisi.telefon.trim() || c.kisi.eposta.trim())], ["ozet", "Özet", c.ozet.trim()], ["deneyim", "Deneyim", var_("deneyim") || var_("projeler")], ["egitim", "Eğitim", var_("egitim")], ["yetenekler", "Yetenekler", var_("yetenekler")], ["diller", "Diller", var_("diller")]]
+    .map(([ad, yazi, tamam]) => { const b = dugme((tamam ? "✓ " : "") + yazi, () => bolumeGit(ad), `${yazi}: ${tamam ? "tamam" : "eksik"}`); b.className = tamam ? "tamam" : ""; return b; }));
 }
 function olcekle() {
   const belge = $("kagit").contentDocument, yer = $("cerceve").parentElement.clientWidth;
-  if (!belge || !belge.body || !yer || $("cerceve").hidden) return;
-  const oran = Math.min(1, yer / 874), f = $("kagit");
+  if (!belge || !belge.body || !yer) return;
+  const oran = Math.min(1, (yer - 24) / 874), f = $("kagit");
   const sayfa = belge.querySelector(".sayfa");
   const boy = sayfa ? Math.ceil(sayfa.getBoundingClientRect().height) + 76 : 1200;
+  const n = sayfa ? Math.max(1, Math.ceil((sayfa.getBoundingClientRect().height - 40) / 1123)) : 1;
+  $("sayfa-sayisi").textContent = doluCv(cv()) ? `Yaklaşık ${n} sayfa` : "";
   f.style.height = boy + "px"; f.style.transform = `scale(${oran})`;
   $("cerceve").style.width = 874 * oran + "px"; $("cerceve").style.height = boy * oran + "px";
 }
@@ -550,8 +751,14 @@ function dugme(yazi, is, aciklama) {
   if (aciklama) b.setAttribute("aria-label", aciklama);
   b.addEventListener("click", is); return b;
 }
-function bolum(baslik, acik, ...ic) {
-  return oge("details", { className: "kutu", open: acik }, oge("summary", {}, baslik), oge("div", { className: "ic" }, ...ic));
+function bolum(ad, baslik, acik, ...ic) {
+  const b = oge("details", { className: "kutu", open: acik }, oge("summary", {}, baslik), oge("div", { className: "ic" }, ...ic));
+  b.dataset.bolum = ad; return b;
+}
+function bolumeGit(ad) {
+  git("form");
+  const b = document.querySelector(`[data-bolum="${ad}"]`); b.open = true; b.scrollIntoView({ block: "start" });
+  (b.querySelector("input:not([type=file]), textarea") || b.querySelector(".ic button"))?.focus({ preventScroll: true });
 }
 
 function listeKur(l, c) {
@@ -573,7 +780,7 @@ function listeKur(l, c) {
     if (odak !== undefined) kap.children[odak]?.querySelector("input")?.focus();
   };
   yaz();
-  const b = bolum(l.baslik, Boolean(l.acik || c[l.ad].length), kap, dugme(`${l.birim} ekle`, () => { c[l.ad].push(bosKayit(l)); degisti(); yaz(c[l.ad].length - 1); }));
+  const b = bolum(l.ad, l.baslik, Boolean(l.acik || c[l.ad].length), kap, dugme(`${l.birim} ekle`, () => { c[l.ad].push(bosKayit(l)); degisti(); yaz(c[l.ad].length - 1); }));
   b.querySelector("summary").append(sayi);
   return b;
 }
@@ -597,14 +804,14 @@ function formKur() {
   const sira = oge("input", { type: "checkbox", checked: c.egitimOnce });
   sira.addEventListener("change", () => { c.egitimOnce = sira.checked; degisti(); });
   $("alanlar").replaceChildren(
-    bolum("Kişisel bilgiler", true, oge("div", { className: "alanlar" }, ...KISI.map(a => alan(a, c.kisi))), fotoKap,
+    bolum("kisi", "Kişisel bilgiler", true, oge("div", { className: "alanlar" }, ...KISI.map(a => alan(a, c.kisi))), fotoKap,
       oge("p", { className: "not", textContent: "T.C. kimlik no, doğum tarihi ve açık adres CV'de gerekmez." })),
-    bolum("Özet", true, alan(["ozet", "Seni 2–4 cümlede anlatan kısa yazı", "Ör. 4 yıllık mağaza satış deneyimine sahip. Son iki yılda 3 kişilik ekibi yönetti.", { cok: true }], c)),
+    bolum("ozet", "Özet", true, alan(["ozet", "Seni 2–4 cümlede anlatan kısa yazı", "Ör. 4 yıllık mağaza satış deneyimine sahip. Son iki yılda 3 kişilik ekibi yönetti.", { cok: true }], c)),
     ...LISTELER.slice(0, 3).map(l => listeKur(l, c)),
     oge("div", { className: "kutu" }, oge("label", { className: "onay", style: "margin:0" }, sira, oge("span", { textContent: "Eğitim ve projeleri iş deneyiminden önce göster (yeni mezunlar için uygundur)" }))),
     ...LISTELER.slice(3).map(l => listeKur(l, c)));
   $("cv-ad").value = c.ad;
-  secimYaz(); sablonYaz(); ciz();
+  secimYaz(); sablonYaz(); ciz(); $("cv-ornek").hidden = cvler.some(x => x.ad === "Örnek CV");
 }
 function secimYaz() {
   $("cv-sec").replaceChildren(...cvler.map(c => oge("option", { value: c.id, textContent: c.ad || "Adsız CV", selected: c.id === aktif })));
@@ -640,10 +847,16 @@ function bildir(yazi, dugmeYazi, is) {
 function ekle(c) { cvler.push(c); aktif = c.id; degisti(); formKur(); }
 $("cv-sec").addEventListener("change", e => { aktif = e.target.value; formKur(); kaydet(); });
 $("cv-ad").addEventListener("input", e => { cv().ad = e.target.value; secimYaz(); degisti(); });
-$("cv-yeni").addEventListener("click", () => ekle(cvYap({ ad: "Yeni CV" })));
+$("cv-yeni").addEventListener("click", () => { ekle(cvYap({ ad: "Yeni CV" })); $("menu").open = false; });
+addEventListener("click", e => { if (!$("menu").contains(e.target)) $("menu").open = false; });
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("menu").open) { $("menu").open = false; $("menu").querySelector("summary").focus(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") { e.preventDefault(); $("pdf").click(); } // Ctrl+P sayfayı değil CV'yi yazdırır
+});
+$("elle-basla").addEventListener("click", () => bolumeGit("kisi"));
 $("cv-kopya").addEventListener("click", () => {
   ekle(cvYap({ ...cv(), ad: `${cv().ad.slice(0, 70)} (kopya)` }));
-  $("cv-ad").focus(); $("cv-ad").select(); bildir("Kopya hazır. Asıl CV değişmedi; kopyaya bir ad ver.");
+  $("menu").open = true; $("cv-ad").focus(); $("cv-ad").select(); bildir("Kopya hazır. Asıl CV değişmedi; kopyaya bir ad ver.");
 });
 $("cv-sil").addEventListener("click", () => {
   if (doluCv(cv()) && !confirm(`"${cv().ad}" silinsin mi? Bu işlem geri alınamaz.`)) return;
@@ -652,7 +865,7 @@ $("cv-sil").addEventListener("click", () => {
 });
 $("cv-ornek").addEventListener("click", () => {
   if (cvler.length === 1 && !doluCv(cv())) cvler = [];
-  ekle(cvYap(ORNEK)); bildir("Örnek CV ayrı bir kayıt olarak eklendi.");
+  ekle(cvYap(ORNEK)); git("form"); bildir("Örnek CV ayrı bir kayıt olarak eklendi.");
 });
 $("hatirla").addEventListener("change", e => {
   if (!e.target.checked) { try { localStorage.removeItem(ANAHTAR); } catch {} kirli = cvler.some(doluCv); kayitSaati = ""; }
@@ -688,7 +901,7 @@ $("yedek-dosya").addEventListener("change", async e => {
 
 function hazirMi() {
   if (cv().kisi.ad_soyad.trim()) return true;
-  document.body.dataset.sekme = "form"; sekmeYaz();
+  git("form");
   const g = document.querySelector('[data-alan="ad_soyad"]'); g.closest("details").open = true; g.focus();
   bildir("Önce adını ve soyadını yaz."); return false;
 }
@@ -708,20 +921,35 @@ $("ayri-ac").addEventListener("click", () => {
   window.open(adres, "_blank", "noopener"); setTimeout(() => URL.revokeObjectURL(adres), 60000);
 });
 
+function git(ad) { document.body.dataset.sekme = ad; sekmeYaz(); $("kaydirma").scrollTop = 0; scrollTo(0, 0); }
 function sekmeYaz() {
   document.querySelectorAll("[data-git]").forEach(b => b.setAttribute("aria-pressed", b.dataset.git === document.body.dataset.sekme));
   olcekle();
 }
-document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => { document.body.dataset.sekme = b.dataset.git; sekmeYaz(); scrollTo(0, 0); }));
-for (const [ad, yazi] of Object.entries(SABLON_ADLARI)) {
-  const b = dugme(yazi, () => { cv().sablon = ad; sablonYaz(); ciz(); degisti(); }); b.dataset.sablon = ad; $("sablonlar").append(b);
+document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => git(b.dataset.git)));
+// Tasarım seçicideki küçük çizimler
+function kucukResim(ad) {
+  const c = (x, y, w, r, h = 1.6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".6" fill="${r}"/>`, g = "#c3cac6";
+  const govde = (x, y, w, r) => [0, 1, 2].map(i => c(x, y + i * 12, w * .42, r, 1.8) + c(x, y + 3.6 + i * 12, w, g, 1.2) + c(x, y + 6.2 + i * 12, w * .8, g, 1.2)).join("");
+  const ic = {
+    klasik: c(12, 5, 16, "#222", 2.6) + c(9, 9.4, 22, g, 1.2) + govde(5, 15, 30, "#222"),
+    modern: `<path fill="#1f3a5f" d="M0 0h13v53H0z"/>` + c(2.5, 6, 8, "#fff", 2.2) + [14, 18, 22, 30, 34].map(y => c(2.5, y, 7.5, "#8fa5c0", 1.2)).join("") + govde(17, 7, 19, "#1f3a5f"),
+    minimal: c(5, 6, 15, "#222", 2.8) + [16, 27, 38].map(y => c(5, y, 6, "#999", 1.4) + c(15, y, 20, g, 1.2) + c(15, y + 3, 16, g, 1.2)).join(""),
+    yaratici: `<path fill="#b4472f" d="M0 0h40v13H0z"/>` + c(5, 4, 15, "#fff", 2.6) + c(5, 8.4, 9, "#f2c9a0", 1.3) + govde(5, 17, 18, "#b4472f") + `<path fill="#f6f3ee" d="M27 13h13v40H27z"/>` + [18, 22, 30, 34].map(y => c(29, y, 8, g, 1.2)).join(""),
+    profesyonel: `<circle cx="9" cy="8.5" r="4.6" fill="#9aa9bd"/>` + c(16, 5.5, 14, "#2c4a7c", 2.4) + c(16, 9.6, 18, g, 1.2) + c(5, 14.6, 30, "#2c4a7c", .8) + govde(5, 18, 30, "#2c4a7c"),
+    zarif: `<path fill="#e3eeec" d="M0 0h13v53H0z"/><circle cx="6.5" cy="8.5" r="4.2" fill="#8fb0aa"/>` + [17, 21, 25, 33, 37].map(y => c(2.5, y, 8, "#a9c0bb", 1.2)).join("") + govde(17, 7, 19, "#2a6b62"),
+  }[ad];
+  return `<svg viewBox="0 0 40 53" aria-hidden="true"><path fill="#fff" d="M0 0h40v53H0z"/>${ic}</svg>`;
 }
-const dilSec = oge("select", { id: "dil", ariaLabel: "Başlıkların dili" }, oge("option", { value: "tr", textContent: "Başlıklar Türkçe" }), oge("option", { value: "en", textContent: "Başlıklar İngilizce" }));
+for (const [ad, yazi] of Object.entries(SABLON_ADLARI)) {
+  const b = dugme(yazi, () => { cv().sablon = ad; sablonYaz(); ciz(); degisti(); }); b.dataset.sablon = ad; b.prepend(oku(kucukResim(ad))); $("sablonlar").append(b);
+}
+const dilSec = oge("select", { id: "dil", ariaLabel: "Başlıkların dili" }, oge("option", { value: "tr", textContent: "Türkçe başlık" }), oge("option", { value: "en", textContent: "İngilizce başlık" }));
 dilSec.addEventListener("change", () => { cv().dil = dilSec.value; ciz(); degisti(); }); $("sablonlar").append(dilSec);
 addEventListener("resize", olcekle);
 addEventListener("beforeunload", e => {
   if ($("hatirla").checked && kirli) kaydet();
-  if (kirli && cvler.some(doluCv)) e.preventDefault();
+  if ((kirli && cvler.some(doluCv)) || $("yz-bilgi").value.trim()) e.preventDefault();
 });
 // Aynı sayfa başka sekmede açıksa eski bilgiyle üstüne yazma
 addEventListener("storage", e => {
@@ -747,10 +975,9 @@ const ORNEK = {
 
 /* ---------- Başlangıç ---------- */
 $("hatirla").checked = kayitOku();
-durumYaz(); sekmeYaz(); formKur();
+durumYaz(); formKur(); sekmeYaz();
 const kagitHazir = () => { $("kagit").contentDocument.addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); }); ciz(); }; // önizlemedeki bağlantı çerçeveyi değiştirmesin
 $("kagit").addEventListener("load", kagitHazir);
-if (cvler.some(doluCv)) $("yz").open = false;
 </script>
 </body>
 </html>

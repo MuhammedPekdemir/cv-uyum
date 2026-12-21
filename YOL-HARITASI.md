@@ -143,7 +143,7 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 ### Aşama 4 — Test
 - [x] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
 - [ ] Edge, Firefox ve gerçek telefon (Chrome ve telefon boyutu denendi); internet kapalıyken açılış
-- [ ] Köprü için ChatGPT ve Gemini denemesi (yalnızca Claude ile denendi)
+- [x] Köprü için gerçek ChatGPT ve Gemini denemesi (birer kurgusal CV)
 
 ### Aşama 5 — Yayın
 - [x] GitHub Pages linki, indirilebilir dosya, README'de "Hemen kullan"
