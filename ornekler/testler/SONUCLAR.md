@@ -160,3 +160,7 @@ Düzeltmelerden sonra yeniden denenmedi. "CV'mi değiştir" akışı gerçek mod
 ## v1.4: "CV'mi değiştir" akışı — 22 Aralık 2026
 
 Gerçek Gemini (Antigravity CLI), kurgusal kişi, bir deneme: yazım güçlendirme, yazım hatası düzeltme, özeti yeniden yazma. Özetteki hatalar düzeldi, işler, tarihler ve sayılar aynı kaldı, sayfa uydurma uyarısı vermedi. Cevabın sonundaki eski düğme adı sonradan düzeltildi. Yeni akışlar ChatGPT ile denenmedi.
+
+## v1.5: kendi yazılan beceri ve diller — 22 Aralık 2026
+
+Gerçek Gemini (Antigravity CLI), kurgusal kişi, sıfırdan CV ve ilan, bir deneme. Kendi yazılan beceri (latte art) ve dil (Lazca) ile YDS puanı aynen korundu. "Kursta öğrendim" → "(kurs)", "biraz biliyorum" → "(temel)" oldu; hangi işte kullanıldığı yazmayan program bir işe bağlanmadı. Uyum %76, uydurma uyarısı yok. ChatGPT ile denenmedi.

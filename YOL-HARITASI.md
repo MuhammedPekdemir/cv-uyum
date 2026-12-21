@@ -151,6 +151,12 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] Sonuçta "Bende var" ile eksiği ekleyip yeniden uyarlama
 - [x] Açık tema varsayılan, koyu tema düğmesi
 
+### Aşama 3d — React ve beceri/dil girişi (v1.5)
+- [x] Sayfa React bileşenlerine ayrıldı; çıktı yine tek dosya, internetsiz açılıyor
+- [x] Beceri: kendin yaz, yazarken öneri, mesleğe göre hazır öneriler, "nerede öğrendin?"
+- [x] Dil: istediğin dil, açıklamalı seviyeler, belge puanı
+- [x] İlanda geçip CV'de olmayan beceriler tek dokunuşla eklenir
+
 ### Aşama 4 — Test
 - [x] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
 - [ ] Edge, Firefox ve gerçek telefon (Chrome ve telefon boyutu denendi); internet kapalıyken açılış

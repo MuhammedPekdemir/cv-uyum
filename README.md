@@ -23,7 +23,7 @@
 | Seçenek | Sen ne verirsin? |
 |---|---|
 | **İlana uyarla** | İlan metni ve şimdiki CV'n |
-| **Sıfırdan CV yap** | Düğmelerden seçimler ve birkaç kısa bilgi |
+| **Sıfırdan CV yap** | Düğmelerden seçimler, kendi yazdığın beceri ve diller, birkaç kısa bilgi |
 | **CV'mi güncelle** | Yeni iş, okul, kurs ya da beceri |
 | **CV'mi değiştir** | Güçlendir, kısalt, düzelt, İngilizceye çevir seçenekleri |
 
@@ -36,6 +36,12 @@
 3. Gelen cevabı kopyala, sayfada **Cevabı yapıştır**'a bas; CV'n kendiliğinden dolar. Uyarıları (ilan varsa puanı da) gör, tasarımı seç, **PDF olarak kaydet**.
 
 ![Sonuç bölümü: uyum puanı, eksikler ve CV önizlemesi](web/ekran.png)
+
+### Beceri ve diller
+
+![Becerini yaz ya da öneriden seç, nerede öğrendiğini işaretle](web/beceri-dil.png)
+
+Becerini kendin yaz ya da mesleğine göre gelen önerilere dokun. İşte mi, kursta mı öğrendiğini işaretlersen CV'n ve puanın buna göre dürüstçe hazırlanır. İstediğin dili ekle; seviyeleri "Günlük konuşmayı yürütürüm" gibi açıklamalardan seç ya da kendin yaz. İlana uyarlarken ilanda geçip CV'nde olmayan beceriler de çıkar; gerçekten sende varsa tek dokunuşla eklersin.
 
 Eski CV'n PDF ise seç; sayfa onu 2. adımda sohbete eklemeni hatırlatır.
 
@@ -89,12 +95,14 @@ Uyum puanı bir tahmindir, şirketin puanı değildir. CV'yi göndermeden önce 
 
 | Dosya | Görev |
 |---|---|
-| `cv-uyum.html` | Sayfa. `python web/derle.py` ile `web/kaynak.html`, `CHATGPT-GEMINI.md` ve `sablonlar/` dosyalarından üretilir |
+| `cv-uyum.html` | Sayfa (React). `web/src/`, `CHATGPT-GEMINI.md` ve `sablonlar/` dosyalarından tek dosya olarak üretilir |
 | `CHATGPT-GEMINI.md` | Sayfanın kopyaladığı kısa talimat |
 | `skill/` | Claude skill'i. `python skill/derle.py` ile paketlenir |
 | `TALIMAT.md`, `ILANA-GORE-DUZENLE.md` | Ayrıntılı kurallar. Skill'in kural dosyaları buradan üretilir; sayfa olmadan doğrudan yapay zekâya da verilebilir |
 | `sablonlar/` | Tasarımlar ve [şablon kuralları](sablonlar/ALANLAR.md) |
 | `ornekler/` | Örnek çıktılar, kurgusal test CV'leri ve sonuçlar |
+
+Sayfayı değiştirmek için: `cd web`, `npm install`, `npm run derle`. Kaynak `web/src/` içindedir; sayfayı kullananın bir şey kurması gerekmez.
 
 Testler: `python skill/test_cv.py` ve `node web/test.mjs`
 

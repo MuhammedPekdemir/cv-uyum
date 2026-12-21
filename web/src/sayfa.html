@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<!-- Ağ erişimi bilerek kapalı: sayfa hiçbir adrese veri gönderemez. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CV'ni hazırla, iş ilanına uydur, PDF olarak kaydet. Ücretsiz, üyelik yok, bilgilerin cihazında kalır.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5fc4'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>CV Uyum</title>
+<style>/*__STIL__*/</style>
+</head>
+<body data-sekme="ana">
+<svg hidden>
+  <symbol id="i-ev" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-ay" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol>
+  <symbol id="i-gunes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></symbol>
+  <symbol id="i-belge" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-ilan" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.200 16.200L21 21M8.500 9.500h5M8.500 12.500h3"/></symbol>
+  <symbol id="i-yapistir" viewBox="0 0 24 24"><path d="M9 4H6v17h12V4h-3M9 3h6v4H9zM9 12h6M9 16h4"/></symbol>
+  <symbol id="i-dosya" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8L12 3.500 16.500 8M4 15v5h16v-5"/></symbol>
+  <symbol id="i-indir" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4 16v4h16v-4"/></symbol>
+  <symbol id="i-kilit" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-geri" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-asagi" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-tik" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-carpi" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-yarim" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-arti" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-uyari" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.1"/></symbol>
+  <symbol id="i-is" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol>
+  <symbol id="i-cikis" viewBox="0 0 24 24"><path d="M13 4H5v16h8M10 12h10M16 8l4 4-4 4"/></symbol>
+  <symbol id="i-yuksel" viewBox="0 0 24 24"><path d="M4 19h5v-5h5V9h6M16 5l4 4-4 4"/></symbol>
+  <symbol id="i-kurs" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></symbol>
+  <symbol id="i-okul" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3.500 2.500 8.500 2.500 12 0v-5.500M22 9v6"/></symbol>
+  <symbol id="i-beceri" viewBox="0 0 24 24"><path d="M13 3L5 13.500h6L10 21l8.500-11h-6.300z"/></symbol>
+  <symbol id="i-dil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.500 3.500 3.500 14.500 0 18M12 3c-3.500 3.500-3.500 14.500 0 18"/></symbol>
+  <symbol id="i-proje" viewBox="0 0 24 24"><path d="M3 6h6l2 2.500h10V19H3z"/></symbol>
+  <symbol id="i-kisi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4.500 4-6 7.500-6s6.500 1.500 7.500 6"/></symbol>
+  <symbol id="i-kalem" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></symbol>
+  <symbol id="i-hata" viewBox="0 0 24 24"><path d="M3 15l4-10 4 10M4.300 12h5.400M13 17l3 3 5.500-7"/></symbol>
+  <symbol id="i-kisalt" viewBox="0 0 24 24"><path d="M5 12h14M12 3v5M9 6l3 3 3-3M12 21v-5M9 18l3-3 3 3"/></symbol>
+  <symbol id="i-yazi" viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></symbol>
+  <symbol id="i-liste" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.1M4.500 12v.1M4.500 18v.1"/></symbol>
+  <symbol id="i-mesaj" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-5 4v-4H4z"/></symbol>
+  <symbol id="i-mulakat" viewBox="0 0 24 24"><path d="M3 4h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-5v-2"/></symbol>
+  <symbol id="i-baglanti" viewBox="0 0 24 24"><path d="M10 14l4-4M8 11l-3 3a3.500 3.500 0 0 0 5 5l3-3M16 13l3-3a3.500 3.500 0 0 0-5-5l-3 3"/></symbol>
+  <symbol id="c-ilan" viewBox="0 0 160 120"><g transform="rotate(7 112 56)"><rect class="r2" x="82" y="10" width="62" height="82" rx="6"/><path class="kg" d="M92 22h30v5H92zM92 34h42v3H92zM92 42h36v3H92zM92 50h42v3H92zM92 58h30v3H92z"/></g><rect class="kg" x="22" y="14" width="72" height="94" rx="6"/><circle class="rg" cx="39" cy="32" r="8"/><path class="rg" d="M52 26h30v5H52z"/><path class="cz" d="M52 35h20v3H52zM32 49h52v3H32zM32 57h44v3H32zM32 69h52v3H32zM32 77h36v3H32zM32 85h44v3H32z"/><circle class="kg" cx="100" cy="89" r="22"/><circle class="ct" cx="100" cy="89" r="16" stroke-dasharray="78 200" transform="rotate(-90 100 89)"/><path class="ct" d="M93 89l5 5 9-10"/></symbol>
+  <symbol id="c-sifirdan" viewBox="0 0 160 120"><rect class="r2" x="34" y="20" width="72" height="92" rx="6" transform="rotate(-6 70 66)"/><rect class="kg" x="42" y="12" width="74" height="96" rx="6"/><circle class="rg" cx="60" cy="31" r="8"/><path class="rg" d="M74 25h30v5H74z"/><path class="cz" d="M74 34h20v3H74zM53 50h52v3H53zM53 58h40v3H53z"/><path d="M53 71h52M53 80h36M53 89h44" fill="none" class="ct" style="stroke-width:2;stroke-dasharray:3 6"/><circle class="rg" cx="116" cy="92" r="19"/><path class="bt" d="M116 83v18M107 92h18"/></symbol>
+  <symbol id="c-guncelle" viewBox="0 0 160 120"><rect class="kg" x="34" y="10" width="78" height="100" rx="6"/><circle class="rg" cx="52" cy="28" r="8"/><path class="rg" d="M66 22h32v5H66z"/><path class="cz" d="M66 31h20v3H66zM45 45h56v3H45zM45 86h56v3H45zM45 94h40v3H45z"/><rect class="rg" x="22" y="54" width="112" height="25" rx="6"/><path class="bt" d="M37 60v13M30.500 66.500h13"/><path class="kg" d="M52 60h50v4H52zM52 69h68v3H52z"/></symbol>
+  <symbol id="c-degistir" viewBox="0 0 160 120"><rect class="r2" x="72" y="10" width="62" height="82" rx="6" transform="rotate(6 103 51)"/><rect class="kg" x="28" y="14" width="74" height="96" rx="6"/><path class="rg" d="M28 20a6 6 0 0 1 6-6h62a6 6 0 0 1 6 6v18H28z"/><path class="kg" d="M37 21h30v5H37zM37 30h18v3H37z"/><path class="cz" d="M37 49h54v3H37zM37 57h42v3H37zM37 69h36v3H37zM37 77h28v3H37zM37 89h40v3H37z"/><g transform="translate(130 46) rotate(42)"><rect class="rg" x="-8" y="-2" width="16" height="46" rx="2"/><path class="r2" d="M-8 44H8L0 60z"/><path class="kg" d="M-8 6H8v4H-8z"/></g></symbol>
+</svg>
+
+<div id="kok"></div>
+<noscript><p style="padding:24px">CV Uyum'un çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script>/*__KOD__*/</script>
+</body>
+</html>

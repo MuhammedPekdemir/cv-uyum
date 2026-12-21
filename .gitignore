@@ -20,3 +20,6 @@ ornekler/testler/ozel/
 
 # Test sırasında oluşan geçici tarayıcı profili
 web/p-*/
+
+# React araçları (npm install ile gelir)
+node_modules/

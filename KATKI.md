@@ -30,7 +30,7 @@ CV Uyum'a katkı için kod bilmen şart değil. En çok ihtiyaç duyulan şey, p
 - Önce sorunu gösteren bir örnek bul: hangi girdi, hangi hatalı çıktı.
 - Kuralı kısa yaz, mümkünse bir ✗ / ✓ örneği ekle.
 - `TALIMAT.md` ile `ILANA-GORE-DUZENLE.md` birbiriyle çelişmemeli. Birini değiştirince diğerine de bak.
-- `CHATGPT-GEMINI.md` aynı kuralların kısa halidir; ona da yansıt. Sonra `python web/derle.py` ve `python skill/derle.py` çalıştır.
+- `CHATGPT-GEMINI.md` aynı kuralların kısa halidir; ona da yansıt. Sonra `node web/derle.mjs` ve `python skill/derle.py` çalıştır.
 - `python skill/test_cv.py` ve `node web/test.mjs` geçmeli.
 - Değişiklikten sonra en az bir testi yeniden çalıştır, sonucu [`ornekler/testler/SONUCLAR.md`](ornekler/testler/SONUCLAR.md) dosyasına ekle.
 - **Dürüstlük kurallarını gevşeten** değişiklikler kabul edilmez.
