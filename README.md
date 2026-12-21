@@ -19,6 +19,12 @@
    - beğendiğin şablon (ör. `sablonlar/klasik.html`)
 3. **"Başla"** yaz. Gerisini yapay zekâ sorar.
 
+## Claude kullanıyorsan: skill
+
+En kolay yol budur. Kopyala-yapıştır yok: eski CV'ni (PDF, Word) gönderir ya da kendini anlatırsın, istersen ilanı eklersin, **PDF** alırsın. Sonraki ilanda bilgilerini tekrar girmezsin. İngilizce CV de hazırlar.
+
+Kurulum ve kullanım: [skill/KURULUM.md](skill/KURULUM.md)
+
 ## İki mod
 
 | | `TALIMAT.md` — CV hazırlayıcı | `ILANA-GORE-DUZENLE.md` — İlana göre düzenleyici |
@@ -95,6 +101,7 @@ cv-uyum/
 ├── ornekler/
 │   ├── sablon-ornekleri/ ← örnek verilerle doldurulmuş şablonlar
 │   └── testler/          ← test CV'leri, ilanlar ve sonuçlar
+├── skill/                ← Claude skill'i, kurulum rehberi ve testleri
 ├── KATKI.md              ← katkı rehberi
 ├── YOL-HARITASI.md       ← proje planı
 ├── LICENSE

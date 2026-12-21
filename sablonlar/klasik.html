@@ -40,7 +40,8 @@
   }
   .unvan { margin: 1mm 0 2mm; font-size: 11pt; font-style: italic; color: #444; }
   .iletisim { font-size: 9.5pt; color: #333; }
-  .iletisim span + span::before { content: "  ·  "; white-space: pre; color: #888; }
+  .iletisim span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; } /* adres tireden bölünmesin */
+  .iletisim span:not(:last-child)::after { content: "  ·  "; white-space: pre; color: #888; }
 
   /* Bölümler */
   section { margin-top: 3.5mm; }

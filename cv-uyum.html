@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<!-- Ağ erişimi bilerek kapalı: sayfa hiçbir adrese veri gönderemez. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Uyum</title>
+<style>
+  :root {
+    --zemin: #eceeea; --kart: #fff; --yazi: #1c2622; --soluk: #5a6761; --cizgi: #d3d9d4;
+    --ana: #14594a; --ana-koyu: #0d4438; --ana-acik: #e3efea; --hata: #a3301f;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; display: flex; flex-direction: column; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 1px solid var(--cizgi); background: var(--kart); border-radius: 6px; padding: 7px 13px; min-height: 40px; }
+  button:hover { border-color: var(--ana); }
+  button.ana { background: var(--ana); border-color: var(--ana); color: #fff; font-weight: 600; }
+  button.ana:hover { background: var(--ana-koyu); }
+  button.tehlike { color: var(--hata); }
+  :focus-visible { outline: 3px solid #6fb3a0; outline-offset: 1px; }
+  [hidden] { display: none !important; }
+
+  .ust-cubuk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 18px; background: var(--kart); border-bottom: 1px solid var(--cizgi); }
+  .marka { font-size: 19px; font-weight: 700; margin: 0; }
+  .gizlilik { color: var(--soluk); font-size: 14px; flex: 1 1 220px; }
+  .ust-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .govde { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(380px, 1fr) minmax(0, 1.15fr); }
+  .form { overflow-y: auto; padding: 16px 18px 60px; }
+  .onizleme { overflow: auto; background: #d9ddd8; border-left: 1px solid var(--cizgi); position: relative; }
+  .sablonlar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: #d9ddd8; border-bottom: 1px solid #c6ccc6; }
+  .sablonlar button[aria-pressed="true"] { background: var(--ana); color: #fff; border-color: var(--ana); }
+  .cerceve { overflow: hidden; margin: 0 auto; }
+  iframe { border: 0; display: block; width: 874px; height: 1200px; transform-origin: 0 0; }
+  .bos { margin: 60px auto; max-width: 340px; text-align: center; color: var(--soluk); }
+
+  .kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .cv-satir { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  .cv-satir .alan { flex: 1 1 170px; }
+  .cv-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .not { color: var(--soluk); font-size: 14px; margin: 6px 0 0; }
+  .onay { display: flex; gap: 9px; align-items: start; margin-top: 12px; }
+  .onay input { width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--ana); flex: none; }
+
+  details.kutu { padding: 0; }
+  summary { padding: 12px 14px; font-weight: 600; cursor: pointer; }
+  summary .sayi { color: var(--soluk); font-weight: 400; margin-left: 4px; }
+  .ic { padding: 2px 14px 14px; }
+  .alanlar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .alan { display: block; min-width: 0; }
+  .alan.genis { grid-column: 1 / -1; }
+  .alan > span { display: block; font-size: 14px; color: var(--soluk); margin-bottom: 3px; }
+  .alan input, .alan textarea, .alan select { width: 100%; border: 1px solid #b9c2bb; border-radius: 6px; padding: 8px 10px; background: #fff; min-height: 40px; }
+  .alan textarea { resize: vertical; min-height: 96px; }
+  .kayit { border: 1px solid var(--cizgi); border-radius: 7px; padding: 12px; margin-bottom: 10px; background: #fafbf9; }
+  .kayit-ust { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .kayit-ust b { flex: 1; font-size: 14px; }
+  .kayit-ust button { padding: 4px 10px; font-size: 14px; min-height: 36px; }
+  .foto-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .foto-satir img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; }
+
+  .bildirim { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9; width: max-content; max-width: calc(100vw - 32px); background: #1c2622; color: #fff; padding: 11px 16px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .bildirim button { background: transparent; color: #fff; border-color: #7d8a84; }
+  .sekmeler { display: none; }
+
+  @media (max-width: 860px) {
+    html, body { height: auto; }
+    .govde { display: block; }
+    .form, .onizleme { overflow: visible; border: 0; }
+    .form { padding: 12px 12px 90px; }
+    .onizleme { padding-bottom: 90px; min-height: 70vh; }
+    .sablonlar { position: static; }
+    body[data-sekme="form"] .onizleme, body[data-sekme="cv"] .form { display: none; }
+    .sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 12px; background: var(--kart); border-top: 1px solid var(--cizgi); z-index: 5; }
+    .sekmeler button[aria-pressed="true"] { background: var(--ana-acik); border-color: var(--ana); font-weight: 600; }
+    .bildirim { bottom: 74px; }
+  }
+  @media (max-width: 460px) { .alanlar { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-sekme="form">
+
+<header class="ust-cubuk">
+  <h1 class="marka">CV Uyum</h1>
+  <span class="gizlilik">CV'n bize gönderilmez, cihazında kalır.</span>
+  <div class="ust-dugmeler">
+    <button id="ayri-ac" type="button">Ayrı sekmede aç</button>
+    <button id="pdf" type="button" class="ana">PDF olarak kaydet</button>
+  </div>
+</header>
+
+<div class="govde">
+  <main class="form">
+    <section class="kutu" aria-label="CV'lerim">
+      <div class="cv-satir">
+        <label class="alan"><span>CV'lerim</span><select id="cv-sec"></select></label>
+        <label class="alan"><span>Bu CV'nin adı (çıktıda görünmez)</span><input id="cv-ad" maxlength="80" autocomplete="off"></label>
+      </div>
+      <div class="cv-dugmeler">
+        <button id="cv-kopya" type="button">Kopyasını oluştur</button>
+        <button id="cv-yeni" type="button">Boş CV ekle</button>
+        <button id="cv-ornek" type="button">Örneği göster</button>
+        <button id="cv-sil" type="button" class="tehlike">Bu CV'yi sil</button>
+      </div>
+      <p class="not">Her ilan için ana CV'nin kopyasını oluşturup yalnızca gereken yerleri değiştirebilirsin.</p>
+      <label class="onay"><input id="hatirla" type="checkbox"><span>Bu cihazda hatırla<br><small class="not" id="kayit-durumu"></small></span></label>
+      <div class="cv-dugmeler">
+        <button id="yedek-al" type="button">Yedeğini indir</button>
+        <button id="yedek-yukle" type="button">Yedekten yükle</button>
+        <button id="hepsini-sil" type="button" class="tehlike">Bilgilerimi sil</button>
+        <input id="yedek-dosya" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+    <div id="alanlar"></div>
+  </main>
+
+  <section class="onizleme" aria-label="CV önizlemesi">
+    <div class="sablonlar" id="sablonlar" role="group" aria-label="Şablon"></div>
+    <p class="bos" id="bos">Bilgilerini yazdıkça CV'n burada görünecek.</p>
+    <div class="cerceve" id="cerceve"><iframe id="kagit" title="CV önizlemesi" sandbox="allow-same-origin allow-modals" srcdoc="<!DOCTYPE html><html lang='tr'><head></head><body></body></html>"></iframe></div>
+  </section>
+</div>
+
+<nav class="sekmeler" aria-label="Görünüm">
+  <button type="button" data-git="form">Bilgilerim</button>
+  <button type="button" data-git="cv">CV'm</button>
+</nav>
+<div class="bildirim" id="bildirim" role="status" hidden></div>
+<datalist id="seviyeler"><option>Ana dil</option><option>Temel (A1)</option><option>Temel (A2)</option><option>Orta (B1)</option><option>Orta üstü (B2)</option><option>İleri (C1)</option><option>İleri (C2)</option></datalist>
+<datalist id="bitisler"><option>Günümüz</option></datalist>
+
+<script>
+"use strict";
+const SABLONLAR = {"klasik": "\u003c!DOCTYPE html>\n\u003c!--\n  CV Uyum — Klasik şablon\n  Tek sütun, serif başlıklar, siyah-gri. ATS uyumu en yüksek şablon.\n  Doldurma kuralları: sablonlar/ALANLAR.md\n-->\n\u003chtml lang=\"tr\">\n\u003chead>\n\u003cmeta charset=\"UTF-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{{ad_soyad}} — Özgeçmiş\u003c/title>\n\u003cstyle>\n  @page { size: A4; margin: 11mm 15mm; }\n  * { box-sizing: border-box; }\n  html { background: #e9e9e9; }\n  body {\n    margin: 0;\n    font-family: Georgia, \"Times New Roman\", Times, serif;\n    font-size: 10pt;\n    line-height: 1.34;\n    color: #1a1a1a;\n  }\n  .sayfa {\n    width: 210mm;\n    min-height: 297mm;\n    margin: 10mm auto;\n    padding: 14mm 16mm;\n    background: #fff;\n    box-shadow: 0 1px 8px rgba(0,0,0,.15);\n  }\n\n  /* Başlık */\n  header { text-align: center; margin-bottom: 4mm; }\n  h1 {\n    margin: 0;\n    font-size: 21pt;\n    font-weight: normal;\n    letter-spacing: .06em;\n    text-transform: uppercase;\n  }\n  .unvan { margin: 1mm 0 2mm; font-size: 11pt; font-style: italic; color: #444; }\n  .iletisim { font-size: 9.5pt; color: #333; }\n  .iletisim span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; } /* adres tireden bölünmesin */\n  .iletisim span:not(:last-child)::after { content: \"  ·  \"; white-space: pre; color: #888; }\n\n  /* Bölümler */\n  section { margin-top: 3.5mm; }\n  h2 {\n    margin: 0 0 2mm;\n    padding-bottom: .8mm;\n    border-bottom: 1px solid #1a1a1a;\n    font-size: 10.5pt;\n    font-weight: bold;\n    letter-spacing: .08em;\n    text-transform: uppercase;\n  }\n  p { margin: 0; }\n\n  /* Kayıtlar */\n  .kayit { margin-bottom: 3mm; break-inside: avoid; }\n  .kayit:last-child { margin-bottom: 0; }\n  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }\n  .baslik { font-weight: bold; }\n  .tarih { white-space: nowrap; font-size: 10pt; color: #333; }\n  .alt { font-style: italic; color: #444; }\n  ul { margin: .8mm 0 0; padding-left: 5mm; }\n  li { margin-bottom: .5mm; }\n\n  /* Satır listeleri (yetenek, dil, diğer) */\n  .satir { margin-bottom: .6mm; }\n  .satir b { font-weight: bold; }\n\n  @media print {\n    html { background: none; }\n    .sayfa { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }\n  }\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"sayfa\">\n\n  \u003cheader>\n    \u003ch1>{{ad_soyad}}\u003c/h1>\n    \u003cp class=\"unvan\">{{unvan}}\u003c/p>\n    \u003cp class=\"iletisim\">\n      \u003cspan>{{konum}}\u003c/span>\u003cspan>{{telefon}}\u003c/span>\u003cspan>{{eposta}}\u003c/span>\u003c!-- TEKRAR:baglanti -->\u003cspan>{{baglanti}}\u003c/span>\u003c!-- /TEKRAR:baglanti -->\n    \u003c/p>\n  \u003c/header>\n\n  \u003c!-- BOLUM:ozet -->\n  \u003csection>\n    \u003ch2>Profesyonel Özet\u003c/h2>\n    \u003cp>{{ozet}}\u003c/p>\n  \u003c/section>\n  \u003c!-- /BOLUM:ozet -->\n\n  \u003c!-- BOLUM:deneyim -->\n  \u003csection>\n    \u003ch2>İş Deneyimi\u003c/h2>\n    \u003c!-- TEKRAR:deneyim -->\n    \u003cdiv class=\"kayit\">\n      \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{pozisyon}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n      \u003cdiv class=\"alt\">{{kurum}}, {{yer}}\u003c/div>\n      \u003cul>\n        \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n      \u003c/ul>\n    \u003c/div>\n    \u003c!-- /TEKRAR:deneyim -->\n  \u003c/section>\n  \u003c!-- /BOLUM:deneyim -->\n\n  \u003c!-- BOLUM:egitim -->\n  \u003csection>\n    \u003ch2>Eğitim\u003c/h2>\n    \u003c!-- TEKRAR:egitim -->\n    \u003cdiv class=\"kayit\">\n      \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{bolum}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n      \u003cdiv class=\"alt\">{{okul}}\u003c/div>\n      \u003cdiv data-bos-ise-sil>{{egitim_detay}}\u003c/div>\n    \u003c/div>\n    \u003c!-- /TEKRAR:egitim -->\n  \u003c/section>\n  \u003c!-- /BOLUM:egitim -->\n\n  \u003c!-- BOLUM:projeler -->\n  \u003csection>\n    \u003ch2>Projeler\u003c/h2>\n    \u003c!-- TEKRAR:proje -->\n    \u003cdiv class=\"kayit\">\n      \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{proje_adi}}\u003c/span>\u003cspan class=\"tarih\" data-bos-ise-sil>{{tarih}}\u003c/span>\u003c/div>\n      \u003cdiv class=\"alt\" data-bos-ise-sil>{{proje_detay}}\u003c/div>\n      \u003cul>\n        \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n      \u003c/ul>\n    \u003c/div>\n    \u003c!-- /TEKRAR:proje -->\n  \u003c/section>\n  \u003c!-- /BOLUM:projeler -->\n\n  \u003c!-- BOLUM:yetenekler -->\n  \u003csection>\n    \u003ch2>Yetenekler\u003c/h2>\n    \u003c!-- TEKRAR:yetenek_grubu -->\u003cp class=\"satir\">\u003cb>{{grup}}:\u003c/b> {{yetenekler}}\u003c/p>\u003c!-- /TEKRAR:yetenek_grubu -->\n  \u003c/section>\n  \u003c!-- /BOLUM:yetenekler -->\n\n  \u003c!-- BOLUM:sertifikalar -->\n  \u003csection>\n    \u003ch2>Sertifikalar\u003c/h2>\n    \u003c!-- TEKRAR:sertifika -->\n    \u003cdiv class=\"ust satir\">\u003cspan>\u003cb>{{sertifika}}\u003c/b>, {{veren}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n    \u003c!-- /TEKRAR:sertifika -->\n  \u003c/section>\n  \u003c!-- /BOLUM:sertifikalar -->\n\n  \u003c!-- BOLUM:diller -->\n  \u003csection>\n    \u003ch2>Diller\u003c/h2>\n    \u003c!-- TEKRAR:dil -->\u003cp class=\"satir\">\u003cb>{{dil}}:\u003c/b> {{seviye}}\u003c/p>\u003c!-- /TEKRAR:dil -->\n  \u003c/section>\n  \u003c!-- /BOLUM:diller -->\n\n  \u003c!-- BOLUM:diger -->\n  \u003csection>\n    \u003ch2>Diğer\u003c/h2>\n    \u003c!-- TEKRAR:diger -->\u003cp class=\"satir\">\u003cb>{{etiket}}:\u003c/b> {{deger}}\u003c/p>\u003c!-- /TEKRAR:diger -->\n  \u003c/section>\n  \u003c!-- /BOLUM:diger -->\n\n\u003c/div>\n\u003c/body>\n\u003c/html>\n", "modern": "\u003c!DOCTYPE html>\n\u003c!--\n  CV Uyum — Modern şablon\n  Solda renkli yan sütun (iletişim, yetenekler, diller, diğer), sağda ana içerik.\n  Rengi değiştirmek için :root içindeki --vurgu değerini değiştirin.\n  Doldurma kuralları: sablonlar/ALANLAR.md\n-->\n\u003chtml lang=\"tr\">\n\u003chead>\n\u003cmeta charset=\"UTF-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{{ad_soyad}} — Özgeçmiş\u003c/title>\n\u003cstyle>\n  :root {\n    --vurgu: #1f3a5f;      /* ana renk */\n    --vurgu-acik: #e8eef5; /* açık ton */\n    --yazi: #1f2328;\n    --soluk: #5b6470;\n    --yan-genislik: 66mm;\n  }\n  /* Baskı: sayfa kenarsız; iç boşluklar her sayfada tekrarlanır (box-decoration-break) */\n  @page { size: A4; margin: 0; }\n  * { box-sizing: border-box; }\n  html { background: #e5e8ec; }\n  body {\n    margin: 0;\n    font-family: \"Segoe UI\", Calibri, \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 10pt;\n    line-height: 1.45;\n    color: var(--yazi);\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n  .sayfa {\n    width: 210mm;\n    min-height: 297mm;\n    margin: 10mm auto;\n    display: grid;\n    grid-template-columns: var(--yan-genislik) 1fr;\n    background: #fff;\n    box-shadow: 0 1px 10px rgba(0,0,0,.15);\n  }\n\n  /* Yan sütun */\n  .yan {\n    background: var(--vurgu);\n    color: #fff;\n    padding: 13mm 7mm 12mm 8mm;\n    -webkit-box-decoration-break: clone;\n    box-decoration-break: clone;\n  }\n  .yan section { margin-bottom: 7mm; }\n  .yan h2 {\n    margin: 0 0 2.5mm;\n    padding-bottom: 1.2mm;\n    border-bottom: 1px solid rgba(255,255,255,.35);\n    font-size: 10pt;\n    letter-spacing: .06em;\n    text-transform: uppercase;\n  }\n  .yan p { margin: 0 0 1.6mm; font-size: 9.5pt; overflow-wrap: anywhere; }\n  .yan .etiket { display: block; font-size: 8pt; letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.7); }\n  .yan .grup { font-weight: 600; margin-bottom: .4mm; }\n\n  /* Ana sütun */\n  .ana { padding: 13mm 12mm 12mm 10mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }\n  header { margin-bottom: 5mm; }\n  h1 { margin: 0; font-size: 25pt; line-height: 1.1; color: var(--vurgu); letter-spacing: .01em; }\n  .unvan { margin: 1.5mm 0 0; font-size: 12pt; color: var(--soluk); }\n  .ana section { margin-bottom: 5mm; }\n  .ana h2 {\n    margin: 0 0 3mm;\n    font-size: 11pt;\n    letter-spacing: .08em;\n    text-transform: uppercase;\n    color: var(--vurgu);\n    display: flex;\n    align-items: center;\n    gap: 3mm;\n  }\n  .ana h2::after { content: \"\"; flex: 1; height: 1.5px; background: var(--vurgu-acik); }\n  p { margin: 0; }\n\n  .kayit { margin-bottom: 3mm; break-inside: avoid; }\n  .kayit:last-child { margin-bottom: 0; }\n  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }\n  .baslik { font-weight: 700; font-size: 10.5pt; }\n  .tarih { white-space: nowrap; font-size: 9pt; color: var(--soluk); }\n  .alt { color: var(--soluk); margin-top: .3mm; }\n  ul { margin: 1.2mm 0 0; padding-left: 4.5mm; }\n  li { margin-bottom: .5mm; }\n  li::marker { color: var(--vurgu); }\n\n  @media print {\n    /* Yan sütun rengi her sayfada tam boy görünsün */\n    html { background: linear-gradient(to right, var(--vurgu) var(--yan-genislik), #fff var(--yan-genislik)); }\n    .sayfa { margin: 0; min-height: 0; box-shadow: none; background: transparent; }\n    .yan { background: transparent; }\n  }\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"sayfa\">\n\n  \u003caside class=\"yan\">\n    \u003csection>\n      \u003ch2>İletişim\u003c/h2>\n      \u003cp>\u003cspan class=\"etiket\">Telefon\u003c/span>{{telefon}}\u003c/p>\n      \u003cp>\u003cspan class=\"etiket\">E-posta\u003c/span>{{eposta}}\u003c/p>\n      \u003cp>\u003cspan class=\"etiket\">Konum\u003c/span>{{konum}}\u003c/p>\n      \u003c!-- TEKRAR:baglanti -->\u003cp>{{baglanti}}\u003c/p>\u003c!-- /TEKRAR:baglanti -->\n    \u003c/section>\n\n    \u003c!-- BOLUM:yetenekler -->\n    \u003csection>\n      \u003ch2>Yetenekler\u003c/h2>\n      \u003c!-- TEKRAR:yetenek_grubu -->\n      \u003cp>\u003cspan class=\"grup\">{{grup}}\u003c/span>\u003cbr>{{yetenekler}}\u003c/p>\n      \u003c!-- /TEKRAR:yetenek_grubu -->\n    \u003c/section>\n    \u003c!-- /BOLUM:yetenekler -->\n\n    \u003c!-- BOLUM:diller -->\n    \u003csection>\n      \u003ch2>Diller\u003c/h2>\n      \u003c!-- TEKRAR:dil -->\u003cp>\u003cspan class=\"grup\">{{dil}}\u003c/span>\u003cbr>{{seviye}}\u003c/p>\u003c!-- /TEKRAR:dil -->\n    \u003c/section>\n    \u003c!-- /BOLUM:diller -->\n\n    \u003c!-- BOLUM:diger -->\n    \u003csection>\n      \u003ch2>Diğer\u003c/h2>\n      \u003c!-- TEKRAR:diger -->\u003cp>\u003cspan class=\"grup\">{{etiket}}\u003c/span>\u003cbr>{{deger}}\u003c/p>\u003c!-- /TEKRAR:diger -->\n    \u003c/section>\n    \u003c!-- /BOLUM:diger -->\n  \u003c/aside>\n\n  \u003cmain class=\"ana\">\n    \u003cheader>\n      \u003ch1>{{ad_soyad}}\u003c/h1>\n      \u003cp class=\"unvan\">{{unvan}}\u003c/p>\n    \u003c/header>\n\n    \u003c!-- BOLUM:ozet -->\n    \u003csection>\n      \u003ch2>Profil\u003c/h2>\n      \u003cp>{{ozet}}\u003c/p>\n    \u003c/section>\n    \u003c!-- /BOLUM:ozet -->\n\n    \u003c!-- BOLUM:deneyim -->\n    \u003csection>\n      \u003ch2>İş Deneyimi\u003c/h2>\n      \u003c!-- TEKRAR:deneyim -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{pozisyon}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{kurum}} · {{yer}}\u003c/div>\n        \u003cul>\n          \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n        \u003c/ul>\n      \u003c/div>\n      \u003c!-- /TEKRAR:deneyim -->\n    \u003c/section>\n    \u003c!-- /BOLUM:deneyim -->\n\n    \u003c!-- BOLUM:egitim -->\n    \u003csection>\n      \u003ch2>Eğitim\u003c/h2>\n      \u003c!-- TEKRAR:egitim -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{bolum}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{okul}}\u003c/div>\n        \u003cdiv class=\"alt\" data-bos-ise-sil>{{egitim_detay}}\u003c/div>\n      \u003c/div>\n      \u003c!-- /TEKRAR:egitim -->\n    \u003c/section>\n    \u003c!-- /BOLUM:egitim -->\n\n    \u003c!-- BOLUM:projeler -->\n    \u003csection>\n      \u003ch2>Projeler\u003c/h2>\n      \u003c!-- TEKRAR:proje -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{proje_adi}}\u003c/span>\u003cspan class=\"tarih\" data-bos-ise-sil>{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\" data-bos-ise-sil>{{proje_detay}}\u003c/div>\n        \u003cul>\n          \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n        \u003c/ul>\n      \u003c/div>\n      \u003c!-- /TEKRAR:proje -->\n    \u003c/section>\n    \u003c!-- /BOLUM:projeler -->\n\n    \u003c!-- BOLUM:sertifikalar -->\n    \u003csection>\n      \u003ch2>Sertifikalar\u003c/h2>\n      \u003c!-- TEKRAR:sertifika -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{sertifika}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{veren}}\u003c/div>\n      \u003c/div>\n      \u003c!-- /TEKRAR:sertifika -->\n    \u003c/section>\n    \u003c!-- /BOLUM:sertifikalar -->\n  \u003c/main>\n\n\u003c/div>\n\u003c/body>\n\u003c/html>\n", "minimal": "\u003c!DOCTYPE html>\n\u003c!--\n  CV Uyum — Minimal şablon\n  Tek sütun, bol boşluk, bölüm başlıkları solda dar bir sütunda. Renk yok.\n  Doldurma kuralları: sablonlar/ALANLAR.md\n-->\n\u003chtml lang=\"tr\">\n\u003chead>\n\u003cmeta charset=\"UTF-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{{ad_soyad}} — Özgeçmiş\u003c/title>\n\u003cstyle>\n  :root {\n    --yazi: #161616;\n    --soluk: #6b6b6b;\n    --cizgi: #dcdcdc;\n    --etiket-genislik: 36mm;\n  }\n  @page { size: A4; margin: 13mm 16mm; }\n  * { box-sizing: border-box; }\n  html { background: #ececec; }\n  body {\n    margin: 0;\n    font-family: \"Helvetica Neue\", \"Segoe UI\", Arial, sans-serif;\n    font-size: 9.8pt;\n    line-height: 1.45;\n    color: var(--yazi);\n  }\n  .sayfa {\n    width: 210mm;\n    min-height: 297mm;\n    margin: 10mm auto;\n    padding: 16mm 18mm;\n    background: #fff;\n    box-shadow: 0 1px 8px rgba(0,0,0,.12);\n  }\n\n  header { margin-bottom: 6mm; }\n  h1 { margin: 0; font-size: 24pt; font-weight: 300; letter-spacing: -.01em; line-height: 1.1; }\n  .unvan { margin: 1.5mm 0 2mm; font-size: 11.5pt; color: var(--soluk); }\n  .iletisim { font-size: 9pt; color: var(--soluk); }\n  .iletisim span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; } /* adres tireden bölünmesin */\n  .iletisim span:not(:last-child)::after { content: \"   /   \"; white-space: pre; color: var(--cizgi); }\n\n  section {\n    display: grid;\n    grid-template-columns: var(--etiket-genislik) 1fr;\n    gap: 0 6mm;\n    padding-top: 3.5mm;\n    margin-top: 3.5mm;\n    border-top: 1px solid var(--cizgi);\n  }\n  h2 {\n    margin: 0;\n    font-size: 8.5pt;\n    font-weight: 600;\n    letter-spacing: .06em;\n    text-transform: uppercase;\n    color: var(--soluk);\n    padding-top: .6mm;\n  }\n  p { margin: 0; }\n\n  .kayit { margin-bottom: 3.5mm; break-inside: avoid; }\n  .kayit:last-child { margin-bottom: 0; }\n  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }\n  .baslik { font-weight: 600; }\n  .tarih { white-space: nowrap; font-size: 9pt; color: var(--soluk); }\n  .alt { color: var(--soluk); }\n  ul { margin: 1mm 0 0; padding-left: 4mm; }\n  li { margin-bottom: .6mm; }\n  li::marker { content: \"–  \"; color: var(--soluk); }\n\n  .satir { margin-bottom: .6mm; }\n  .satir .ad { display: inline-block; min-width: 30mm; color: var(--soluk); }\n\n  @media print {\n    html { background: none; }\n    .sayfa { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }\n  }\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"sayfa\">\n\n  \u003cheader>\n    \u003ch1>{{ad_soyad}}\u003c/h1>\n    \u003cp class=\"unvan\">{{unvan}}\u003c/p>\n    \u003cp class=\"iletisim\">\n      \u003cspan>{{konum}}\u003c/span>\u003cspan>{{telefon}}\u003c/span>\u003cspan>{{eposta}}\u003c/span>\u003c!-- TEKRAR:baglanti -->\u003cspan>{{baglanti}}\u003c/span>\u003c!-- /TEKRAR:baglanti -->\n    \u003c/p>\n  \u003c/header>\n\n  \u003c!-- BOLUM:ozet -->\n  \u003csection>\n    \u003ch2>Profil\u003c/h2>\n    \u003cdiv>\u003cp>{{ozet}}\u003c/p>\u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:ozet -->\n\n  \u003c!-- BOLUM:deneyim -->\n  \u003csection>\n    \u003ch2>Deneyim\u003c/h2>\n    \u003cdiv>\n      \u003c!-- TEKRAR:deneyim -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{pozisyon}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{kurum}}, {{yer}}\u003c/div>\n        \u003cul>\n          \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n        \u003c/ul>\n      \u003c/div>\n      \u003c!-- /TEKRAR:deneyim -->\n    \u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:deneyim -->\n\n  \u003c!-- BOLUM:egitim -->\n  \u003csection>\n    \u003ch2>Eğitim\u003c/h2>\n    \u003cdiv>\n      \u003c!-- TEKRAR:egitim -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{bolum}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{okul}}\u003c/div>\n        \u003cdiv class=\"alt\" data-bos-ise-sil>{{egitim_detay}}\u003c/div>\n      \u003c/div>\n      \u003c!-- /TEKRAR:egitim -->\n    \u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:egitim -->\n\n  \u003c!-- BOLUM:projeler -->\n  \u003csection>\n    \u003ch2>Projeler\u003c/h2>\n    \u003cdiv>\n      \u003c!-- TEKRAR:proje -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{proje_adi}}\u003c/span>\u003cspan class=\"tarih\" data-bos-ise-sil>{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\" data-bos-ise-sil>{{proje_detay}}\u003c/div>\n        \u003cul>\n          \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n        \u003c/ul>\n      \u003c/div>\n      \u003c!-- /TEKRAR:proje -->\n    \u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:projeler -->\n\n  \u003c!-- BOLUM:yetenekler -->\n  \u003csection>\n    \u003ch2>Yetenekler\u003c/h2>\n    \u003cdiv>\n      \u003c!-- TEKRAR:yetenek_grubu -->\u003cp class=\"satir\">\u003cspan class=\"ad\">{{grup}}\u003c/span>{{yetenekler}}\u003c/p>\u003c!-- /TEKRAR:yetenek_grubu -->\n    \u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:yetenekler -->\n\n  \u003c!-- BOLUM:sertifikalar -->\n  \u003csection>\n    \u003ch2>Sertifikalar\u003c/h2>\n    \u003cdiv>\n      \u003c!-- TEKRAR:sertifika -->\n      \u003cdiv class=\"ust satir\">\u003cspan>{{sertifika}} \u003cspan class=\"alt\">· {{veren}}\u003c/span>\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n      \u003c!-- /TEKRAR:sertifika -->\n    \u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:sertifikalar -->\n\n  \u003c!-- BOLUM:diller -->\n  \u003csection>\n    \u003ch2>Diller\u003c/h2>\n    \u003cdiv>\n      \u003c!-- TEKRAR:dil -->\u003cp class=\"satir\">\u003cspan class=\"ad\">{{dil}}\u003c/span>{{seviye}}\u003c/p>\u003c!-- /TEKRAR:dil -->\n    \u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:diller -->\n\n  \u003c!-- BOLUM:diger -->\n  \u003csection>\n    \u003ch2>Diğer\u003c/h2>\n    \u003cdiv>\n      \u003c!-- TEKRAR:diger -->\u003cp class=\"satir\">\u003cspan class=\"ad\">{{etiket}}\u003c/span>{{deger}}\u003c/p>\u003c!-- /TEKRAR:diger -->\n    \u003c/div>\n  \u003c/section>\n  \u003c!-- /BOLUM:diger -->\n\n\u003c/div>\n\u003c/body>\n\u003c/html>\n", "yaratici": "\u003c!DOCTYPE html>\n\u003c!--\n  CV Uyum — Yaratıcı şablon\n  Renkli başlık bandı, iki renk, iki sütunlu gövde. Tasarım, medya ve reklam için.\n  Renkleri değiştirmek için :root içindeki --ana ve --ikincil değerlerini değiştirin.\n  Not: ATS uyumu diğer şablonlardan biraz daha düşüktür; metinler yine de seçilebilir düz metindir.\n  Doldurma kuralları: sablonlar/ALANLAR.md\n-->\n\u003chtml lang=\"tr\">\n\u003chead>\n\u003cmeta charset=\"UTF-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{{ad_soyad}} — Özgeçmiş\u003c/title>\n\u003cstyle>\n  :root {\n    --ana: #0f5257;       /* koyu petrol */\n    --ikincil: #f2994a;   /* turuncu vurgu */\n    --zemin: #f6f3ee;     /* sağ sütun zemini */\n    --yazi: #1e1e1e;\n    --soluk: #5f6368;\n  }\n  /* Baskı: sayfa kenarsız; iç boşluklar her sayfada tekrarlanır (box-decoration-break) */\n  @page { size: A4; margin: 0; }\n  * { box-sizing: border-box; }\n  html { background: #e4e1dc; }\n  body {\n    margin: 0;\n    font-family: \"Trebuchet MS\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 10pt;\n    line-height: 1.45;\n    color: var(--yazi);\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n  .sayfa {\n    width: 210mm;\n    min-height: 297mm;\n    margin: 10mm auto;\n    background: #fff;\n    box-shadow: 0 1px 10px rgba(0,0,0,.15);\n    display: flex;\n    flex-direction: column;\n  }\n\n  /* Başlık bandı */\n  header {\n    background: var(--ana);\n    color: #fff;\n    padding: 14mm 14mm 10mm;\n    position: relative;\n  }\n  header::after {\n    content: \"\";\n    position: absolute; left: 14mm; bottom: 0;\n    width: 28mm; height: 2.2mm;\n    background: var(--ikincil);\n  }\n  h1 { margin: 0; font-size: 28pt; line-height: 1.05; letter-spacing: .01em; }\n  .unvan { margin: 2mm 0 4mm; font-size: 12.5pt; color: var(--ikincil); font-weight: bold; }\n  .iletisim { font-size: 9.3pt; opacity: .92; }\n  .iletisim span { display: inline-block; margin-right: 5mm; }\n\n  /* Özet şeridi */\n  .ozet { padding: 7mm 14mm 0; font-size: 10.5pt; color: #333; }\n\n  /* Gövde */\n  .govde {\n    flex: 1;\n    display: grid;\n    grid-template-columns: 1fr 62mm;\n    gap: 0 8mm;\n    padding: 7mm 14mm 12mm;\n    -webkit-box-decoration-break: clone;\n    box-decoration-break: clone;\n  }\n  .sag { background: var(--zemin); padding: 6mm 6mm; border-radius: 3mm; align-self: start; }\n  section { margin-bottom: 6mm; }\n  section:last-child { margin-bottom: 0; }\n  h2 {\n    margin: 0 0 3mm;\n    font-size: 11.5pt;\n    color: var(--ana);\n    letter-spacing: .04em;\n    display: flex; align-items: center; gap: 2.5mm;\n  }\n  h2::before { content: \"\"; width: 3.5mm; height: 3.5mm; border-radius: 50%; background: var(--ikincil); flex-shrink: 0; }\n  p { margin: 0; }\n\n  .kayit { margin-bottom: 4mm; padding-left: 3.5mm; border-left: 1.5px solid #e2ddd5; break-inside: avoid; }\n  .kayit:last-child { margin-bottom: 0; }\n  .baslik { font-weight: bold; font-size: 10.5pt; }\n  .tarih { font-size: 8.8pt; color: var(--ana); font-weight: bold; letter-spacing: .03em; }\n  .alt { color: var(--soluk); }\n  ul { margin: 1.2mm 0 0; padding-left: 4.2mm; }\n  li { margin-bottom: .8mm; }\n  li::marker { color: var(--ikincil); }\n\n  .sag p { margin-bottom: 2mm; font-size: 9.5pt; }\n  .sag .ad { display: block; font-weight: bold; color: var(--ana); }\n\n  @media print {\n    html { background: none; }\n    .sayfa { margin: 0; min-height: 0; box-shadow: none; }\n  }\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"sayfa\">\n\n  \u003cheader>\n    \u003ch1>{{ad_soyad}}\u003c/h1>\n    \u003cp class=\"unvan\">{{unvan}}\u003c/p>\n    \u003cp class=\"iletisim\">\n      \u003cspan>{{konum}}\u003c/span>\u003cspan>{{telefon}}\u003c/span>\u003cspan>{{eposta}}\u003c/span>\u003c!-- TEKRAR:baglanti -->\u003cspan>{{baglanti}}\u003c/span>\u003c!-- /TEKRAR:baglanti -->\n    \u003c/p>\n  \u003c/header>\n\n  \u003c!-- BOLUM:ozet -->\n  \u003cdiv class=\"ozet\">\u003cp>{{ozet}}\u003c/p>\u003c/div>\n  \u003c!-- /BOLUM:ozet -->\n\n  \u003cdiv class=\"govde\">\n    \u003cmain>\n      \u003c!-- BOLUM:deneyim -->\n      \u003csection>\n        \u003ch2>İş Deneyimi\u003c/h2>\n        \u003c!-- TEKRAR:deneyim -->\n        \u003cdiv class=\"kayit\">\n          \u003cdiv class=\"tarih\">{{tarih}}\u003c/div>\n          \u003cdiv class=\"baslik\">{{pozisyon}}\u003c/div>\n          \u003cdiv class=\"alt\">{{kurum}} · {{yer}}\u003c/div>\n          \u003cul>\n            \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n          \u003c/ul>\n        \u003c/div>\n        \u003c!-- /TEKRAR:deneyim -->\n      \u003c/section>\n      \u003c!-- /BOLUM:deneyim -->\n\n      \u003c!-- BOLUM:projeler -->\n      \u003csection>\n        \u003ch2>Projeler\u003c/h2>\n        \u003c!-- TEKRAR:proje -->\n        \u003cdiv class=\"kayit\">\n          \u003cdiv class=\"tarih\" data-bos-ise-sil>{{tarih}}\u003c/div>\n          \u003cdiv class=\"baslik\">{{proje_adi}}\u003c/div>\n          \u003cdiv class=\"alt\" data-bos-ise-sil>{{proje_detay}}\u003c/div>\n          \u003cul>\n            \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n          \u003c/ul>\n        \u003c/div>\n        \u003c!-- /TEKRAR:proje -->\n      \u003c/section>\n      \u003c!-- /BOLUM:projeler -->\n\n      \u003c!-- BOLUM:egitim -->\n      \u003csection>\n        \u003ch2>Eğitim\u003c/h2>\n        \u003c!-- TEKRAR:egitim -->\n        \u003cdiv class=\"kayit\">\n          \u003cdiv class=\"tarih\">{{tarih}}\u003c/div>\n          \u003cdiv class=\"baslik\">{{bolum}}\u003c/div>\n          \u003cdiv class=\"alt\">{{okul}}\u003c/div>\n          \u003cdiv class=\"alt\" data-bos-ise-sil>{{egitim_detay}}\u003c/div>\n        \u003c/div>\n        \u003c!-- /TEKRAR:egitim -->\n      \u003c/section>\n      \u003c!-- /BOLUM:egitim -->\n    \u003c/main>\n\n    \u003caside class=\"sag\">\n      \u003c!-- BOLUM:yetenekler -->\n      \u003csection>\n        \u003ch2>Yetenekler\u003c/h2>\n        \u003c!-- TEKRAR:yetenek_grubu -->\u003cp>\u003cspan class=\"ad\">{{grup}}\u003c/span>{{yetenekler}}\u003c/p>\u003c!-- /TEKRAR:yetenek_grubu -->\n      \u003c/section>\n      \u003c!-- /BOLUM:yetenekler -->\n\n      \u003c!-- BOLUM:diller -->\n      \u003csection>\n        \u003ch2>Diller\u003c/h2>\n        \u003c!-- TEKRAR:dil -->\u003cp>\u003cspan class=\"ad\">{{dil}}\u003c/span>{{seviye}}\u003c/p>\u003c!-- /TEKRAR:dil -->\n      \u003c/section>\n      \u003c!-- /BOLUM:diller -->\n\n      \u003c!-- BOLUM:sertifikalar -->\n      \u003csection>\n        \u003ch2>Sertifikalar\u003c/h2>\n        \u003c!-- TEKRAR:sertifika -->\u003cp>\u003cspan class=\"ad\">{{sertifika}}\u003c/span>{{veren}} · {{tarih}}\u003c/p>\u003c!-- /TEKRAR:sertifika -->\n      \u003c/section>\n      \u003c!-- /BOLUM:sertifikalar -->\n\n      \u003c!-- BOLUM:diger -->\n      \u003csection>\n        \u003ch2>Diğer\u003c/h2>\n        \u003c!-- TEKRAR:diger -->\u003cp>\u003cspan class=\"ad\">{{etiket}}\u003c/span>{{deger}}\u003c/p>\u003c!-- /TEKRAR:diger -->\n      \u003c/section>\n      \u003c!-- /BOLUM:diger -->\n    \u003c/aside>\n  \u003c/div>\n\n\u003c/div>\n\u003c/body>\n\u003c/html>\n", "profesyonel": "\u003c!DOCTYPE html>\n\u003c!--\n  CV Uyum — Profesyonel şablon (fotoğraflı)\n  Tek sütun; başlıkta solda yuvarlak fotoğraf, sağda ad ve iletişim.\n  Fotoğraf: {{foto}} yerine resim dosyasının adı yazılır (örn. foto.jpg) ve resim cv.html ile aynı klasöre konur.\n  Fotoğraf istenmezse BOLUM:foto bloğu silinir; başlık fotoğrafsız da düzgün görünür.\n  Rengi değiştirmek için :root içindeki --vurgu değerini değiştirin.\n  Doldurma kuralları: sablonlar/ALANLAR.md\n-->\n\u003chtml lang=\"tr\">\n\u003chead>\n\u003cmeta charset=\"UTF-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{{ad_soyad}} — Özgeçmiş\u003c/title>\n\u003cstyle>\n  :root {\n    --vurgu: #2b4c7e;\n    --yazi: #1f2328;\n    --soluk: #5b6470;\n    --cizgi: #d5dbe3;\n  }\n  @page { size: A4; margin: 11mm 14mm; }\n  * { box-sizing: border-box; }\n  html { background: #e7e9ec; }\n  body {\n    margin: 0;\n    font-family: Calibri, \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 10.5pt;\n    line-height: 1.38;\n    color: var(--yazi);\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n  .sayfa {\n    width: 210mm;\n    min-height: 297mm;\n    margin: 10mm auto;\n    padding: 13mm 15mm;\n    background: #fff;\n    box-shadow: 0 1px 8px rgba(0,0,0,.15);\n  }\n\n  /* Başlık */\n  header {\n    display: flex;\n    align-items: center;\n    gap: 7mm;\n    padding-bottom: 4.5mm;\n    margin-bottom: 1mm;\n    border-bottom: 2px solid var(--vurgu);\n  }\n  .foto {\n    flex: none;\n    width: 31mm;\n    height: 31mm;\n    border-radius: 50%;\n    object-fit: cover;\n    border: 2px solid var(--cizgi);\n  }\n  h1 { margin: 0; font-size: 24pt; line-height: 1.1; color: var(--vurgu); letter-spacing: .01em; }\n  .unvan { margin: 1.2mm 0 2.5mm; font-size: 12pt; color: var(--soluk); }\n  .iletisim { margin: 0; font-size: 9.5pt; color: #333; }\n  header > div { min-width: 0; }\n  /* Ayraç her öğenin sağında; satır kırılınca yeni satır ayraçla başlamaz */\n  .iletisim { display: flex; flex-wrap: wrap; column-gap: 0; row-gap: .6mm; }\n  .iletisim span { white-space: nowrap; }\n  .iletisim span:not(:last-child)::after { content: \"|\"; margin: 0 2.2mm; color: #9aa3ad; }\n\n  /* Bölümler */\n  section { margin-top: 4mm; }\n  h2 {\n    margin: 0 0 2mm;\n    padding-bottom: .8mm;\n    border-bottom: 1px solid var(--cizgi);\n    font-size: 11pt;\n    letter-spacing: .06em;\n    text-transform: uppercase;\n    color: var(--vurgu);\n  }\n  p { margin: 0; }\n\n  .kayit { margin-bottom: 3mm; break-inside: avoid; }\n  .kayit:last-child { margin-bottom: 0; }\n  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }\n  .baslik { font-weight: 700; }\n  .tarih { white-space: nowrap; font-size: 9.5pt; color: var(--soluk); }\n  .alt { color: var(--soluk); }\n  ul { margin: .8mm 0 0; padding-left: 5mm; }\n  li { margin-bottom: .4mm; }\n  li::marker { color: var(--vurgu); }\n  .satir { margin-bottom: .6mm; }\n\n  @media print {\n    html { background: none; }\n    .sayfa { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }\n  }\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"sayfa\">\n\n  \u003cheader>\n    \u003c!-- BOLUM:foto -->\u003cimg class=\"foto\" src=\"{{foto}}\" alt=\"{{ad_soyad}}\">\u003c!-- /BOLUM:foto -->\n    \u003cdiv>\n      \u003ch1>{{ad_soyad}}\u003c/h1>\n      \u003cp class=\"unvan\">{{unvan}}\u003c/p>\n      \u003cp class=\"iletisim\">\n        \u003cspan>{{telefon}}\u003c/span>\u003cspan>{{eposta}}\u003c/span>\u003cspan>{{konum}}\u003c/span>\u003c!-- TEKRAR:baglanti -->\u003cspan>{{baglanti}}\u003c/span>\u003c!-- /TEKRAR:baglanti -->\n      \u003c/p>\n    \u003c/div>\n  \u003c/header>\n\n  \u003c!-- BOLUM:ozet -->\n  \u003csection>\n    \u003ch2>Profil\u003c/h2>\n    \u003cp>{{ozet}}\u003c/p>\n  \u003c/section>\n  \u003c!-- /BOLUM:ozet -->\n\n  \u003c!-- BOLUM:deneyim -->\n  \u003csection>\n    \u003ch2>İş Deneyimi\u003c/h2>\n    \u003c!-- TEKRAR:deneyim -->\n    \u003cdiv class=\"kayit\">\n      \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{pozisyon}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n      \u003cdiv class=\"alt\">{{kurum}} · {{yer}}\u003c/div>\n      \u003cul>\n        \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n      \u003c/ul>\n    \u003c/div>\n    \u003c!-- /TEKRAR:deneyim -->\n  \u003c/section>\n  \u003c!-- /BOLUM:deneyim -->\n\n  \u003c!-- BOLUM:egitim -->\n  \u003csection>\n    \u003ch2>Eğitim\u003c/h2>\n    \u003c!-- TEKRAR:egitim -->\n    \u003cdiv class=\"kayit\">\n      \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{bolum}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n      \u003cdiv class=\"alt\">{{okul}}\u003c/div>\n      \u003cdiv data-bos-ise-sil>{{egitim_detay}}\u003c/div>\n    \u003c/div>\n    \u003c!-- /TEKRAR:egitim -->\n  \u003c/section>\n  \u003c!-- /BOLUM:egitim -->\n\n  \u003c!-- BOLUM:projeler -->\n  \u003csection>\n    \u003ch2>Projeler\u003c/h2>\n    \u003c!-- TEKRAR:proje -->\n    \u003cdiv class=\"kayit\">\n      \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{proje_adi}}\u003c/span>\u003cspan class=\"tarih\" data-bos-ise-sil>{{tarih}}\u003c/span>\u003c/div>\n      \u003cdiv class=\"alt\" data-bos-ise-sil>{{proje_detay}}\u003c/div>\n      \u003cul>\n        \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n      \u003c/ul>\n    \u003c/div>\n    \u003c!-- /TEKRAR:proje -->\n  \u003c/section>\n  \u003c!-- /BOLUM:projeler -->\n\n  \u003c!-- BOLUM:yetenekler -->\n  \u003csection>\n    \u003ch2>Yetenekler\u003c/h2>\n    \u003c!-- TEKRAR:yetenek_grubu -->\u003cp class=\"satir\">\u003cb>{{grup}}:\u003c/b> {{yetenekler}}\u003c/p>\u003c!-- /TEKRAR:yetenek_grubu -->\n  \u003c/section>\n  \u003c!-- /BOLUM:yetenekler -->\n\n  \u003c!-- BOLUM:sertifikalar -->\n  \u003csection>\n    \u003ch2>Sertifikalar\u003c/h2>\n    \u003c!-- TEKRAR:sertifika -->\n    \u003cdiv class=\"ust satir\">\u003cspan>\u003cb>{{sertifika}}\u003c/b>, {{veren}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n    \u003c!-- /TEKRAR:sertifika -->\n  \u003c/section>\n  \u003c!-- /BOLUM:sertifikalar -->\n\n  \u003c!-- BOLUM:diller -->\n  \u003csection>\n    \u003ch2>Diller\u003c/h2>\n    \u003c!-- TEKRAR:dil -->\u003cp class=\"satir\">\u003cb>{{dil}}:\u003c/b> {{seviye}}\u003c/p>\u003c!-- /TEKRAR:dil -->\n  \u003c/section>\n  \u003c!-- /BOLUM:diller -->\n\n  \u003c!-- BOLUM:diger -->\n  \u003csection>\n    \u003ch2>Diğer\u003c/h2>\n    \u003c!-- TEKRAR:diger -->\u003cp class=\"satir\">\u003cb>{{etiket}}:\u003c/b> {{deger}}\u003c/p>\u003c!-- /TEKRAR:diger -->\n  \u003c/section>\n  \u003c!-- /BOLUM:diger -->\n\n\u003c/div>\n\u003c/body>\n\u003c/html>\n", "zarif": "\u003c!DOCTYPE html>\n\u003c!--\n  CV Uyum — Zarif şablon (fotoğraflı)\n  Solda açık renkli yan sütun (fotoğraf, iletişim, yetenekler, diller, diğer), sağda ana içerik.\n  Fotoğraf: {{foto}} yerine resim dosyasının adı yazılır (örn. foto.jpg) ve resim cv.html ile aynı klasöre konur.\n  Fotoğraf istenmezse BOLUM:foto bloğu silinir.\n  Rengi değiştirmek için :root içindeki --vurgu ve --yan değerlerini değiştirin.\n  Doldurma kuralları: sablonlar/ALANLAR.md\n-->\n\u003chtml lang=\"tr\">\n\u003chead>\n\u003cmeta charset=\"UTF-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{{ad_soyad}} — Özgeçmiş\u003c/title>\n\u003cstyle>\n  :root {\n    --vurgu: #2f6f6a;   /* ana renk */\n    --yan: #eef4f3;     /* yan sütun zemini */\n    --yazi: #1f2328;\n    --soluk: #5b6470;\n    --yan-genislik: 64mm;\n  }\n  /* Baskı: sayfa kenarsız; iç boşluklar her sayfada tekrarlanır (box-decoration-break) */\n  @page { size: A4; margin: 0; }\n  * { box-sizing: border-box; }\n  html { background: #e5e8ec; }\n  body {\n    margin: 0;\n    font-family: \"Segoe UI\", Calibri, \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 10pt;\n    line-height: 1.45;\n    color: var(--yazi);\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n  .sayfa {\n    width: 210mm;\n    min-height: 297mm;\n    margin: 10mm auto;\n    display: grid;\n    grid-template-columns: var(--yan-genislik) 1fr;\n    background: #fff;\n    box-shadow: 0 1px 10px rgba(0,0,0,.15);\n  }\n\n  /* Yan sütun */\n  .yan {\n    background: var(--yan);\n    padding: 13mm 7mm 12mm 8mm;\n    border-right: 1px solid #d9e4e2;\n    -webkit-box-decoration-break: clone;\n    box-decoration-break: clone;\n  }\n  .foto {\n    display: block;\n    width: 38mm;\n    height: 38mm;\n    margin: 0 auto 7mm;\n    border-radius: 50%;\n    object-fit: cover;\n    border: 3px solid #fff;\n    box-shadow: 0 0 0 1.5px var(--vurgu);\n  }\n  .yan section { margin-bottom: 6.5mm; }\n  .yan h2 {\n    margin: 0 0 2.5mm;\n    padding-bottom: 1.2mm;\n    border-bottom: 1.5px solid var(--vurgu);\n    font-size: 10pt;\n    letter-spacing: .06em;\n    text-transform: uppercase;\n    color: var(--vurgu);\n  }\n  .yan p { margin: 0 0 1.6mm; font-size: 9.5pt; overflow-wrap: anywhere; }\n  .yan .etiket { display: block; font-size: 8pt; letter-spacing: .04em; text-transform: uppercase; color: var(--soluk); }\n  .yan .grup { font-weight: 600; }\n\n  /* Ana sütun */\n  .ana { padding: 14mm 12mm 12mm 10mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }\n  header { margin-bottom: 6mm; }\n  h1 { margin: 0; font-size: 26pt; line-height: 1.1; font-weight: 600; letter-spacing: .01em; }\n  .unvan { margin: 2mm 0 0; font-size: 12pt; color: var(--vurgu); }\n  .ana section { margin-bottom: 5mm; }\n  .ana h2 {\n    margin: 0 0 3mm;\n    font-size: 11pt;\n    letter-spacing: .08em;\n    text-transform: uppercase;\n    color: var(--vurgu);\n    display: flex;\n    align-items: center;\n    gap: 3mm;\n  }\n  .ana h2::after { content: \"\"; flex: 1; height: 1px; background: #cfdcda; }\n  p { margin: 0; }\n\n  .kayit { margin-bottom: 3mm; break-inside: avoid; }\n  .kayit:last-child { margin-bottom: 0; }\n  .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }\n  .baslik { font-weight: 700; font-size: 10.5pt; }\n  .tarih { white-space: nowrap; font-size: 9pt; color: var(--soluk); }\n  .alt { color: var(--soluk); margin-top: .3mm; }\n  ul { margin: 1.2mm 0 0; padding-left: 4.5mm; }\n  li { margin-bottom: .5mm; }\n  li::marker { color: var(--vurgu); }\n\n  @media print {\n    /* Yan sütun rengi her sayfada tam boy görünsün */\n    html { background: linear-gradient(to right, var(--yan) var(--yan-genislik), #fff var(--yan-genislik)); }\n    .sayfa { margin: 0; min-height: 0; box-shadow: none; background: transparent; }\n    .yan { background: transparent; border-right: 0; }\n  }\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"sayfa\">\n\n  \u003caside class=\"yan\">\n    \u003c!-- BOLUM:foto -->\u003cimg class=\"foto\" src=\"{{foto}}\" alt=\"{{ad_soyad}}\">\u003c!-- /BOLUM:foto -->\n\n    \u003csection>\n      \u003ch2>İletişim\u003c/h2>\n      \u003cp>\u003cspan class=\"etiket\">Telefon\u003c/span>{{telefon}}\u003c/p>\n      \u003cp>\u003cspan class=\"etiket\">E-posta\u003c/span>{{eposta}}\u003c/p>\n      \u003cp>\u003cspan class=\"etiket\">Konum\u003c/span>{{konum}}\u003c/p>\n      \u003c!-- TEKRAR:baglanti -->\u003cp>{{baglanti}}\u003c/p>\u003c!-- /TEKRAR:baglanti -->\n    \u003c/section>\n\n    \u003c!-- BOLUM:yetenekler -->\n    \u003csection>\n      \u003ch2>Yetenekler\u003c/h2>\n      \u003c!-- TEKRAR:yetenek_grubu -->\n      \u003cp>\u003cspan class=\"grup\">{{grup}}\u003c/span>\u003cbr>{{yetenekler}}\u003c/p>\n      \u003c!-- /TEKRAR:yetenek_grubu -->\n    \u003c/section>\n    \u003c!-- /BOLUM:yetenekler -->\n\n    \u003c!-- BOLUM:diller -->\n    \u003csection>\n      \u003ch2>Diller\u003c/h2>\n      \u003c!-- TEKRAR:dil -->\u003cp>\u003cspan class=\"grup\">{{dil}}\u003c/span>\u003cbr>{{seviye}}\u003c/p>\u003c!-- /TEKRAR:dil -->\n    \u003c/section>\n    \u003c!-- /BOLUM:diller -->\n\n    \u003c!-- BOLUM:diger -->\n    \u003csection>\n      \u003ch2>Diğer\u003c/h2>\n      \u003c!-- TEKRAR:diger -->\u003cp>\u003cspan class=\"grup\">{{etiket}}\u003c/span>\u003cbr>{{deger}}\u003c/p>\u003c!-- /TEKRAR:diger -->\n    \u003c/section>\n    \u003c!-- /BOLUM:diger -->\n  \u003c/aside>\n\n  \u003cmain class=\"ana\">\n    \u003cheader>\n      \u003ch1>{{ad_soyad}}\u003c/h1>\n      \u003cp class=\"unvan\">{{unvan}}\u003c/p>\n    \u003c/header>\n\n    \u003c!-- BOLUM:ozet -->\n    \u003csection>\n      \u003ch2>Profil\u003c/h2>\n      \u003cp>{{ozet}}\u003c/p>\n    \u003c/section>\n    \u003c!-- /BOLUM:ozet -->\n\n    \u003c!-- BOLUM:deneyim -->\n    \u003csection>\n      \u003ch2>İş Deneyimi\u003c/h2>\n      \u003c!-- TEKRAR:deneyim -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{pozisyon}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{kurum}} · {{yer}}\u003c/div>\n        \u003cul>\n          \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n        \u003c/ul>\n      \u003c/div>\n      \u003c!-- /TEKRAR:deneyim -->\n    \u003c/section>\n    \u003c!-- /BOLUM:deneyim -->\n\n    \u003c!-- BOLUM:egitim -->\n    \u003csection>\n      \u003ch2>Eğitim\u003c/h2>\n      \u003c!-- TEKRAR:egitim -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{bolum}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{okul}}\u003c/div>\n        \u003cdiv class=\"alt\" data-bos-ise-sil>{{egitim_detay}}\u003c/div>\n      \u003c/div>\n      \u003c!-- /TEKRAR:egitim -->\n    \u003c/section>\n    \u003c!-- /BOLUM:egitim -->\n\n    \u003c!-- BOLUM:projeler -->\n    \u003csection>\n      \u003ch2>Projeler\u003c/h2>\n      \u003c!-- TEKRAR:proje -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{proje_adi}}\u003c/span>\u003cspan class=\"tarih\" data-bos-ise-sil>{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\" data-bos-ise-sil>{{proje_detay}}\u003c/div>\n        \u003cul>\n          \u003c!-- TEKRAR:madde -->\u003cli>{{madde}}\u003c/li>\u003c!-- /TEKRAR:madde -->\n        \u003c/ul>\n      \u003c/div>\n      \u003c!-- /TEKRAR:proje -->\n    \u003c/section>\n    \u003c!-- /BOLUM:projeler -->\n\n    \u003c!-- BOLUM:sertifikalar -->\n    \u003csection>\n      \u003ch2>Sertifikalar\u003c/h2>\n      \u003c!-- TEKRAR:sertifika -->\n      \u003cdiv class=\"kayit\">\n        \u003cdiv class=\"ust\">\u003cspan class=\"baslik\">{{sertifika}}\u003c/span>\u003cspan class=\"tarih\">{{tarih}}\u003c/span>\u003c/div>\n        \u003cdiv class=\"alt\">{{veren}}\u003c/div>\n      \u003c/div>\n      \u003c!-- /TEKRAR:sertifika -->\n    \u003c/section>\n    \u003c!-- /BOLUM:sertifikalar -->\n  \u003c/main>\n\n\u003c/div>\n\u003c/body>\n\u003c/html>\n"};
+const SABLON_ADLARI = { klasik: "Klasik", modern: "Modern", minimal: "Minimal", yaratici: "Yaratıcı", profesyonel: "Profesyonel", zarif: "Zarif" };
+const ANAHTAR = "cv-uyum";
+const $ = id => document.getElementById(id);
+
+/* ---------- Alan tanımları (sablonlar/ALANLAR.md ile aynı adlar) ---------- */
+// [alan, etiket, örnek, seçenek]
+const KISI = [
+  ["ad_soyad", "Ad soyad", "", { oto: "name" }],
+  ["unvan", "Unvan veya alan", "Ör. Satış Temsilcisi"],
+  ["telefon", "Telefon", "", { oto: "tel", tip: "tel" }],
+  ["eposta", "E-posta", "", { oto: "email", tip: "email" }],
+  ["konum", "Şehir", "Ör. İzmir"],
+];
+const TARIH = [["bas", "Başlangıç", "Ör. Mar 2021"], ["bit", "Bitiş", "Ör. Ağu 2023 veya Günümüz", { liste: "bitisler" }]];
+const MADDE = ["maddeler", "Neler yaptın? (her satıra bir madde)", "Ör. 3 kişilik ekiple mağazanın stok takibini yönettim.", { cok: true }];
+const LISTELER = [
+  { ad: "deneyim", baslik: "İş deneyimi ve staj", birim: "Deneyim", acik: true, alanlar: [["pozisyon", "Pozisyon"], ["kurum", "Şirket veya kurum"], ["yer", "Şehir"], ...TARIH, MADDE] },
+  { ad: "egitim", baslik: "Eğitim", birim: "Eğitim", acik: true, alanlar: [["bolum", "Bölüm", "Ör. İşletme (Lisans)"], ["okul", "Okul"], ...TARIH, ["egitim_detay", "Ek bilgi", "Ör. GNO: 3.12"]] },
+  { ad: "projeler", baslik: "Projeler", birim: "Proje", alanlar: [["proje_adi", "Proje adı"], ["tarih", "Tarih", "Ör. 2024"], ["proje_detay", "Kısa bilgi", "Ör. Excel · 3 kişilik ekip"], MADDE] },
+  { ad: "yetenekler", baslik: "Yetenekler", birim: "Yetenek grubu", acik: true, alanlar: [["grup", "Grup", "Ör. Ofis programları"], ["yetenekler", "Yetenekler (virgülle ayır)", "Ör. Excel, Word"]] },
+  { ad: "diller", baslik: "Diller", birim: "Dil", alanlar: [["dil", "Dil", "Ör. İngilizce"], ["seviye", "Seviye", "Ör. Orta (B1)", { liste: "seviyeler" }]] },
+  { ad: "sertifikalar", baslik: "Sertifikalar", birim: "Sertifika", alanlar: [["sertifika", "Sertifika"], ["veren", "Veren kurum"], ["tarih", "Tarih", "Ör. May 2023"]] },
+  { ad: "baglantilar", baslik: "Bağlantılar", birim: "Bağlantı", alanlar: [["baglanti", "Adres", "Ör. linkedin.com/in/adsoyad"]] },
+  { ad: "diger", baslik: "Diğer", birim: "Bilgi", alanlar: [["etiket", "Başlık", "Ör. Ehliyet"], ["deger", "Bilgi", "Ör. B sınıfı"]] },
+];
+
+/* ---------- Veri ---------- */
+const yeniId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const metin = (v, sinir = 5000) => typeof v === "string" ? v.slice(0, sinir) : "";
+const bosKayit = l => Object.fromEntries(l.alanlar.map(a => [a[0], ""]));
+
+// Dışarıdan gelen (yedek, tarayıcı kaydı) her CV buradan geçer; bilinmeyen alanlar atılır.
+function cvYap(h) {
+  h = h && typeof h === "object" ? h : {};
+  const kisi = h.kisi && typeof h.kisi === "object" ? h.kisi : {};
+  const cv = {
+    id: yeniId(),
+    ad: metin(h.ad, 80) || "Ana CV",
+    sablon: Object.hasOwn(SABLON_ADLARI, h.sablon) ? h.sablon : "klasik",
+    dil: h.dil === "en" ? "en" : "tr", // skill kullanır; sayfa yalnızca korur
+    egitimOnce: h.egitimOnce === true,
+    foto: /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(h.foto) ? h.foto : "",
+    kisi: Object.fromEntries(KISI.map(a => [a[0], metin(kisi[a[0]], 300)])),
+    ozet: metin(h.ozet),
+  };
+  for (const l of LISTELER) {
+    const dizi = Array.isArray(h[l.ad]) ? h[l.ad].slice(0, 100) : [];
+    cv[l.ad] = dizi.filter(k => k && typeof k === "object").map(k => Object.fromEntries(l.alanlar.map(a => [a[0], metin(k[a[0]])])));
+  }
+  return cv;
+}
+const doluKayit = k => Object.values(k).some(v => v.trim());
+const doluCv = cv => Boolean(cv.foto || cv.ozet.trim() || doluKayit(cv.kisi) || LISTELER.some(l => cv[l.ad].some(doluKayit)));
+
+let cvler = [cvYap()], aktif = cvler[0].id, kirli = false, kayitSaati = "", kayitHatasi = false;
+const cv = () => cvler.find(c => c.id === aktif) || cvler[0];
+const paket = () => ({ uygulama: "cv-uyum", surum: 1, aktif: cvler.indexOf(cv()), cvler });
+
+function paketOku(h) {
+  if (!h || h.uygulama !== "cv-uyum" || !Array.isArray(h.cvler) || !h.cvler.length) return null;
+  return h.cvler.slice(0, 200).map(cvYap);
+}
+
+/* ---------- Tarayıcıda saklama ---------- */
+function kayitOku() {
+  try {
+    const ham = localStorage.getItem(ANAHTAR);
+    if (!ham) return false;
+    const h = JSON.parse(ham), gelen = paketOku(h);
+    if (!gelen) return false;
+    cvler = gelen; aktif = (gelen[h.aktif] || gelen[0]).id;
+    return true;
+  } catch { return false; }
+}
+function kaydet() {
+  kayitHatasi = false;
+  if ($("hatirla").checked) {
+    try {
+      localStorage.setItem(ANAHTAR, JSON.stringify(paket()));
+      kayitSaati = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      kirli = false;
+    } catch { kayitHatasi = true; }
+  }
+  durumYaz();
+}
+function durumYaz() {
+  $("kayit-durumu").textContent = kayitHatasi ? "Tarayıcı kaydedemedi. Bilgilerini kaybetmemek için yedeğini indir."
+    : $("hatirla").checked ? `Bu tarayıcıda kayıtlı${kayitSaati ? " (" + kayitSaati + ")" : ""}. Ortak bilgisayarda kapalı tut.`
+    : "Kapalı: sayfayı kapatınca bilgilerin silinir.";
+}
+
+let cizZaman, kayitZaman;
+function degisti() {
+  kirli = true;
+  clearTimeout(cizZaman); cizZaman = setTimeout(ciz, 120);
+  clearTimeout(kayitZaman); kayitZaman = setTimeout(kaydet, 400);
+}
+
+/* ---------- Şablon doldurma ---------- */
+const BOS = "\uE000"; // boş alan işareti; temizlikte kaldırılır
+const kac = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const maddeAyir = s => s.split("\n").map(x => x.replace(/^\s*[-•*–]\s+/, "").trim()).filter(Boolean).map(madde => ({ madde }));
+const aralik = k => [k.bas, k.bit].map(x => x.trim()).filter(Boolean).join(" – ");
+
+function cvVerisi(c) {
+  const al = ad => c[ad].filter(doluKayit);
+  return {
+    ...c.kisi, ozet: c.ozet, foto: c.foto,
+    baglanti: al("baglantilar"),
+    deneyim: al("deneyim").map(k => ({ ...k, tarih: aralik(k), madde: maddeAyir(k.maddeler) })),
+    egitim: al("egitim").map(k => ({ ...k, tarih: aralik(k) })),
+    proje: al("projeler").map(k => ({ ...k, madde: maddeAyir(k.maddeler) })),
+    yetenek_grubu: al("yetenekler"), dil: al("diller"), sertifika: al("sertifikalar"), diger: al("diger"),
+  };
+}
+const BOLUM_VERISI = { projeler: "proje", yetenekler: "yetenek_grubu", diller: "dil", sertifikalar: "sertifika" };
+
+const AYIRICI = /\{\{(\w+)\}\}((?:<[^>]+>|\s)*)[,·:]((?:<[^>]+>|\s)*)\{\{(\w+)\}\}/g;
+function doldur(sablon, v) {
+  const bosMu = ad => typeof v[ad] === "string" && !v[ad].trim();
+  return sablon
+    // "Şirket · Şehir", "Grup: liste" gibi çiftlerden biri boşsa ayırıcıyı koyma
+    .replace(AYIRICI, (tam, a, x, y, b) => bosMu(a) || bosMu(b) ? `{{${a}}}${x}${y}{{${b}}}` : tam)
+    .replace(/<!-- BOLUM:(\w+) -->([\s\S]*?)<!-- \/BOLUM:\1 -->/g, (_, ad, ic) => {
+      const d = v[BOLUM_VERISI[ad] || ad];
+      return (Array.isArray(d) ? d.length : d && d.trim()) ? ic : "";
+    })
+    .replace(/<!-- TEKRAR:(\w+) -->([\s\S]*?)<!-- \/TEKRAR:\1 -->/g, (_, ad, ic) => (v[ad] || []).map(k => doldur(ic, k).replaceAll("{{", "{\uE001{")).join(""))
+    .replace(/\{\{(\w+)\}\}/g, (tam, ad) => typeof v[ad] === "string" ? (kac(v[ad].trim()) || BOS) : tam)
+    .replaceAll("{\uE001{", "{{"); // kullanıcının yazdığı {{...}} yeniden doldurulmasın
+}
+
+function cvHtml(c) {
+  let s = SABLONLAR[c.sablon];
+  if (c.egitimOnce) {
+    const blok = ad => (s.match(new RegExp(`<!-- BOLUM:${ad} -->[\\s\\S]*?<!-- /BOLUM:${ad} -->`)) || [""])[0];
+    const one = [blok("egitim"), blok("projeler")];
+    for (const b of one) s = s.replace(b, () => "");
+    s = s.replace("<!-- BOLUM:deneyim -->", m => one.join("\n") + m);
+  }
+  const d = new DOMParser().parseFromString(doldur(s, cvVerisi(c)), "text/html");
+  // Yorumları, boş alan işaretlerini ve boş kalan öğeleri temizle
+  const gez = d.createTreeWalker(d.documentElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT), dugumler = [];
+  while (gez.nextNode()) dugumler.push(gez.currentNode);
+  for (const n of dugumler) {
+    if (n.nodeType === 8) { n.remove(); continue; }
+    if (!n.data.includes(BOS)) continue;
+    n.data = n.data.replaceAll(BOS, "");
+    let o = n.parentElement;
+    if (o.closest("head")) continue;
+    const etiket = o.querySelector(":scope > .etiket");
+    if (etiket && o.textContent.trim() === etiket.textContent.trim()) etiket.remove();
+    while (o && o !== d.body && !o.textContent.trim() && !o.querySelector("img")) { const ust = o.parentElement; o.remove(); o = ust; }
+  }
+  d.querySelectorAll("ul").forEach(u => { if (!u.children.length) u.remove(); });
+  d.querySelectorAll("p > br:first-child").forEach(b => { if (!b.previousSibling || !b.previousSibling.textContent.trim()) b.remove(); });
+  d.querySelectorAll("section").forEach(b => { if (b.children.length === 1 && b.firstElementChild.tagName === "H2") b.remove(); });
+  d.querySelectorAll(".govde").forEach(b => { if (!b.textContent.trim()) b.remove(); });
+  d.querySelectorAll("[data-bos-ise-sil]").forEach(o => o.removeAttribute("data-bos-ise-sil"));
+  d.title = c.kisi.ad_soyad.trim() ? `${c.kisi.ad_soyad.trim()} - CV` : "CV";
+  return d;
+}
+
+/* ---------- Önizleme ---------- */
+function ciz() {
+  clearTimeout(cizZaman);
+  const dolu = doluCv(cv()), belge = $("kagit").contentDocument;
+  $("bos").hidden = dolu; $("cerceve").hidden = !dolu;
+  if (dolu && belge) { belge.documentElement.innerHTML = cvHtml(cv()).documentElement.innerHTML; olcekle(); }
+}
+function olcekle() {
+  const belge = $("kagit").contentDocument, yer = $("cerceve").parentElement.clientWidth;
+  if (!belge || !belge.body || !yer || $("cerceve").hidden) return;
+  const oran = Math.min(1, yer / 874), f = $("kagit");
+  const sayfa = belge.querySelector(".sayfa");
+  const boy = sayfa ? Math.ceil(sayfa.getBoundingClientRect().height) + 76 : 1200;
+  f.style.height = boy + "px"; f.style.transform = `scale(${oran})`;
+  $("cerceve").style.width = 874 * oran + "px"; $("cerceve").style.height = boy * oran + "px";
+}
+
+/* ---------- Form ---------- */
+function oge(etiket, ozellik = {}, ...cocuk) {
+  const o = Object.assign(document.createElement(etiket), ozellik);
+  o.append(...cocuk); return o;
+}
+function alan([ad, etiket, ornek = "", s = {}], hedef) {
+  const g = oge(s.cok ? "textarea" : "input", { value: hedef[ad], placeholder: ornek });
+  g.dataset.alan = ad;
+  if (!s.cok) { g.type = s.tip || "text"; g.autocomplete = s.oto || "off"; if (s.liste) g.setAttribute("list", s.liste); }
+  g.addEventListener("input", () => { hedef[ad] = g.value; degisti(); });
+  return oge("label", { className: "alan" + (s.cok ? " genis" : "") }, oge("span", { textContent: etiket }), g);
+}
+function dugme(yazi, is, aciklama) {
+  const b = oge("button", { type: "button", textContent: yazi });
+  if (aciklama) b.setAttribute("aria-label", aciklama);
+  b.addEventListener("click", is); return b;
+}
+function bolum(baslik, acik, ...ic) {
+  return oge("details", { className: "kutu", open: acik }, oge("summary", {}, baslik), oge("div", { className: "ic" }, ...ic));
+}
+
+function listeKur(l, c) {
+  const kap = oge("div"), sayi = oge("span", { className: "sayi" });
+  const yaz = odak => {
+    const dizi = c[l.ad];
+    sayi.textContent = dizi.length ? `(${dizi.length})` : "";
+    kap.replaceChildren(...dizi.map((k, i) => {
+      const tasi = yon => { [dizi[i], dizi[i + yon]] = [dizi[i + yon], dizi[i]]; degisti(); yaz(i + yon); };
+      const ust = oge("div", { className: "kayit-ust" }, oge("b", { textContent: `${l.birim} ${i + 1}` }));
+      if (i > 0) ust.append(dugme("Yukarı", () => tasi(-1), `${l.birim} ${i + 1}: yukarı taşı`));
+      if (i < dizi.length - 1) ust.append(dugme("Aşağı", () => tasi(1), `${l.birim} ${i + 1}: aşağı taşı`));
+      ust.append(dugme("Sil", () => {
+        const [giden] = dizi.splice(i, 1); degisti(); yaz();
+        if (doluKayit(giden)) bildir(`${l.birim} silindi.`, "Geri al", () => { dizi.splice(Math.min(i, dizi.length), 0, giden); degisti(); if (cv() === c) yaz(i); });
+      }, `${l.birim} ${i + 1}: sil`));
+      return oge("div", { className: "kayit" }, ust, oge("div", { className: "alanlar" }, ...l.alanlar.map(a => alan(a, k))));
+    }));
+    if (odak !== undefined) kap.children[odak]?.querySelector("input")?.focus();
+  };
+  yaz();
+  const b = bolum(l.baslik, Boolean(l.acik || c[l.ad].length), kap, dugme(`${l.birim} ekle`, () => { c[l.ad].push(bosKayit(l)); degisti(); yaz(c[l.ad].length - 1); }));
+  b.querySelector("summary").append(sayi);
+  return b;
+}
+
+function formKur() {
+  const c = cv();
+  const fotoKap = oge("div", { className: "foto-satir" });
+  const fotoYaz = () => {
+    const girdi = oge("input", { type: "file", accept: "image/*", hidden: true });
+    girdi.addEventListener("change", async () => {
+      if (!girdi.files[0]) return;
+      try { c.foto = await fotoKucult(girdi.files[0]); degisti(); if (cv() === c) fotoYaz(); }
+      catch { bildir("Bu resim açılamadı. JPG veya PNG dene."); }
+    });
+    fotoKap.replaceChildren(...(c.foto ? [oge("img", { src: c.foto, alt: "Seçilen fotoğraf" })] : []), girdi,
+      dugme(c.foto ? "Fotoğrafı değiştir" : "Fotoğraf ekle (isteğe bağlı)", () => girdi.click()),
+      ...(c.foto ? [dugme("Kaldır", () => { c.foto = ""; degisti(); fotoYaz(); })] : []),
+      oge("span", { className: "not", textContent: "Yalnızca Profesyonel ve Zarif şablonlarda görünür." }));
+  };
+  fotoYaz();
+  const sira = oge("input", { type: "checkbox", checked: c.egitimOnce });
+  sira.addEventListener("change", () => { c.egitimOnce = sira.checked; degisti(); });
+  $("alanlar").replaceChildren(
+    bolum("Kişisel bilgiler", true, oge("div", { className: "alanlar" }, ...KISI.map(a => alan(a, c.kisi))), fotoKap,
+      oge("p", { className: "not", textContent: "T.C. kimlik no, doğum tarihi ve açık adres CV'de gerekmez." })),
+    bolum("Özet", true, alan(["ozet", "Seni 2–4 cümlede anlatan kısa yazı", "Ör. 4 yıllık mağaza satış deneyimine sahip. Son iki yılda 3 kişilik ekibi yönetti.", { cok: true }], c)),
+    ...LISTELER.slice(0, 3).map(l => listeKur(l, c)),
+    oge("div", { className: "kutu" }, oge("label", { className: "onay", style: "margin:0" }, sira, oge("span", { textContent: "Eğitim ve projeleri iş deneyiminden önce göster (yeni mezunlar için uygundur)" }))),
+    ...LISTELER.slice(3).map(l => listeKur(l, c)));
+  $("cv-ad").value = c.ad;
+  secimYaz(); sablonYaz(); ciz();
+}
+function secimYaz() {
+  $("cv-sec").replaceChildren(...cvler.map(c => oge("option", { value: c.id, textContent: c.ad || "Adsız CV", selected: c.id === aktif })));
+}
+function sablonYaz() {
+  document.querySelectorAll("#sablonlar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sablon === cv().sablon));
+}
+
+function fotoKucult(dosya) {
+  return new Promise((tamam, hata) => {
+    const adres = URL.createObjectURL(dosya), r = new Image();
+    r.onerror = () => { URL.revokeObjectURL(adres); hata(); };
+    r.onload = () => {
+      const o = Math.min(1, 600 / Math.max(r.width, r.height)), t = document.createElement("canvas");
+      t.width = Math.max(1, Math.round(r.width * o)); t.height = Math.max(1, Math.round(r.height * o));
+      const b = t.getContext("2d"); b.fillStyle = "#fff"; b.fillRect(0, 0, t.width, t.height); b.drawImage(r, 0, 0, t.width, t.height);
+      URL.revokeObjectURL(adres); tamam(t.toDataURL("image/jpeg", .88));
+    };
+    r.src = adres;
+  });
+}
+
+/* ---------- Bildirim ---------- */
+let bildirimZaman;
+function bildir(yazi, dugmeYazi, is) {
+  const k = $("bildirim"); clearTimeout(bildirimZaman);
+  k.replaceChildren(oge("span", { textContent: yazi }), ...(dugmeYazi ? [dugme(dugmeYazi, () => { k.hidden = true; is(); })] : []));
+  k.hidden = false; bildirimZaman = setTimeout(() => { k.hidden = true; }, dugmeYazi ? 10000 : 5000);
+}
+
+/* ---------- Düğmeler ---------- */
+function ekle(c) { cvler.push(c); aktif = c.id; degisti(); formKur(); }
+$("cv-sec").addEventListener("change", e => { aktif = e.target.value; formKur(); kaydet(); });
+$("cv-ad").addEventListener("input", e => { cv().ad = e.target.value; secimYaz(); degisti(); });
+$("cv-yeni").addEventListener("click", () => ekle(cvYap({ ad: "Yeni CV" })));
+$("cv-kopya").addEventListener("click", () => {
+  ekle(cvYap({ ...cv(), ad: `${cv().ad.slice(0, 70)} (kopya)` }));
+  $("cv-ad").focus(); $("cv-ad").select(); bildir("Kopya hazır. Asıl CV değişmedi; kopyaya bir ad ver.");
+});
+$("cv-sil").addEventListener("click", () => {
+  if (doluCv(cv()) && !confirm(`"${cv().ad}" silinsin mi? Bu işlem geri alınamaz.`)) return;
+  cvler = cvler.filter(c => c.id !== aktif); if (!cvler.length) cvler = [cvYap()];
+  aktif = cvler[0].id; degisti(); formKur();
+});
+$("cv-ornek").addEventListener("click", () => {
+  if (cvler.length === 1 && !doluCv(cv())) cvler = [];
+  ekle(cvYap(ORNEK)); bildir("Örnek CV ayrı bir kayıt olarak eklendi.");
+});
+$("hatirla").addEventListener("change", e => {
+  if (!e.target.checked) { try { localStorage.removeItem(ANAHTAR); } catch {} kirli = cvler.some(doluCv); kayitSaati = ""; }
+  kaydet();
+});
+$("hepsini-sil").addEventListener("click", () => {
+  if (!confirm("Bütün CV'lerin bu sayfadan ve tarayıcıdan silinsin mi? İndirdiğin dosyalar silinmez. Bu işlem geri alınamaz.")) return;
+  clearTimeout(kayitZaman);
+  try { localStorage.removeItem(ANAHTAR); } catch {}
+  $("hatirla").checked = false; kayitSaati = ""; kayitHatasi = false;
+  cvler = [cvYap()]; aktif = cvler[0].id; formKur(); kirli = false; durumYaz(); bildir("Bilgilerin silindi.");
+});
+
+const dosyaAdi = s => s.trim().replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 60);
+function yedekAl() {
+  const adres = URL.createObjectURL(new Blob([JSON.stringify(paket(), null, 1)], { type: "application/json" }));
+  oge("a", { href: adres, download: `cv-yedek-${dosyaAdi(cv().kisi.ad_soyad) || "cv-uyum"}-${new Date().toLocaleDateString("sv-SE")}.json` }).click();
+  setTimeout(() => URL.revokeObjectURL(adres), 10000);
+  kirli = false; bildir("Yedek indirildi. Başka cihazda \"Yedekten yükle\" ile açabilirsin.");
+}
+$("yedek-al").addEventListener("click", yedekAl);
+$("yedek-yukle").addEventListener("click", () => $("yedek-dosya").click());
+$("yedek-dosya").addEventListener("change", async e => {
+  const d = e.target.files[0];
+  if (!d) return;
+  let gelen = null, h;
+  try { h = JSON.parse(await d.text()); gelen = paketOku(h); } catch {}
+  $("yedek-dosya").value = "";
+  if (!gelen) return bildir("Bu dosya bir CV Uyum yedeği değil. Mevcut bilgilerin değişmedi.");
+  cvler = [...cvler.filter(doluCv), ...gelen]; aktif = (gelen[h.aktif] || gelen[0]).id;
+  degisti(); formKur(); bildir(`${gelen.length} CV yüklendi. Mevcut CV'lerin duruyor.`);
+});
+
+function hazirMi() {
+  if (cv().kisi.ad_soyad.trim()) return true;
+  document.body.dataset.sekme = "form"; sekmeYaz();
+  const g = document.querySelector('[data-alan="ad_soyad"]'); g.closest("details").open = true; g.focus();
+  bildir("Önce adını ve soyadını yaz."); return false;
+}
+$("pdf").addEventListener("click", () => {
+  if (!hazirMi()) return;
+  ciz();
+  const eski = document.title; document.title = $("kagit").contentDocument.title; // PDF dosya adı için
+  $("kagit").contentWindow.focus(); $("kagit").contentWindow.print();
+  setTimeout(() => {
+    document.title = eski;
+    if (kirli) bildir("Bilgilerini tekrar girmemek için yedeğini de indir.", "Yedeğini indir", yedekAl);
+  }, 1000);
+});
+$("ayri-ac").addEventListener("click", () => {
+  if (!hazirMi()) return;
+  const adres = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + cvHtml(cv()).documentElement.outerHTML], { type: "text/html;charset=utf-8" }));
+  window.open(adres, "_blank", "noopener"); setTimeout(() => URL.revokeObjectURL(adres), 60000);
+});
+
+function sekmeYaz() {
+  document.querySelectorAll("[data-git]").forEach(b => b.setAttribute("aria-pressed", b.dataset.git === document.body.dataset.sekme));
+  olcekle();
+}
+document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => { document.body.dataset.sekme = b.dataset.git; sekmeYaz(); scrollTo(0, 0); }));
+for (const [ad, yazi] of Object.entries(SABLON_ADLARI)) {
+  const b = dugme(yazi, () => { cv().sablon = ad; sablonYaz(); ciz(); degisti(); }); b.dataset.sablon = ad; $("sablonlar").append(b);
+}
+addEventListener("resize", olcekle);
+addEventListener("beforeunload", e => {
+  if ($("hatirla").checked && kirli) kaydet();
+  if (kirli && cvler.some(doluCv)) e.preventDefault();
+});
+// Aynı sayfa başka sekmede açıksa eski bilgiyle üstüne yazma
+addEventListener("storage", e => {
+  if (e.key !== ANAHTAR || !$("hatirla").checked) return;
+  clearTimeout(kayitZaman);
+  if (e.newValue && kayitOku()) { kirli = false; formKur(); bildir("Bilgilerin başka sekmedeki son haliyle güncellendi."); }
+  else { $("hatirla").checked = false; kirli = true; durumYaz(); }
+});
+
+const ORNEK = {
+  ad: "Örnek CV", sablon: "modern",
+  kisi: { ad_soyad: "Elif Yılmaz", unvan: "Mağaza Satış Danışmanı", telefon: "0555 000 00 00", eposta: "elif@example.com", konum: "İzmir" },
+  ozet: "4 yıllık mağaza satış deneyimine sahip. Kasa, stok takibi ve müşteri ilişkilerinde çalıştı; yeni başlayan 5 personelin eğitimini üstlendi.",
+  deneyim: [
+    { pozisyon: "Satış Danışmanı", kurum: "Örnek Giyim", yer: "İzmir", bas: "Mar 2022", bit: "Günümüz", maddeler: "Günde ortalama 60 müşteriye ürün seçiminde danışmanlık veriyorum.\nHaftalık stok sayımını Excel ile takip ediyorum.\nYeni başlayan 5 personeli kasa ve iade işlemlerinde eğittim." },
+    { pozisyon: "Kasiyer", kurum: "Örnek Market", yer: "İzmir", bas: "Haz 2020", bit: "Şub 2022", maddeler: "Nakit ve kartlı ödemeleri alıp gün sonu kasa sayımını yaptım.\nRaf düzenini ve fiyat etiketlerini güncelledim." },
+  ],
+  egitim: [{ bolum: "İşletme (Ön lisans)", okul: "Örnek Üniversitesi", bas: "2018", bit: "2020", egitim_detay: "" }],
+  yetenekler: [{ grup: "Programlar", yetenekler: "Excel, Word, kasa programları" }, { grup: "Satış", yetenekler: "Stok takibi, ürün yerleşimi, iade süreci" }],
+  diller: [{ dil: "İngilizce", seviye: "Orta (B1)" }],
+  diger: [{ etiket: "Ehliyet", deger: "B sınıfı" }],
+};
+
+/* ---------- Başlangıç ---------- */
+$("hatirla").checked = kayitOku();
+durumYaz(); sekmeYaz(); formKur();
+$("kagit").addEventListener("load", ciz);
+</script>
+</body>
+</html>

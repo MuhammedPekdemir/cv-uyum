@@ -114,6 +114,57 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 
 ---
 
+## Faz 6 — Web sayfası (v1.1)
+
+**Hedef:** GitHub veya yapay zekâ bilmeyen biri sayfayı açar, formu doldurur, PDF'ini alır.
+**Biçim:** Tek dosya (`cv-uyum.html`). İnternetsiz çalışır, CV'yi hiçbir yere göndermez.
+
+### Aşama 1 — Temel sayfa (yapay zekâsız)
+- [x] Form: kişisel bilgiler ve `ALANLAR.md`'deki bütün bölümler; kayıt ekleme, silme, sıralama
+- [x] 6 şablonla canlı önizleme; şablon değişince bilgiler kaybolmaz, fotoğraf isteğe bağlı
+- [x] Tarayıcıdan PDF olarak kaydetme (metin seçilebilir)
+- [x] **Bir kez gir:** isteğe bağlı "Bu cihazda hatırla" ve "Bilgilerimi sil"
+- [x] **Yedek dosyası:** bilgileri indirme ve başka cihazda geri yükleme; CV bitince hatırlatma
+- [x] **Birden fazla CV:** ana CV'den ilana özel kopya oluşturma; ana CV bozulmaz
+
+### Aşama 2 — Uyarılar
+- [ ] Eksik iletişim, tutarsız tarih, klişe ifade, T.C. kimlik no, sayfa taşması
+
+### Aşama 3 — Yapay zekâ köprüsü (isteğe bağlı)
+- [ ] Eski CV'den formu doldurma: kullanıcı kendi yapay zekâsından gelen cevabı yapıştırır
+- [ ] İlana göre düzenleme: kısaltılmış talimat + CV + ilan kopyalanır, iletişim bilgileri eklenmez
+- [ ] Eski ve yeni metin yan yana gösterilir, her değişikliği kullanıcı onaylar
+- [ ] Bozuk cevap mevcut CV'yi değiştirmez
+- [ ] Kopyalamadan önce verinin seçilen yapay zekâya gideceği söylenir
+
+### Aşama 4 — Test
+- [ ] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
+- [ ] Chrome, Edge, Firefox ve telefon; internet kapalıyken açılış
+- [ ] Köprü için ChatGPT ve Gemini denemesi
+
+### Aşama 5 — Yayın
+- [ ] GitHub Pages linki, indirilebilir dosya, README'de "Hemen kullan"
+
+**Kapsam dışı:** üyelik, sunucu, site içi yapay zekâ, Word çıktısı, PDF'ten CV okuma, yapay zekâsız uyum puanı.
+
+---
+
+## Faz 7 — Claude skill'i
+
+Öncelik web sayfasından buraya geçti: kullanıcı CV'sini hazırlasın ve ilana uydursun, en az adımla.
+
+- [x] Sıfırdan ya da eski CV'den (PDF, Word, metin) CV, doğrudan PDF
+- [x] İlana uydurma, puanı araçla hesaplama, birden fazla ilanı karşılaştırma
+- [x] Uydurma beceri, sayı, iş, tarih ve dil seviyesinde PDF'i durdurma
+- [x] İngilizce CV
+- [x] Kariyer sitesi formları için düz metin
+- [x] Otomatik testler (`python skill/test_cv.py`)
+- [ ] Skill'i bilmeyen yeni bir sohbette deneme
+- [ ] claude.ai üzerinde PDF denemesi
+- [ ] ChatGPT ve Gemini sürümü
+
+---
+
 ## Açık kararlar
 
 | Konu | Seçenekler | Öneri |
