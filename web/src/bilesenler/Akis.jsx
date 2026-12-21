@@ -111,8 +111,8 @@ function Sorular({ d }) {
     <Kart simge="kurs" baslik="Ehliyet, kurs ve belgeler" id="belge-kart">
       <Cipler baslik="Ehliyetim" liste={EHLIYETLER} deger={g.ehliyet} yaz={ehliyet => girisYaz({ ehliyet })} />
       <div className="cip-baslik">Kurs ve belgelerim</div>
-      {g.belge.length > 0 && <ul className="secili-cipler" aria-label="Eklenen belgeler">{g.belge.map(b => <li key={b}><span className="ad">{b}</span><Dugme className="sil" aria-label={`${b}: kaldır`} onClick={() => girisYaz({ belge: g.belge.filter(x => x !== b) })}><Ikon ad="carpi" /></Dugme></li>)}</ul>}
       <YazEkle etiket="Kurs ya da belge yaz" ornek="Ör. Bilgisayar kursu 2023" ara={y => BELGELER.filter(b => !g.belge.includes(b) && gecer(y, b))} ekle={y => girisYaz({ belge: [...new Set([...g.belge, ...y])] })} />
+      {g.belge.length > 0 && <ul className="secili-cipler" aria-label="Eklenen belgeler">{g.belge.map(b => <li key={b}><span className="ad">{b}</span><Dugme className="sil" aria-label={`${b}: kaldır`} onClick={() => girisYaz({ belge: g.belge.filter(x => x !== b) })}><Ikon ad="carpi" /></Dugme></li>)}</ul>}
       <div className="cipler" style={{ marginTop: 10 }}>{BELGELER.filter(b => !g.belge.includes(b)).slice(0, 5).map(b => <Dugme key={b} className="oneri" onClick={() => girisYaz({ belge: [...g.belge, b] })}><Ikon ad="arti" />{b}</Dugme>)}</div>
       <div style={{ marginTop: 14 }}><Alan cok etiket="Eklemek istediğin başka bir şey" ornek="Ör. okul projesi, gönüllü çalışma, ödül" data-soru="diger" deger={g.diger} yaz={diger => girisYaz({ diger })} /></div>
     </Kart>
