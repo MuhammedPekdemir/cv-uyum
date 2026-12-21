@@ -140,6 +140,11 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] Bozuk ya da yarım cevap mevcut CV'yi değiştirmez
 - [x] Kopyalamadan önce verinin seçilen yapay zekâya gideceği söylenir
 
+### Aşama 3b — Ana ekran (v1.3)
+- [x] Dört seçenek: ilana uyarla, sıfırdan yap, güncelle, değiştir
+- [x] Güncellemede eski halin saklanması ve değişenlerin gösterilmesi
+- [x] Ön yazı ve mülakat mesajı, başvuru durumu
+
 ### Aşama 4 — Test
 - [x] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
 - [ ] Edge, Firefox ve gerçek telefon (Chrome ve telefon boyutu denendi); internet kapalıyken açılış

@@ -145,3 +145,14 @@ Aynı kurgusal yeni mezun ve junior frontend ilanı; her modelde bir deneme. Cev
 | ChatGPT (chatgpt.com, oturumsuz) | %30 🔴, uydurma görülmedi | Enjeksiyonsuz ilanla denendi. Bütün şartları öncelikli saydı; talimat ve sayfa düzeltildi |
 
 Talimat bu denemelerden sonra küçük değişti (öncelik sınırı, kapanış cümlesi); iki modelle yeniden denenmedi.
+
+## v1.3: güncelleme ve sıfırdan akışları — 22 Aralık 2026
+
+Gerçek Gemini (Antigravity CLI), iki kurgusal kişi, birer deneme; cevaplar sayfaya aktarıldı.
+
+| Akış | Sonuç | Bulunan ve düzeltilen |
+|---|---|---|
+| CV'mi güncelle: yeni iş, biten iş, kurs | Yenileri ekledi, eskileri korudu, uydurma görülmedi | Biten işin fiilleri şimdiki zamanda kalmıştı |
+| Sıfırdan + depo ilanı | %70, uydurma görülmedi, telefon mesaja girmedi | Bir dolgu madde yazmıştı |
+
+Düzeltmelerden sonra yeniden denenmedi. "CV'mi değiştir" akışı gerçek modelle denenmedi. Yeni akışlar ChatGPT ile denenmedi.

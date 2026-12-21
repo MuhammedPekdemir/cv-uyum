@@ -30,8 +30,8 @@ async function sayfa(url) {
 const url = html.href;
 const a = await sayfa(url), b = await sayfa();
 try {
-  await a.foto("1-bos.png");
-  test("bos iken ornek gorunur, kayda girmez", await a.js(`!$("bos").hidden && $("kagit").contentDocument.querySelector("h1").textContent==="Elif Yılmaz" && !doluCv(cv()) && document.body.dataset.sekme==="hazirla"`));
+  await a.s("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] }); await a.foto("1-bos.png");
+  test("bos iken ornek gorunur, kayda girmez", await a.js(`!$("bos").hidden && $("kagit").contentDocument.querySelector("h1").textContent==="Elif Yılmaz" && !doluCv(cv()) && document.body.dataset.sekme==="ana" && $("devam").hidden && getComputedStyle(document.querySelector(".govde")).display==="none"`));
   await a.js(`$("pdf").click()`); test("adsiz pdf engeli", await a.js(`document.activeElement.dataset.alan==="ad_soyad" && !$("bildirim").hidden`));
 
   const CVLER = `({
@@ -127,6 +127,28 @@ try {
   test("yapistirinca aktarilir, iletisim tamamlanir", await a.js(`cv().kisi.ad_soyad==="Ali Kaya" && cv().kisi.telefon==="0532 111 22 33" && cv().kisi.eposta==="ali.kaya@example.com" && document.body.dataset.sekme==="sonuc"`));
   await a.js(`$("bildirim").querySelector("button").click()`);
   test("aktarma geri alinir", await a.js(`!doluCv(cv()) && $("yz-bilgi").value.startsWith("Ali Kaya")`));
+  // Ana ekran seçimleri ve her amacın mesajı
+  const TAM = `cvYap({...ORNEK,ad:"Ana CV"})`, basla = am => a.js(`cvler=[${TAM}];aktif=cvler[0].id;["yz-bilgi","yz-ilan","yz-ek","yz-cevap"].forEach(x=>$(x).value="");formKur();git("ana");document.querySelector('[data-amac="${am}"]').click()`);
+  const gorunen = () => a.js(`["yz-ilan","yz-ek","yz-bilgi","degisim","ek-cipler","sorular"].filter(x=>$(x).offsetParent).join()`);
+  await basla("ilan"); test("ilan alanlari", await gorunen() === "yz-ilan,yz-ek", await gorunen()); await a.foto("7-ilan.png");
+  await a.js(`git("ana")`); await a.foto("0-ana-dolu.png"); test("ana ekranda kayitli cv", await a.js(`$("devam").textContent.includes("Ana CV")`));
+  await a.js(`history.back()`); await bekle(200); test("geri tusu", await a.js(`document.body.dataset.sekme==="hazirla"`));
+  await basla("guncelle"); test("guncelle alanlari", await gorunen() === "yz-ek,ek-cipler", await gorunen());
+  await a.js(`$("ek-cipler").querySelector("button").click();$("yz-ek").value+="Mavi Depo, vardiya sorumlusu, Oca 2025, 12 kişilik ekip";window.M=mesaj();gonderilen=cv().id;0`); await a.foto("8-guncelle.png");
+  test("guncelle mesaji", await a.js(`M.includes("# EK BİLGİLERİM") && M.includes("Mavi Depo") && M.includes("Değişmeyen maddelere dokunma") && M.includes("soru sorma")`));
+  await a.js(`$("yz-cevap").value=JSON.stringify({uygulama:"cv-uyum",surum:1,cvler:[{...ORNEK,ad:"Ana CV",kisi:{unvan:ORNEK.kisi.unvan},deneyim:[{pozisyon:"Vardiya Sorumlusu",kurum:"Mavi Depo",bas:"Oca 2025",bit:"Günümüz",maddeler:"12 kişilik ekibi yönettim.\\n99 raf saydım."},...ORNEK.deneyim]}]});$("yz-aktar").click()`);
+  test("guncelleme yerine gecer, eskisi durur", await a.js(`cvler.map(c=>c.ad).join()==="Ana CV (önceki),Ana CV" && cv().kisi.telefon==="0555 000 00 00" && cv().deneyim.length===3`), await a.js(`cvler.map(c=>c.ad)`));
+  test("yeni bilgi uyarilmaz, uydurma uyarilir", await a.js(`(()=>{const k=kontrol(cv()).map(x=>x[1]).join();return k.includes("99")&&!/\\b12\\b/.test(k)})()`), await a.js(`kontrol(cv())`));
+  await a.js(`[...$("sonuc").querySelectorAll("button")].find(b=>b.textContent.startsWith("Bilgiler doğru")).click()`); test("uyari kapatilir", await a.js(`!kontrol(cv()).length`));
+  await a.js(`git("sonuc")`); await a.foto("9-sonuc.png");
+  await basla("degistir"); test("degistir alanlari", await gorunen() === "degisim", await gorunen());
+  await a.js(`[...$("degisim").querySelectorAll("button")].filter(b=>/Kısalt|İngilizce/.test(b.textContent)).forEach(b=>b.click());window.M=mesaj();0`); await a.foto("10-degistir.png");
+  test("degistir mesaji", await a.js(`M.includes("kısalt, tek sayfaya indir; ingilizceye çevir") && M.includes("Yeni bilgi ekleme")`), await a.js(`M.slice(-300)`));
+  await basla("sifirdan"); test("sifirdan alanlari", await gorunen() === "yz-ilan,sorular" && await a.js(`!doluCv(cv()) && cvler.length===2`), await gorunen()); await a.foto("11-sifirdan.png");
+  await a.js(`(()=>{const g=[...document.querySelectorAll("#sorular input,#sorular textarea")];g[0].value="Can Demir, Bursa";g[1].value="Garson, Örnek Kafe, 2022 – 2024";g[4].value="0541 222 33 44 can@example.com";[...document.querySelectorAll("#sorular .cipler button")].filter(b=>["Lisans","Excel","Orta (B1)"].includes(b.textContent)).forEach(b=>b.click());window.M=mesaj().split("# BİLGİLERİM (veri)")[1]})()`);
+  test("sifirdan mesaji", await a.js(`M.includes("Can Demir") && M.includes("İngilizcem: Orta (B1)") && M.includes("Kullandığım programlar: Excel") && !/0541|can@/.test(M) && iletisim.telefon==="0541 222 33 44" && iletisim.eposta==="can@example.com"`), await a.js(`M`));
+  await a.js(`cvler=[cvYap({...ORNEK,ad:"Depo",ilanMetni:"Depo ilanı",ilan:{gereksinimler:[{ad:"Excel",tur:"Z",guc:1,kanit:"x"}]}})];aktif=cvler[0].id;formKur();git("sonuc");window.P="";kopyala=async y=>(P=y,true);[...$("sonuc").querySelectorAll("button")].find(b=>b.textContent.startsWith("Ön yazı")).click();[...$("sonuc").querySelectorAll("button")].find(b=>b.textContent==="Başvurdum").click()`);
+  test("on yazi mesaji kisisel bilgi icermez", await a.js(`P.includes("Depo ilanı") && P.includes("Örnek Giyim") && !/Elif|0555|elif@/.test(P)`)); test("basvuru durumu", await a.js(`cv().durum==="basvurdum" && $("devam").textContent.includes("Başvurdum") && cvYap(cv()).durum==="basvurdum"`));
   const docx = await a.js(`(async()=>{const x=new TextEncoder().encode('<w:document xmlns:w="a"><w:body><w:p><w:r><w:t>Ayşe &amp; Işık</w:t></w:r></w:p><w:p><w:r><w:t>Garson</w:t><w:tab/><w:t>2020</w:t></w:r></w:p></w:body></w:document>'),z=new Uint8Array(await new Response(new Blob([x]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()),ad=new TextEncoder().encode("word/document.xml");
     const b=(n,f)=>{const v=new DataView(new ArrayBuffer(n));f(v);return new Uint8Array(v.buffer)},l=b(30,v=>{v.setUint32(0,0x04034b50,true);v.setUint16(26,17,true)}),m=b(46,v=>{v.setUint32(0,0x02014b50,true);v.setUint16(10,8,true);v.setUint32(20,z.length,true);v.setUint16(28,17,true)}),s=b(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(10,1,true);v.setUint32(16,47+z.length,true)});return docxMetni(new Blob([l,ad,z,m,ad,s]))})()`);
   test("word okunur", docx === "Ayşe & Işık\nGarson 2020", docx);
@@ -150,7 +172,7 @@ try {
   // Telefon
   await a.s("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 2, mobile: true }); await bekle(300); await a.foto("3-telefon.png");
   test("telefon yatay tasma yok", await a.js(`document.documentElement.scrollWidth<=375`), await a.js(`document.documentElement.scrollWidth`));
-  for (const p of ["form", "sonuc"]) { await a.js(`git("${p}")`); await bekle(150); test("telefon tasma " + p, await a.js(`document.documentElement.scrollWidth<=375`)); await a.foto(`3-telefon-${p}.png`); }
+  for (const p of ["ana", "hazirla", "form", "sonuc"]) { await a.js(`git("${p}")`); await bekle(150); test("telefon tasma " + p, await a.js(`document.documentElement.scrollWidth<=375`)); await a.foto(`3-telefon-${p}.png`); }
   await a.js(`document.querySelector('[data-git="cv"]').click()`); await bekle(300); await a.foto("4-telefon-cv.png");
   test("telefon cv tasma yok", await a.js(`document.documentElement.scrollWidth<=375`));
   const hata = olay.filter(m => m.method === "Runtime.exceptionThrown" || (m.method === "Log.entryAdded" && m.params.entry.level === "error")).map(m => m.params.entry?.text || m.params.exceptionDetails.exception?.description);

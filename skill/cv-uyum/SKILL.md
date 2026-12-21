@@ -20,9 +20,11 @@ Kullanıcının **gerçek** bilgisiyle CV hazırlar, istenirse iş ilanına uydu
 ### 1. Ne geldiğine bak
 | Gelen | Yapılacak |
 |---|---|
-| Hiçbir şey | "Eski CV'ni gönder ya da kendini anlat; başvuracağın ilan varsa onu da ekle." de |
+| Hiçbir şey | Soru sorma, seçenek sun (seçenek aracı varsa onunla): **İlana uyarla**, **Sıfırdan CV yap**, **CV'mi güncelle**, **CV'mi değiştir**. Seçime göre yalnızca gerekeni iste: ilan ve CV; iş, okul, beceri; CV ve yeni bilgi; CV ve istenen değişiklik |
 | Eski CV ya da anlatım | Adım 2 |
 | Daha önce verilmiş `cv-bilgilerim.json` | Ana CV hazır, Adım 2'yi atla |
+| CV ve yeni bilgi (güncelleme) | Yalnızca söyleneni ekle, diğer maddeleri aynen koru, Adım 4 |
+| CV ve değişiklik isteği (kısalt, düzelt, çevir, tasarım) | Yeni bilgi eklemeden yalnızca isteneni yap, Adım 4 |
 | İlan da var | Ana CV'den sonra Adım 3 |
 | Yalnızca ilan | İlanı bir cümleyle özetle, CV'sini iste |
 | Birden fazla ilan | Hepsini puanla ve karşılaştır (Adım 6) |

@@ -74,7 +74,7 @@ def bicim_denetle(c):
     if not isinstance(c, dict):
         raise Hata("cvler içindeki her kayıt bir nesne olmalı")
     ad = c.get("ad", "?")
-    bilinen = {"id", "ilan", "ad", "dil", "sablon", "egitimOnce", "foto", "kisi", "ozet", *LISTELER}
+    bilinen = {"temel", "ek", "ilanMetni", "durum", "durumTarih", "id", "ilan", "ad", "dil", "sablon", "egitimOnce", "foto", "kisi", "ozet", *LISTELER}
     fazla = set(c) - bilinen
     if fazla:
         raise Hata(f"{ad}: bilinmeyen alan {sorted(fazla)}")
