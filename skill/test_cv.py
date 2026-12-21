@@ -88,6 +88,7 @@ class Durustluk(unittest.TestCase):
             "rol büyümüş": {"deneyim": [{**d, "maddeler": d["maddeler"] + "\nEkibi yönettim."}]},
             "beyan deneyim olmuş": {"ozet": "Git ile çalışan mühendis."},
             "unvan": {"kisi": {**self.ana["kisi"], "unvan": "Frontend Developer"}},
+            "araç yanlış işte": {"deneyim": [{**d, "maddeler": d["maddeler"] + "\nJavaScript ile form yaptım."}]},
             "klişe": {"ozet": "Dinamik mühendis."},
         }.items():
             with self.subTest(ad):
@@ -124,6 +125,8 @@ class Tarih(unittest.TestCase):
         isler = [{"pozisyon": "Uzman", "kurum": "A", "bas": "Oca 2015", "bit": "Haz 2023", "maddeler": "Rapor yazdım."}]
         c = ornek(ozet="8 yılı aşkın deneyim.", deneyim=isler)
         self.assertFalse([u for u in cv.denetle(c, c, KAYNAK + "Ocak 2015 - Haziran 2023")[1] if "yıl" in u or "sayı" in u])
+        c = ornek(ozet="7 yılı aşkın deneyim.", deneyim=isler)
+        self.assertFalse([u for u in cv.denetle(c, c, KAYNAK + "Ocak 2015 - Haziran 2023")[1] if "sayı" in u])
         c = ornek(ozet="14 yıllık deneyim.", deneyim=isler)
         self.assertTrue([u for u in cv.denetle(c, c, KAYNAK)[1] if "14 yıl" in u])
 

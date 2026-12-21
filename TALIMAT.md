@@ -150,7 +150,7 @@ Varsayılan sıra:
 - 2–4 cümle, en fazla 60 kelime.
 - Formül: **[Unvan / alan] + [deneyim yılı] + [en güçlü 2–3 yetkinlik] + [somut bir başarı veya değer önerisi]**.
 - İlan varsa özet o pozisyona göre yazılır.
-- Özet, **öznesiz üçüncü şahıs** yapısıyla yazılır ("…geliştirdi", "…deneyime sahip"). "Ben…" ile başlama. Bu, deneyim maddelerindeki birinci şahıstan bilinçli olarak farklıdır; tutarsızlık sayılmaz. Özetin kendi içinde şahısları karıştırma.
+- Özet, **öznesiz üçüncü şahıs** yapısıyla yazılır ("…geliştirdi", "…deneyime sahip"). "-mış" kullanma ("yapmış" değil "yaptı"). "Ben…" ile başlama. Bu, deneyim maddelerindeki birinci şahıstan bilinçli olarak farklıdır; tutarsızlık sayılmaz. Özetin kendi içinde şahısları karıştırma.
 - ✗ *"Çalışkan, dinamik, takım çalışmasına yatkın bir bireyim."*
 - ✓ *"6 yıllık deneyime sahip backend geliştirici. Java ve Spring Boot ile yüksek trafikli ödeme sistemleri geliştirdi; API yanıt sürelerini yarıya indiren optimizasyonlara liderlik etti."*
 

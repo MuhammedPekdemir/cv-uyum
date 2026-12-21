@@ -74,7 +74,7 @@ def bicim_denetle(c):
     if not isinstance(c, dict):
         raise Hata("cvler içindeki her kayıt bir nesne olmalı")
     ad = c.get("ad", "?")
-    bilinen = {"id", "ad", "dil", "sablon", "egitimOnce", "foto", "kisi", "ozet", *LISTELER}
+    bilinen = {"id", "ilan", "ad", "dil", "sablon", "egitimOnce", "foto", "kisi", "ozet", *LISTELER}
     fazla = set(c) - bilinen
     if fazla:
         raise Hata(f"{ad}: bilinmeyen alan {sorted(fazla)}")
@@ -266,6 +266,13 @@ def denetle(c, ana, kaynak):
                 if s in kucuk(eski["maddeler"]) and s not in kucuk(k["maddeler"]):
                     uyari.append(f"{k['pozisyon']} / {k['kurum']}: Ana CV'deki \"{s}…\" ifadesi yok olmuş; rol büyümüş olabilir.")
 
+        for liste, ad in (("deneyim", "kurum"), ("projeler", "proje_adi")):  # araç, kullanılmadığı işe bağlanmış mı?
+            for k in c[liste] if not ceviri else []:
+                eski = next((a for a in ana[liste] if (a[ad], a.get("bas")) == (k[ad], k.get("bas"))), None)
+                arac = [y for y in map(yalin, yetenek_listesi(ana)) if eski and len(y) > 1 and gecer(y, "\n".join(k.values())) and not gecer(y, "\n".join(eski.values()))]
+                if arac:
+                    uyari.append(f"{k[ad]}: \"{', '.join(arac)}\" Ana CV'de bu işte geçmiyor; orada kullanıldığı söylenmediyse sil.")
+
     # Karşılaştırma tabanı: uyarlanan CV için Ana CV, Ana CV için kullanıcının ham metni
     taban, taban_adi = (tum_metin(ana), "Ana CV") if c is not ana else (kaynak, "kaynak metin")
     yil = deneyim_yili(c)
@@ -275,7 +282,7 @@ def denetle(c, ana, kaynak):
             if n > yil + .1 and c["deneyim"]:
                 uyari.append(f"Özette {n} yıl yazıyor, iş tarihleri {yil:.1f} yıl gösteriyor.")
     if taban:
-        hesap = {str(n) for n in iddia if yil is not None and n == int(yil + .1)}  # tarihten hesaplanan yıl uydurma değildir
+        hesap = {str(n) for n in iddia if yil is not None and yil * .75 - 1 <= n <= yil + .1}  # tarihten hesaplanan ("10 yılı aşkın" gibi yuvarlanan) yıl uydurma değildir
         yeni = sayilar(serbest(c)) - sayilar(taban) - hesap
         # Uyarlanan CV, Ana CV'nin alt kümesidir: yeni sayı ya da beceri hatadır. Ham metinde yazım farkı olabilir: uyarı yeter.
         if yeni:
@@ -624,7 +631,7 @@ def komut_puan(a):
     for x in p["satir"]:
         print(f"- {x['ad']} | {x['tur']}{'*' if x.get('oncelikli') else ''} | {yaz(x['agirlik'])} | {yaz(x['guc'])} | {x.get('kanit') or 'yok'}")
     if p["adim"]:
-        print("\nEn çok kazandıracak adımlar (projede ya da kursta kullanırsa):")
+        print("\nPuanı en çok artıracak eksikler (iş, proje ya da kursla kapanırsa):")
         for puan, _, ad in p["adim"]:
             print(f"- {ad}: yaklaşık +{puan:.0f} puan")
     if a.bilgi:

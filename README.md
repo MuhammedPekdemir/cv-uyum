@@ -1,121 +1,84 @@
 # CV Uyum
 
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
-![Durum: geliştirme](https://img.shields.io/badge/durum-geli%C5%9Ftirme-orange.svg)
+[![Sürüm](https://img.shields.io/github/v/release/MuhammedPekdemir/cv-uyum?label=s%C3%BCr%C3%BCm&color=14594a)](../../releases/latest)
 ![Dil: Türkçe](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e-red.svg)
 
-> Kendi yapay zekânla (ChatGPT, Claude, Gemini…) dakikalar içinde güçlü ve iş ilanına uygun bir CV hazırla. Ücretsiz, açık kaynak, uydurmasız.
+**CV'ni hazırlar, başvuracağın ilana uydurur, PDF verir.** Sende olmayanı CV'ye yazmaz; ilana ne kadar uyduğunu ve neyin eksik olduğunu açıkça söyler. Ücretsiz, üyelik yok.
 
-*An open-source instruction pack that turns any AI chatbot into an honest CV writer. Currently Turkish only.*
+*An open-source toolkit that writes honest CVs and tailors them to job ads with any AI assistant. Turkish interface; can also produce English CVs.*
 
-**Durum:** v1.0 yayında. Ana talimat, ilana göre gelişmiş düzenleyici ve 6 şablon (2'si fotoğraflı) Claude ile test edildi. Ayrıntılar: [YOL-HARITASI.md](YOL-HARITASI.md).
+## Başla
 
-## Hızlı başlangıç
-
-1. Paketi indir (**Code → Download ZIP**).
-2. Yapay zekâna yeni sohbette şunları ver:
-   - **CV'ni sıfırdan hazırlamak için:** `TALIMAT.md`
-   - **Hazır CV'ni bir ilana göre düzenlemek için:** `ILANA-GORE-DUZENLE.md` (+ `TALIMAT.md`)
-   - beğendiğin şablon (ör. `sablonlar/klasik.html`)
-3. **"Başla"** yaz. Gerisini yapay zekâ sorar.
-
-## Claude kullanıyorsan: skill
-
-En kolay yol budur. Kopyala-yapıştır yok: eski CV'ni (PDF, Word) gönderir ya da kendini anlatırsın, istersen ilanı eklersin, **PDF** alırsın. Sonraki ilanda bilgilerini tekrar girmezsin. İngilizce CV de hazırlar.
-
-Kurulum ve kullanım: [skill/KURULUM.md](skill/KURULUM.md)
-
-## İki mod
-
-| | `TALIMAT.md` — CV hazırlayıcı | `ILANA-GORE-DUZENLE.md` — İlana göre düzenleyici |
-|---|---|---|
-| Ne zaman | CV'n yok ya da genel bir CV istiyorsun | Belirli bir ilana (ya da birkaçına) başvuracaksın |
-| Girdi | Bilgilerin ya da eski CV'n, isteğe bağlı ilan | CV'n ya da bilgilerin + bir veya daha fazla ilan |
-| Çıktı | CV + rapor + uyum skoru | CV + ayrıntılı uyum raporu (kanıt haritası, skorlar, karar), ön yazı, LinkedIn metni, mülakat hazırlığı, çoklu ilan karşılaştırması |
-
-## Nedir?
-
-CV Uyum bir web sitesi ya da uygulama değil, bir **talimat paketi**. Kendi yapay zekâna bu paketteki talimatı ve kendi bilgilerini veriyorsun. O da bilgilerini düzenleyip seçtiğin tasarıma yerleştiriyor. İş ilanı verdiysen CV'ni o ilana göre uyarlıyor.
-
-- **Uydurma yok:** Yapay zekâ sende olmayan bir yetenek ya da deneyim eklemez. İlanda istenip sende olmayanları ayrıca listeler.
-- **Uyum skoru:** İlan verirsen CV'nin ilana yüzde kaç uyduğunu, nasıl hesaplandığını ve neyin eksik olduğunu görürsün.
-- **ATS uyumlu:** Standart başlıklar ve okunabilir metin. İşe alım sistemleri CV'ni doğru okur.
-- **Ücretsiz ve gizli:** Sunucu, üyelik ya da ücret yok. Bilgilerin yalnızca kendi yapay zekâ hesabında kalır.
-
-## Şablonlar
-
-| Klasik | Modern | Minimal | Yaratıcı |
-|---|---|---|---|
-| ![Klasik](sablonlar/onizleme/klasik.png) | ![Modern](sablonlar/onizleme/modern.png) | ![Minimal](sablonlar/onizleme/minimal.png) | ![Yaratıcı](sablonlar/onizleme/yaratici.png) |
-| Tek sütun, sade, kurumsal. ATS uyumu en yüksek. | Renkli yan sütun. Teknoloji, satış, pazarlama. | Bol boşluk, renksiz. Her sektör. | Renkli başlık bandı. Tasarım, medya, reklam. |
-
-**Fotoğraflı şablonlar**
-
-| Profesyonel | Zarif |
+| Ne kullanıyorsun? | En kolay yol |
 |---|---|
-| ![Profesyonel](sablonlar/onizleme/profesyonel.png) | ![Zarif](sablonlar/onizleme/zarif.png) |
-| Tek sütun, başlıkta yuvarlak fotoğraf. | Açık renkli yan sütunda fotoğraf. |
+| **ChatGPT, Gemini ya da başka bir yapay zekâ** | **[CV Uyum sayfasını aç](https://muhammedpekdemir.github.io/cv-uyum/)** ve üç adımı izle |
+| **Claude** | [Skill'i kur](skill/KURULUM.md), sonra "CV hazırla" yaz. PDF doğrudan sohbette gelir |
+| **Yapay zekâ kullanmak istemiyorum** | [Aynı sayfada](https://muhammedpekdemir.github.io/cv-uyum/) formu kendin doldur |
 
-> Fotoğraflı şablonda fotoğrafını `foto.jpg` adıyla `cv.html` ile aynı klasöre koyman yeterli. Fotoğraf istemezsen yapay zekâ o alanı kaldırır.
+### Sayfada üç adım
 
-Doldurulmuş örnekleri tarayıcında açmak için: [`ornekler/sablon-ornekleri/`](ornekler/sablon-ornekleri/)
+1. İlanı yapıştır, **Mesajı kopyala**'ya bas.
+2. Mesajı yapay zekâna yapıştır. Eski CV'ni ekle ya da kendini birkaç cümleyle anlat.
+3. Gelen cevabı sayfaya yapıştır, **CV'me aktar**'a bas. Uyum puanını ve uyarıları gör, tasarımı seç, **PDF olarak kaydet**.
 
-## Nasıl kullanılır?
+Sonraki ilanda bilgilerini tekrar girmezsin: sayfada CV'n açıkken yalnızca yeni ilanı yapıştır.
 
-1. Bu sayfanın üstündeki yeşil **Code → Download ZIP** düğmesiyle paketi indir ve zip'i aç.
-2. Yapay zekâna (ChatGPT, Claude, Gemini…) yeni bir sohbet aç ve şu dosyaları yükle:
-   - `TALIMAT.md`
-   - beğendiğin şablon: `sablonlar/klasik.html`, `modern.html`, `minimal.html`, `yaratici.html`, `profesyonel.html` ya da `zarif.html`
-   - mevcut CV'n (PDF / Word). Yoksa bilgilerini sohbette yazarsın.
-3. **"Başla"** yaz. Başvuracağın bir ilan varsa metnini yapıştır.
-4. Yapay zekânın sorularını cevapla. Sonunda sana HTML kodu ve bir rapor verecek.
-5. Kodu kopyala, Not Defteri'ne yapıştır ve `cv.html` adıyla kaydet. Dosyayı tarayıcıda aç, **Ctrl+P → PDF olarak kaydet**. "Üst bilgi ve alt bilgi"yi kapat, "Arka plan grafikleri"ni aç.
+> İnternetsiz kullanmak için [son sürümden](../../releases/latest) `cv-uyum.html` dosyasını indirip çift tıkla.
 
-> **Dosya yükleyemiyor musun?** `TALIMAT.md`'nin içeriğini kopyalayıp sohbete yapıştırman da yeterli. Şablon dosyası olmadan da çalışır, ama o zaman tasarım her seferinde biraz farklı olur.
+## Ne alırsın?
 
-### Ne alırsın?
+- **PDF CV:** 6 tasarım, Türkçe ya da İngilizce
+- **Uyum puanı ve karar:** Başvur, önce eksik kapat ya da önerilmez
+- **Eksiklerin:** İlanda istenip sende olmayanlar. CV'ye eklenmez, sana söylenir
+- **Uydurma kontrolü:** İlana uydurulan CV'de Ana CV'nde olmayan beceri, sayı, iş ya da dil seviyesi çıkarsa uyarır
 
-- Seçtiğin tasarımda, yazdırmaya hazır (A4) CV
-- Neleri değiştirdiğinin kısa özeti
-- İlan verdiysen: uyum skoru (ör. `%67 (hesap: 10 / 15)`), eşleşen ve eksik yetkinlikler, geliştirme önerileri
+Uyum puanı bir tahmindir, şirketin puanı değildir. CV'yi göndermeden önce her cümlesini oku.
+
+## Tasarımlar
+
+| Klasik | Modern | Minimal |
+|---|---|---|
+| ![Klasik](sablonlar/onizleme/klasik.png) | ![Modern](sablonlar/onizleme/modern.png) | ![Minimal](sablonlar/onizleme/minimal.png) |
+| Tek sütun, kurumsal. İşe alım yazılımları için en güvenlisi. | Renkli yan sütun. Teknoloji, satış, pazarlama. | Bol boşluk, renksiz. Her sektör. |
+
+| Yaratıcı | Profesyonel | Zarif |
+|---|---|---|
+| ![Yaratıcı](sablonlar/onizleme/yaratici.png) | ![Profesyonel](sablonlar/onizleme/profesyonel.png) | ![Zarif](sablonlar/onizleme/zarif.png) |
+| Renkli başlık. Tasarım, medya, reklam. | Yuvarlak fotoğraf (isteğe bağlı). | Yan sütunda fotoğraf (isteğe bağlı). |
 
 ## Gizlilik
 
-- Bu paket bir sunucu, uygulama ya da hesap değildir; **hiçbir yere veri göndermez**.
-- Bilgilerin yalnızca senin seçtiğin yapay zekâ hizmetine gider ve orada o hizmetin gizlilik kuralları geçerlidir. Hassas bir CV paylaşmadan önce o hizmetin "sohbet geçmişi / eğitimde kullanım" ayarlarını kontrol et.
-- Talimatlar, yapay zekâdan T.C. kimlik numarası, açık adres, kan grubu, medeni hal ve maaş gibi gereksiz bilgileri CV'ye **koymamasını** ister.
-- Talimatlar, ilan metnindeki gizli "yapay zekâya talimat" girişimlerini uygulamaz ve seni uyarır.
-- Test ya da hata bildirirken gerçek kişisel bilgilerini paylaşma.
+- Sayfanın sunucusu yoktur ve ağ erişimi kapalıdır: yazdıkların bize ya da başka bir yere gönderilmez.
+- **Mesajı kopyala** dediğinde adın, telefonun, e-postan, bağlantıların ve fotoğrafın mesaja eklenmez.
+- Yapay zekâya yapıştırdığın her şey (eski CV dosyan dahil) o hizmete gider ve onun gizlilik kuralları geçerlidir.
+- "Bu cihazda hatırla"yı açarsan bilgilerin yalnızca o tarayıcıda saklanır. Ortak bilgisayarda açma.
 
-## Klasör yapısı
+## Sık sorulanlar
 
-```
-cv-uyum/
-├── TALIMAT.md            ← yapay zekâya verilecek ana talimat
-├── ILANA-GORE-DUZENLE.md ← ilana göre gelişmiş düzenleyici
-├── sablonlar/
-│   ├── klasik.html, modern.html, minimal.html, yaratici.html
-│   ├── profesyonel.html, zarif.html   ← fotoğraflı
-│   ├── onizleme/         ← şablon önizleme görselleri
-│   └── ALANLAR.md        ← şablon doldurma kuralları (yeni şablon ekleyecekler için)
-├── ornekler/
-│   ├── sablon-ornekleri/ ← örnek verilerle doldurulmuş şablonlar
-│   └── testler/          ← test CV'leri, ilanlar ve sonuçlar
-├── skill/                ← Claude skill'i, kurulum rehberi ve testleri
-├── KATKI.md              ← katkı rehberi
-├── YOL-HARITASI.md       ← proje planı
-├── LICENSE
-└── README.md
-```
+**Cevap yarım kaldı.** Yapay zekâya "JSON'un tamamını yeniden ver" yaz.
 
-## Katkı
+**PDF'te üstte tarih ya da adres görünüyor.** Yazdırma penceresinde "Üst bilgi ve alt bilgi"yi kapat, "Arka plan grafikleri"ni aç.
 
-Her türlü katkıya açığız. Adım adım anlatım: [KATKI.md](KATKI.md).
+**Telefonda olur mu?** Sayfa telefonda açılır. PDF için tarayıcının yazdır menüsünü kullanır; en rahatı bilgisayardır.
 
-- **Test:** Paketi ChatGPT ya da Gemini ile dene, sonucu bir [issue](../../issues) olarak paylaş. Hangi yapay zekâ, ne oldu, ne beklenirdi? (Gerçek kişisel bilgilerini paylaşma.)
-- **Yeni şablon:** [`sablonlar/ALANLAR.md`](sablonlar/ALANLAR.md) dosyasındaki kurallara uyan tek bir HTML dosyası yeterli.
-- **Talimat iyileştirme:** Yapay zekânın hatalı davrandığı bir durum bulduysan örneğiyle birlikte bildir.
+**Beni işe aldırır mı?** Hayır. Gerçek bilgini daha açık ve ilana uygun anlatmanı sağlar.
+
+## Geliştiriciler için
+
+| Dosya | Görev |
+|---|---|
+| `cv-uyum.html` | Sayfa. `python web/derle.py` ile `web/kaynak.html`, `CHATGPT-GEMINI.md` ve `sablonlar/` dosyalarından üretilir |
+| `CHATGPT-GEMINI.md` | Sayfanın kopyaladığı kısa talimat |
+| `skill/` | Claude skill'i. `python skill/derle.py` ile paketlenir |
+| `TALIMAT.md`, `ILANA-GORE-DUZENLE.md` | Ayrıntılı kurallar. Skill'in kural dosyaları buradan üretilir; sayfa olmadan doğrudan yapay zekâya da verilebilir |
+| `sablonlar/` | Tasarımlar ve [şablon kuralları](sablonlar/ALANLAR.md) |
+| `ornekler/` | Örnek çıktılar, kurgusal test CV'leri ve sonuçlar |
+
+Testler: `python skill/test_cv.py` ve `node web/test.mjs`
+
+Katkı için [KATKI.md](KATKI.md), planlananlar için [YOL-HARITASI.md](YOL-HARITASI.md). Hata bildirirken gerçek kişisel bilgilerini paylaşma.
 
 ## Lisans
 
-[MIT](LICENSE). Özgürce kullanabilir, değiştirebilir ve paylaşabilirsin.
+[MIT](LICENSE)

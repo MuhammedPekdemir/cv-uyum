@@ -34,7 +34,9 @@ ilan = ("# İlana uydurma kuralları\n\n" + NOT
         + kes(i, "### Aşama 1 ", "#### b) ATS") + kes(i, "#### Karar", "### Aşama 4 ")
         + kes(i, "### Aşama 5 ", "### Aşama 7 "))
 for eski, yeni in ((" ve kullanıcıya **kısa bir tablo** olarak göster:", ":"),
-                   ("Değişiklik **diff** olarak da gösterilsin: en kritik 5 madde için", "Teslim mesajındaki eski → yeni örnekleri şu mantıkla seç:")):
+                   ("Değişiklik **diff** olarak da gösterilsin: en kritik 5 madde için", "Teslim mesajındaki eski → yeni örnekleri şu mantıkla seç:"),
+                   ("Raporda tek satırla bildir: `Dürüstlük denetimi: X cümle kontrol edildi, Y düzeltme yapıldı.`", ""),
+                   ("### Aşama 1 — ", "## "), ("### Aşama 2 — ", "## "), ("### Aşama 3 — ", "## "), ("### Aşama 5 — ", "## "), ("### Aşama 6 — ", "## ")):
     assert ilan.count(eski) == 1, eski  # SKILL.md'deki teslim biçimiyle çelişmesin
     ilan = ilan.replace(eski, yeni)
 ek = ("# Ek çıktılar\n\n" + NOT + "Yalnızca kullanıcının istediğini hazırla. CV'deki bilgilerin dışına çıkma.\n\n"

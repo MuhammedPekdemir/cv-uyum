@@ -36,12 +36,14 @@ Word dosyası (.docx) geldiyse metnini araçla al: `python araclar/cv.py oku esk
 2. Kullanıcının verdiği ham metni `kaynak.txt` olarak kaydet. Sonradan verdiği cevapları da bu dosyanın sonuna ekle.
 3. Eksik ve önemli olanları sor: iletişim, tarihler, her işte ne yaptığı, varsa sayılar. CV'si olmayan kişiye uzun form verme; sırayla iş, eğitim, beceri ve dil sor.
 4. Bilgileri aşağıdaki biçimde `cv-bilgilerim.json` dosyasına yaz. İlk kayıt her zaman **Ana CV**'dir: kişinin bütün gerçek bilgisi burada durur.
-5. İlan yoksa Adım 4'e geç.
+5. Bir şirket için yapılan proje o işin maddesi olur; "Projeler" kişisel ve okul projeleri içindir. Hangisi olduğu belli değilse sor, soramıyorsan teslimde belirt.
+6. İlan yoksa Adım 4'e geç.
 
 ### 3. İlana uydur
 1. [kurallar/ilan.md](kurallar/ilan.md) dosyasını oku, ilanı gereksinimlere ayır ve her birine kanıt bul.
 2. `gereksinimler.json` yaz ve puanı **araca hesaplat**, kendin hesaplama:
    `python araclar/cv.py puan gereksinimler.json --bilgi cv-bilgilerim.json --kaynak kaynak.txt`
+   Kelime sayısı ilk CV'ye (Ana CV) bakar. Uyarlanan CV'yi yazdıktan sonra aynı komutu `--cv "CV adı"` ile bir kez daha çalıştır; teslimde o sayıyı söyle.
 3. Kararı ve nedenini kullanıcıya söyle. Cevabı puanı değiştirecek belirsizlik varsa sor. Yeni gerçek bilgi **önce Ana CV'ye ve `kaynak.txt`'ye** eklenir, sonra puan yeniden hesaplanır.
 4. Karar 🔴 ise ya da ilan şüpheliyse CV'yi yazmadan önce durumu söyle ve yine de isteyip istemediğini sor. "Soru sorma" dediyse 🔴 ilanda uyarıp hazırla; şüpheli ilanda hazırlama.
 5. Ana CV'yi değiştirme. Kopyasını çıkar, adını ilana göre koy (ör. "Satış Danışmanı – ABC"), listeye ekle. Kopyada yalnızca şunlar değişir: özet, madde sırası ve ifadesi, beceri sırası, çıkarılan ilgisiz maddeler, şablon.
@@ -61,14 +63,14 @@ Word dosyası (.docx) geldiyse metnini araçla al: `python araclar/cv.py oku esk
 - Araç "PDF yapılamadı" derse HTML dosyasını ver ve şunu yaz: "Dosyayı tarayıcıda aç, Yazdır'a bas, hedef olarak PDF olarak kaydet'i seç."
 
 ### 5. Teslim et
-Kullanıcıya PDF'i ve `cv-bilgilerim.json` dosyasını ver. Diğer dosyaları gösterme. Mesaj şu sırayla ve kısa olsun:
+Kullanıcıya PDF'i ve `cv-bilgilerim.json` dosyasını ver. Dosya yolunu yazma, dosyanın kendisini ver. İkincisine "bilgi dosyan" de. Diğer dosyaları gösterme. Mesaj şu sırayla ve kısa olsun:
 
 1. CV hazır (dosya).
 2. İlan varsa: **uyum puanı ve karar**, tek cümle neden.
 3. **Güçlü yanların:** ilanla örtüşen en fazla 3 şey.
 4. **Eksiklerin (CV'ye eklemedim):** en önemli 3 eksik ve nasıl kapanacağı.
 5. Değiştirdiğin en önemli 3 ifade: eski → yeni.
-6. Varsa CV'yi güçlendirecek en fazla 3 soru.
+6. Varsa CV'yi güçlendirecek en fazla 3 soru. (Kullanıcı "soru sorma" dediyse bunlar isteğe bağlıdır; cevap bekleme.)
 7. "Göndermeden önce her cümleyi oku. `cv-bilgilerim.json` dosyasını sakla; yeni ilanda onu ve ilanı göndermen yeter."
 
 Uyum puanının bu skill'in tahmini olduğunu, şirketin puanı olmadığını belirt. ATS puanı uydurma; yalnızca aracın verdiği kelime sayısını söyle. Ayrıntılı tabloyu kullanıcı isterse göster.
@@ -103,7 +105,8 @@ Uyum puanının bu skill'in tahmini olduğunu, şirketin puanı olmadığını b
 }
 ```
 
-- `egitimOnce: true` eğitim ve projeleri deneyimden önce gösterir; yeni mezunda kullan.
+- `egitimOnce: true` eğitim ve projeleri deneyimden önce gösterir; yalnızca öğrenci ve yeni mezunda kullan. Kariyer değiştirende sırayı değiştirme, ilgili beceriyi özette öne çıkar.
+- `proje_detay` proje adının altındaki kısa satırdır: araçlar, ekip, bağlantı. Aynı bilgiyi maddelerde tekrarlama.
 - Fotoğraf yalnızca kullanıcı isterse: `python araclar/cv.py foto cv-bilgilerim.json resim.jpg`
 
 `gereksinimler.json`:

@@ -1,10 +1,10 @@
 # CV Uyum skill'ini kurma
 
-Skill yalnızca **Claude**'da çalışır. ChatGPT ya da Gemini kullanıyorsan ana sayfadaki `TALIMAT.md` yolunu izle.
+Skill yalnızca **Claude**'da çalışır. ChatGPT ya da Gemini kullanıyorsan [CV Uyum sayfasını](https://muhammedpekdemir.github.io/cv-uyum/) aç.
 
 ## claude.ai ve Claude uygulaması
 
-1. `cv-uyum-skill.zip` dosyasını indir. **Zip'i açma.**
+1. [cv-uyum-skill.zip](https://github.com/MuhammedPekdemir/cv-uyum/releases/latest/download/cv-uyum-skill.zip) dosyasını indir. **Zip'i açma.**
 2. Claude'da kenar çubuğundan **Plugins** bölümünü aç, **Add → Upload plugin** seç ve zip'i yükle.
    Kenar çubuğunda **Customize** görüyorsan: **Customize → Skills → + → Create skill → Upload a skill**.
 3. Kod çalıştırma ve dosya oluşturma özelliği ayarlarda açık olmalı; PDF'i bu özellik üretir.

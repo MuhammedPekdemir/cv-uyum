@@ -128,24 +128,27 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] **Birden fazla CV:** ana CV'den ilana özel kopya oluşturma; ana CV bozulmaz
 
 ### Aşama 2 — Uyarılar
-- [ ] Eksik iletişim, tutarsız tarih, klişe ifade, T.C. kimlik no, sayfa taşması
+- [x] Eksik iletişim, klişe ifade, T.C. kimlik no, sayfa taşması
+- [x] Ana CV'de olmayan beceri, sayı, iş, sertifika ve dil seviyesi; yanlış işe bağlanan araç
+- [ ] Tutarsız tarih (skill'de var, sayfada yok)
 
 ### Aşama 3 — Yapay zekâ köprüsü (isteğe bağlı)
-- [ ] Eski CV'den formu doldurma: kullanıcı kendi yapay zekâsından gelen cevabı yapıştırır
-- [ ] İlana göre düzenleme: kısaltılmış talimat + CV + ilan kopyalanır, iletişim bilgileri eklenmez
+- [x] Eski CV'den formu doldurma: kullanıcı kendi yapay zekâsından gelen cevabı yapıştırır
+- [x] İlana göre düzenleme: kısaltılmış talimat + CV + ilan kopyalanır, iletişim bilgileri eklenmez
 - [ ] Eski ve yeni metin yan yana gösterilir, her değişikliği kullanıcı onaylar
-- [ ] Bozuk cevap mevcut CV'yi değiştirmez
-- [ ] Kopyalamadan önce verinin seçilen yapay zekâya gideceği söylenir
+- [x] Uyum puanını sayfa hesaplar
+- [x] Bozuk ya da yarım cevap mevcut CV'yi değiştirmez
+- [x] Kopyalamadan önce verinin seçilen yapay zekâya gideceği söylenir
 
 ### Aşama 4 — Test
-- [ ] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
-- [ ] Chrome, Edge, Firefox ve telefon; internet kapalıyken açılış
-- [ ] Köprü için ChatGPT ve Gemini denemesi
+- [x] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
+- [ ] Edge, Firefox ve gerçek telefon (Chrome ve telefon boyutu denendi); internet kapalıyken açılış
+- [ ] Köprü için ChatGPT ve Gemini denemesi (yalnızca Claude ile denendi)
 
 ### Aşama 5 — Yayın
-- [ ] GitHub Pages linki, indirilebilir dosya, README'de "Hemen kullan"
+- [x] GitHub Pages linki, indirilebilir dosya, README'de "Hemen kullan"
 
-**Kapsam dışı:** üyelik, sunucu, site içi yapay zekâ, Word çıktısı, PDF'ten CV okuma, yapay zekâsız uyum puanı.
+**Kapsam dışı:** üyelik, sunucu, site içi yapay zekâ, Word çıktısı, PDF'ten CV okuma.
 
 ---
 
@@ -159,9 +162,9 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] İngilizce CV
 - [x] Kariyer sitesi formları için düz metin
 - [x] Otomatik testler (`python skill/test_cv.py`)
-- [ ] Skill'i bilmeyen yeni bir sohbette deneme
+- [x] Skill'i bilmeyen ajanlarla körleme deneme (2 kurgusal kişi)
 - [ ] claude.ai üzerinde PDF denemesi
-- [ ] ChatGPT ve Gemini sürümü
+- [x] ChatGPT ve Gemini için sayfa ve kısa talimat
 
 ---
 

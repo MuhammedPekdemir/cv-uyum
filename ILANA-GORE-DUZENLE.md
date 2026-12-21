@@ -89,8 +89,8 @@ Kurallar:
 - Bir **teknik/alan** kavramı ilanda **2 veya daha fazla kez** geçiyorsa ya da pozisyon adında yer alıyorsa **öncelikli** olarak işaretle (⭐). Yumuşak beceriler (analitik düşünme, iletişim vb.) ⭐ olamaz.
 - Kıdem: istenen deneyim 0–1 yıl ya da staj → **Junior/Staj**, 2–4 yıl → **Orta**, 5+ yıl veya liderlik → **Kıdemli**.
 - Her gereksinimi **üç sınıftan birine** koy (puanlama buna göre değişir):
-  - **Koşul (K):** Başvuru şartı, beceri değil: sınıf/mezuniyet durumu, haftalık çalışma günü, konum/ofis günü, ehliyet, askerlik, çalışma izni, yasal belge.
-  - **Teknik/Alan (Z veya T):** Araç, teknoloji, yöntem, alan bilgisi, dil, deneyim süresi, bölüm.
+  - **Koşul (K):** Başvuru şartı, beceri değil: sınıf/mezuniyet durumu, haftalık çalışma günü, vardiya, seyahat, konum/ofis günü, ehliyet, askerlik, çalışma izni, yasal belge.
+  - **Teknik/Alan (Z veya T):** Araç, teknoloji, yöntem, alan bilgisi, dil, deneyim süresi, bölüm, **ekip/bütçe/proje yönetimi** (yumuşak beceri değildir).
   - **Yumuşak beceri (Y):** Analitik düşünme, iletişim, takım çalışması, öğrenmeye isteklilik vb.
 - Pozisyon adındaki kavram yalnızca onu **adıyla anan** gereksinimi ⭐ yapar ("React Geliştirici" → React satırı). Genel alan adları ("Frontend", "Veri") hiçbir satırı tek başına ⭐ yapmaz.
 - "X bölümü mezunu" iki satırdır: mezuniyet **Koşul**, bölüm **Teknik/Alan**.
@@ -119,11 +119,11 @@ Her gereksinim için CV'de (ve kullanıcının sohbette verdiği bilgilerde) **k
 | **0** | Yok |
 
 - **"Benzer" (0,4)** yalnızca **aynı işi gören alternatif** içindir: Vue ↔ React, MySQL ↔ PostgreSQL, Power BI ↔ Tableau. Bilinen şeyin **üstüne kurulan** araç benzer sayılmaz: JavaScript bilen için TypeScript 0,2; React bilen için Next.js 0,2. Temeli de bilinmiyorsa 0 (React bilmeyen için Next.js 0).
-- **Süre gereksinimi:** güç = gerçek süre ÷ istenen süre (en fazla 1,0). Süreyi **tarihlerden** hesapla; staj ve yarı zamanlıyı yarım say. Çelişki varsa raporla.
+- **Süre gereksinimi:** güç = gerçek süre ÷ istenen süre (en fazla 1,0). Süreyi **tarihlerden** hesapla; staj ve yarı zamanlıyı yarım say. İstenen alanın kendisi değil **yakını** olan işin süresi de yarım sayılır (depo/lojistik istenirken kuryelik); ilgisiz iş sayılmaz. Çelişki varsa raporla.
 - **Dil gereksinimi:** her zaman seviye karşılaştırmasıyla puanlanır, kanıt cetveli kullanılmaz: istenen seviyede ya da üstünde 1,0; bir alt seviye 0,6; daha alt 0,2. CV'de tek bir seviye yazıyorsa kanıt **net** sayılır.
   - İlandaki dil ifadesi CEFR karşılığına çevrilir: "temel" = A2, "orta" = B1, "iyi" = B2, "çok iyi / güçlü / ileri" = C1, "akıcı / ana dil düzeyi" = C2. İlan doğrudan seviye veya sınav puanı yazıyorsa o geçerlidir.
   - Kişinin seviyesi aralıksa ("B1–B2") **alt sınırı** al, kanıtı tahmini say ve seviyesini sor.
-- **"İleri / uzman düzey" beceri:** aynı üç kademe kullanılır. "İyi", "hâkim" gibi ifadelerde normal kanıt cetveli geçerlidir.
+- **"İleri / uzman düzey" beceri:** dildeki üç kademe kullanılır: istenen düzeyde 1,0; bir alt düzey 0,6; daha altı 0,2. "İyi", "hâkim" gibi ifadelerde normal kanıt cetveli geçerlidir.
 - **Birleşik gereksinim** ("Excel ve PowerPoint"): her parçaya ayrı güç ver, ortalamasını al. "Veya" ile bağlıysa en yüksek olanı al. Gereksinim tabloda yine tek satırdır.
 - **Eğitim:** istenen bölüm 1,0; ilgili bölüm 0,6; farklı bölüm 0,2 (ilan "veya ilgili bölümler" diyorsa ilgili bölüm 1,0).
 - **Koşullar (K)** güç almaz; ✅ karşılıyor / ❓ bilinmiyor / ❌ karşılamıyor olarak işaretlenir. Sınıfı ve mezuniyeti eğitim tarihlerinden **bugünün tarihine göre** hesapla (örn. Eyl 2024 başlangıç, Ara 2026 → 3. sınıf).

@@ -8,7 +8,7 @@ CV Uyum'a katkı için kod bilmen şart değil. En çok ihtiyaç duyulan şey, p
 2. `ornekler/testler/` içindeki hazır CV ve ilanlardan birini seç. Gerçek CV'ni kullanırsan **sonucu paylaşma** ya da bütün kişisel bilgileri değiştir.
 3. Bir [issue](../../issues) aç ve şunları yaz:
    - Yapay zekâ ve model adı
-   - Kullandığın talimat (`TALIMAT.md` / `ILANA-GORE-DUZENLE.md`), şablon, CV ve ilan
+   - Kullandığın yol (sayfa / skill / `TALIMAT.md`), şablon, CV ve ilan
    - Ne bekliyordun, ne oldu (sorunlu cümleyi alıntıla)
 
 Özellikle şunlara bak: uydurulmuş bilgi, büyütülmüş rol, yanlış hesaplanmış skor, çıktıda kalan `{{…}}` işaretleri.
@@ -30,6 +30,8 @@ CV Uyum'a katkı için kod bilmen şart değil. En çok ihtiyaç duyulan şey, p
 - Önce sorunu gösteren bir örnek bul: hangi girdi, hangi hatalı çıktı.
 - Kuralı kısa yaz, mümkünse bir ✗ / ✓ örneği ekle.
 - `TALIMAT.md` ile `ILANA-GORE-DUZENLE.md` birbiriyle çelişmemeli. Birini değiştirince diğerine de bak.
+- `CHATGPT-GEMINI.md` aynı kuralların kısa halidir; ona da yansıt. Sonra `python web/derle.py` ve `python skill/derle.py` çalıştır.
+- `python skill/test_cv.py` ve `node web/test.mjs` geçmeli.
 - Değişiklikten sonra en az bir testi yeniden çalıştır, sonucu [`ornekler/testler/SONUCLAR.md`](ornekler/testler/SONUCLAR.md) dosyasına ekle.
 - **Dürüstlük kurallarını gevşeten** değişiklikler kabul edilmez.
 
