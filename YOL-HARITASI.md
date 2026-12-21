@@ -145,6 +145,12 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] Güncellemede eski halin saklanması ve değişenlerin gösterilmesi
 - [x] Ön yazı ve mülakat mesajı, başvuru durumu
 
+### Aşama 3c — Yeni tasarım (v1.4)
+- [x] Her seçeneğe ayrı renk, tek seferde tek adım, simgeli seçenek kartları
+- [x] Akışta CV'nin küçük resmi, "Yapıştır" düğmesi, sürükle bırak, ilanda geçen beceriler
+- [x] Sonuçta "Bende var" ile eksiği ekleyip yeniden uyarlama
+- [x] Açık tema varsayılan, koyu tema düğmesi
+
 ### Aşama 4 — Test
 - [x] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
 - [ ] Edge, Firefox ve gerçek telefon (Chrome ve telefon boyutu denendi); internet kapalıyken açılış

@@ -77,4 +77,4 @@ Sonra **tek bir JSON kod bloğu** ver. Kod bloğunun içinde yorum, "…" ya da 
 
 - `sablon`: `klasik` (emin değilsen bu), `modern`, `minimal`, `yaratici`, `profesyonel`, `zarif`. Yeni mezunda `egitimOnce` `true` olur. `kidemli`, ilan 5+ yıl ya da yöneticilik istiyorsa `true`. İlan yoksa `ilan` alanını yazma.
 
-En sona şunu yaz: "Kod bloğunu kopyala, CV Uyum sayfasında **Gelen cevabı buraya yapıştır** kutusuna yapıştır. Göndermeden önce her cümleyi oku."
+En sona şunu yaz: "Kod bloğunu kopyala, CV Uyum sayfasına dön, **Cevabı yapıştır** düğmesine bas. Göndermeden önce her cümleyi oku."

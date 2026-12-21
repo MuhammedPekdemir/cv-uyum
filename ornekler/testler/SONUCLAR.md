@@ -156,3 +156,7 @@ Gerçek Gemini (Antigravity CLI), iki kurgusal kişi, birer deneme; cevaplar say
 | Sıfırdan + depo ilanı | %70, uydurma görülmedi, telefon mesaja girmedi | Bir dolgu madde yazmıştı |
 
 Düzeltmelerden sonra yeniden denenmedi. "CV'mi değiştir" akışı gerçek modelle denenmedi. Yeni akışlar ChatGPT ile denenmedi.
+
+## v1.4: "CV'mi değiştir" akışı — 22 Aralık 2026
+
+Gerçek Gemini (Antigravity CLI), kurgusal kişi, bir deneme: yazım güçlendirme, yazım hatası düzeltme, özeti yeniden yazma. Özetteki hatalar düzeldi, işler, tarihler ve sayılar aynı kaldı, sayfa uydurma uyarısı vermedi. Cevabın sonundaki eski düğme adı sonradan düzeltildi. Yeni akışlar ChatGPT ile denenmedi.

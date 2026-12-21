@@ -29,13 +29,15 @@
 
 ### Sonra üç adım
 
-1. İstenen bilgiyi ekle. CV'n Word ya da metin dosyasıysa sayfa okur.
+![İlana uyarla: solda CV'n, sağda ilan](web/ilana-uyarla.png)
+
+1. İstenen bilgiyi ekle, **Devam et**'e bas. CV dosyanı sürükleyip bırakabilirsin; Word ve metin dosyasını sayfa okur.
 2. **ChatGPT**, **Gemini** ya da **Claude** düğmesine bas: mesaj kopyalanır, site açılır. Sohbete yapıştır.
-3. Gelen cevabı sayfaya yapıştır; CV'n kendiliğinden dolar. Uyarıları (ilan varsa puanı da) gör, tasarımı seç, **PDF olarak kaydet**.
+3. Gelen cevabı kopyala, sayfada **Cevabı yapıştır**'a bas; CV'n kendiliğinden dolar. Uyarıları (ilan varsa puanı da) gör, tasarımı seç, **PDF olarak kaydet**.
 
 ![Sonuç bölümü: uyum puanı, eksikler ve CV önizlemesi](web/ekran.png)
 
-Eski CV'n PDF ise onu 2. adımda sohbete ekle.
+Eski CV'n PDF ise seç; sayfa onu 2. adımda sohbete eklemeni hatırlatır.
 
 Sonraki ilanda bilgilerini tekrar girmezsin: CV'n sayfada kayıtlıysa **İlana uyarla**'yı seçip yalnızca yeni ilanı yapıştır. CV'ni güncellediğinde eski hali de "(önceki)" adıyla durur.
 
@@ -45,7 +47,7 @@ Sonraki ilanda bilgilerini tekrar girmezsin: CV'n sayfada kayıtlıysa **İlana 
 
 - **PDF CV:** 6 tasarım, Türkçe ya da İngilizce
 - **Uyum puanı ve karar:** Başvur, önce eksik kapat ya da önerilmez
-- **Eksiklerin:** İlanda istenip sende olmayanlar ve kapatırsan puanına katkısı. CV'ye eklenmez, sana söylenir
+- **Eksiklerin:** İlanda istenip sende olmayanlar ve kapatırsan puanına katkısı. CV'ye eklenmez, sana söylenir. Gerçekten varsa **Bende var** ile ekleyip yeniden uyarlarsın
 - **Ön yazı ve mülakat hazırlığı:** Yapay zekâna yapıştıracağın hazır mesajlar
 - **Başvuru takibi:** Başvurdum, görüşme, kabul, ret
 - **İlan karşılaştırması:** Birden fazla ilana uydurduysan puanları yan yana
@@ -71,7 +73,7 @@ Uyum puanı bir tahmindir, şirketin puanı değildir. CV'yi göndermeden önce 
 - Sayfadaki CV'n mesaja eklenirken adın, telefonun, e-postan, bağlantıların ve fotoğrafın çıkarılır.
 - Kutuya kendin yazdığın metinden T.C. kimlik no, cep telefonu ve e-posta çıkarılır; adın gibi diğer bilgiler kalır.
 - Yapay zekâya yapıştırdığın her şey (eski CV dosyan dahil) o hizmete gider ve onun gizlilik kuralları geçerlidir.
-- "Bu cihazda hatırla"yı açarsan bilgilerin yalnızca o tarayıcıda saklanır. Ortak bilgisayarda açma.
+- "Bu cihazda hatırla"yı açarsan bilgilerin yalnızca o tarayıcıda saklanır. Ortak bilgisayarda açma. Bunun dışında yalnızca açık/koyu tema seçimin saklanır.
 
 ## Sık sorulanlar
 
