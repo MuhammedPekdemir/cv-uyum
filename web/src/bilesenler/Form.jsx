@@ -4,6 +4,8 @@ import { KISI, LISTELER, bosKayit, doluKayit } from "../veri.js";
 import { alanBul, beceriAyir, seviyeAyir, seviyeBirlestir } from "../beceri.js";
 import { fotoKucult } from "../dosya.js";
 import { bildir, bolumeGit, cv, cvYaz } from "../durum.js";
+import { ozetKur, surer } from "../yazi.js";
+import { MaddeOnerisi, TarihSec } from "./IsGirisi.jsx";
 import { Alan, Dugme, Ikon, Kare } from "./Ortak.jsx";
 import { BeceriGirisi } from "./BeceriGirisi.jsx";
 import { DilGirisi } from "./DilGirisi.jsx";
@@ -16,7 +18,7 @@ function Bolum({ ad, baslik, basta, sayi, tamam, children }) {
   const [acik, setAcik] = useState(basta);
   return <details className="kutu" data-bolum={ad} open={acik} onToggle={e => setAcik(e.currentTarget.open)}><summary><Kare ad={SIMGE[ad]} sinif={tamam ? "tamam" : ""} />{baslik}{sayi > 0 && <span className="sayi">({sayi})</span>}<Ikon ad="asagi" sinif="ac" /></summary><div className="ic">{children}</div></details>;
 }
-const Girdi = ({ alan: [ad, etiket, ornek, s = {}], hedef, yaz }) => <Alan etiket={etiket} ornek={ornek} cok={s.cok} type={s.cok ? undefined : s.tip || "text"} autoComplete={s.oto || "off"} list={s.liste} data-alan={ad} deger={hedef[ad]} yaz={v => yaz({ [ad]: v })} />;
+const Girdi = ({ alan: [ad, etiket, ornek, s = {}], hedef, yaz, dil }) => s.tarih ? <TarihSec etiket={etiket} dil={dil} {...s.tarih} data-alan={ad} deger={hedef[ad]} yaz={v => yaz({ [ad]: v })} /> : <Alan etiket={etiket} ornek={ornek} cok={s.cok} type={s.cok ? undefined : s.tip || "text"} autoComplete={s.oto || "off"} list={s.liste} data-alan={ad} deger={hedef[ad]} yaz={v => yaz({ [ad]: v })} />;
 
 // Sıralanabilen, silinip geri alınabilen kayıtlar. icerik(kayit, yaz): kaydın alanları
 function Liste({ l, c, icerik }) {
@@ -27,7 +29,8 @@ function Liste({ l, c, icerik }) {
   const degis = (i, p) => yaz(dizi.map((x, j) => j === i ? { ...x, ...p } : x));
   return <><div ref={kap}>{dizi.map((k, i) => { const ad = `${l.birim} ${i + 1}`; return <div className="kayit" key={i}>
     <div className="kayit-ust"><b>{ad}</b>{i > 0 && <Dugme aria-label={`${ad}: yukarı taşı`} onClick={() => tasi(i, -1)}>Yukarı</Dugme>}{i < dizi.length - 1 && <Dugme aria-label={`${ad}: aşağı taşı`} onClick={() => tasi(i, 1)}>Aşağı</Dugme>}<Dugme aria-label={`${ad}: sil`} onClick={() => sil(i)}>Sil</Dugme></div>
-    {icerik ? icerik(k, p => degis(i, p)) : <div className="alanlar">{l.alanlar.map(a => <Girdi key={a[0]} alan={a} hedef={k} yaz={p => degis(i, p)} />)}</div>}
+    {icerik ? icerik(k, p => degis(i, p)) : <div className="alanlar">{l.alanlar.map(a => <Girdi key={a[0]} alan={a} hedef={k} dil={c.dil} yaz={p => degis(i, p)} />)}</div>}
+    {l.ad === "deneyim" && c.dil !== "en" && <MaddeOnerisi pozisyon={k.pozisyon} suren={surer(k.bit)} deger={k.maddeler} yaz={maddeler => degis(i, { maddeler })} />}
   </div>; })}</div><Dugme onClick={() => { yaz([...dizi, bosKayit(l)]); setOdak({ i: dizi.length }); }}>{l.birim} ekle</Dugme></>;
 }
 const ListeBolumu = ({ ad, c, children, basta }) => <Bolum ad={ad} baslik={LISTE[ad].baslik} basta={basta ?? Boolean(LISTE[ad].acik || c[ad].length)} sayi={c[ad].length} tamam={tamamMi(c, ad)}>{children || <Liste l={LISTE[ad]} c={c} />}</Bolum>;
@@ -56,7 +59,7 @@ export const Form = memo(function Form({ c }) {
   const yaz = p => cvYaz(p, c.id);
   return <><Ilerleme c={c} /><div id="alanlar">
     <Bolum ad="kisi" baslik="Kişisel bilgiler" basta tamam={tamamMi(c, "kisi")}><div className="alanlar">{KISI.map(a => <Girdi key={a[0]} alan={a} hedef={c.kisi} yaz={p => yaz({ kisi: { ...cv().kisi, ...p } })} />)}</div><Foto c={c} /><p className="not">T.C. kimlik no, doğum tarihi ve açık adres CV'de gerekmez.</p></Bolum>
-    <Bolum ad="ozet" baslik="Özet" basta tamam={tamamMi(c, "ozet")}><Girdi alan={["ozet", "Seni 2–4 cümlede anlatan kısa yazı", "Ör. 4 yıllık mağaza satış deneyimine sahip. Son iki yılda 3 kişilik ekibi yönetti.", { cok: true }]} hedef={c} yaz={yaz} /></Bolum>
+    <Bolum ad="ozet" baslik="Özet" basta tamam={tamamMi(c, "ozet")}><Girdi alan={["ozet", "Seni 2–4 cümlede anlatan kısa yazı", "Ör. 4 yıllık mağaza satış deneyimine sahip. Son iki yılda 3 kişilik ekibi yönetti.", { cok: true }]} hedef={c} yaz={yaz} />{!c.ozet.trim() && ozetKur(c) && <div className="cv-dugmeler"><Dugme id="ozet-yaz" className="yapistir" onClick={() => { yaz({ ozet: ozetKur(c) }); bildir("Özet bilgilerinden yazıldı.", "Geri al", () => cvYaz({ ozet: "" }, c.id)); }}><Ikon ad="yazi" />Bilgilerimden özet yaz</Dugme></div>}</Bolum>
     <ListeBolumu ad="deneyim" c={c} /><ListeBolumu ad="egitim" c={c} />
     <ListeBolumu ad="yetenekler" c={c}><Yetenekler c={c} /></ListeBolumu>
     <ListeBolumu ad="diller" c={c} basta><DilGirisi deger={c.diller.map(k => ({ dil: k.dil, ...seviyeAyir(k.seviye) }))} yaz={l => yaz({ diller: l.map(k => ({ dil: k.dil, seviye: seviyeBirlestir(k) })) })} /></ListeBolumu>

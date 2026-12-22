@@ -7,6 +7,8 @@ import { beceriEkle, yazidaGecen } from "../beceri.js";
 import { AMACLAR, BELGELER, DURUM_SECENEK, DUZEYLER, EHLIYETLER, EKLER, IS_ALANLARI, ISTEKLER, cevapOku, ilanBecerileri, kullanilir, meslekIpucu, yeniIs } from "../mesaj.js";
 import { adimGit, aktar, bildir, bolumeGit, cv, cvSec, cvYaz, dosyaAl, ekKartEkle, elleBasla, girisYaz, git, mesajKopyala, oku, panodan, yaz } from "../durum.js";
 import { Alan, Cipler, Dugme, Ikon, Kare, Kart, Kilit, Resim, Secenek } from "./Ortak.jsx";
+import { surer } from "../yazi.js";
+import { MaddeOnerisi, TarihSec } from "./IsGirisi.jsx";
 import { BeceriGirisi, YazEkle, YerSor } from "./BeceriGirisi.jsx";
 import { DilGirisi } from "./DilGirisi.jsx";
 
@@ -63,7 +65,8 @@ function EkKarti({ e, d, c }) {
     <div className="kart-ust"><b>{e.tur}</b><Dugme aria-label={`${e.tur}: kaldır`} onClick={() => girisYaz(g => ({ ekler: g.ekler.filter(x => x.no !== e.no) }))}>Kaldır</Dugme></div>
     {alanlar === "beceri" ? <BeceriGirisi yerSor haric={yazidaGecen(butunMetin(c))} alan={meslekIpucu(d.giris, c)} deger={e.beceri} yaz={beceri => degis({ beceri })} />
       : alanlar === "dil" ? <DilGirisi deger={e.diller} yaz={diller => degis({ diller })} />
-      : <div className="alanlar">{alanlar.map(([ad, ornek, cok]) => <Alan key={ad} etiket={ad} ornek={ornek} cok={cok} deger={e.alan[ad]} yaz={v => degis({ alan: { ...e.alan, [ad]: v } })} />)}</div>}
+      : <div className="alanlar">{alanlar.map(([ad, ornek, cok]) => { const p = { etiket: ad, deger: e.alan[ad], yaz: v => degis({ alan: { ...e.alan, [ad]: v } }) }; return ["Başlangıç", "Bitiş", "Tarih", "Yıl"].includes(ad) ? <TarihSec key={ad} yalnizYil={ad === "Yıl"} {...p} /> : <Alan key={ad} ornek={ornek} cok={cok} {...p} />; })}</div>}
+    {alanlar.some?.(x => x[0] === "Neler yapıyorum") && <MaddeOnerisi suren pozisyon={e.alan.Pozisyon || e.alan["Yeni görevim"]} deger={e.alan["Neler yapıyorum"]} yaz={v => degis({ alan: { ...e.alan, "Neler yapıyorum": v } })} />}
   </div>;
 }
 function EkAlani({ d, c }) {
@@ -82,7 +85,7 @@ function Sorular({ d }) {
     <Kart simge="kisi" baslik="Sen">
       <div className="alanlar">
         <Alan etiket="Ad soyad" ornek="Ör. Elif Yılmaz" autoComplete="name" data-soru="ad_soyad" deger={g.kisi.ad_soyad} yaz={ad_soyad => kisi({ ad_soyad })} />
-        <Alan etiket="Şehir" ornek="Ör. İzmir" data-soru="konum" deger={g.kisi.konum} yaz={konum => kisi({ konum })} />
+        <Alan etiket="Şehir" ornek="Ör. İzmir" list="iller" data-soru="konum" deger={g.kisi.konum} yaz={konum => kisi({ konum })} />
         <Alan etiket="Telefon" type="tel" autoComplete="tel" data-soru="telefon" deger={g.kisi.telefon} yaz={telefon => kisi({ telefon })} />
         <Alan etiket="E-posta" type="email" autoComplete="email" data-soru="eposta" deger={g.kisi.eposta} yaz={eposta => kisi({ eposta })} />
       </div>
@@ -94,13 +97,14 @@ function Sorular({ d }) {
       <div className="alanlar" style={{ marginTop: 14 }}>
         <Alan genis etiket="Okul" ornek="Ör. Örnek Üniversitesi" data-soru="okul" deger={g.okul} yaz={okul => girisYaz({ okul })} />
         <Alan etiket="Bölüm" ornek="Ör. İşletme" data-soru="bolum" deger={g.bolum} yaz={bolum => girisYaz({ bolum })} />
-        <Alan etiket="Mezuniyet yılı" ornek="Ör. 2020" inputMode="numeric" data-soru="yil" deger={g.yil} yaz={yil => girisYaz({ yil })} />
+        <TarihSec yalnizYil ileri={7} etiket="Mezuniyet yılı" data-soru="yil" deger={g.yil} yaz={yil => girisYaz({ yil })} />
       </div>
     </Kart>
     <Kart simge="is" baslik="İş ve staj" kucuk="varsa">
       <div id="is-kartlar">{g.isler.map(i => <div key={i.no} className="giris-karti">
         <div className="kart-ust"><b>{i.pozisyon || "İş"}</b><Dugme aria-label="İş: kaldır" onClick={() => girisYaz({ isler: g.isler.filter(x => x.no !== i.no) })}>Kaldır</Dugme></div>
-        <div className="alanlar">{IS_ALANLARI.map(([ad, ornek, cok, k]) => <Alan key={k} etiket={ad} ornek={ornek} cok={cok} data-anahtar={k} deger={i[k]} yaz={v => is(i.no, { [k]: v })} />)}</div>
+        <div className="alanlar">{IS_ALANLARI.map(([ad, ornek, cok, k]) => k === "bas" || k === "bit" ? <TarihSec key={k} etiket={ad} devam={k === "bit"} data-anahtar={k} deger={i[k]} yaz={v => is(i.no, { [k]: v })} /> : <Alan key={k} etiket={ad} ornek={ornek} cok={cok} data-anahtar={k} deger={i[k]} yaz={v => is(i.no, { [k]: v })} />)}</div>
+        <MaddeOnerisi pozisyon={i.pozisyon} suren={surer(i.bit)} deger={i.maddeler} yaz={maddeler => is(i.no, { maddeler })} />
       </div>)}</div>
       <div className="cv-dugmeler"><Dugme className="yapistir" id="is-ekle" onClick={isEkle}><Ikon ad="arti" />İş ya da staj ekle</Dugme></div>
     </Kart>

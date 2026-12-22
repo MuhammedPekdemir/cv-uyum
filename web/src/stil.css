@@ -327,3 +327,7 @@ button:disabled { opacity: .45; cursor: default; }
 .dil-belge { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--soluk); } .dil-belge input { flex: 1; min-width: 0; max-width: 240px; color: var(--yazi); min-height: 38px; padding: 6px 10px; }
 details.ek .ic { display: grid; gap: 16px; }
 @media (max-width: 460px) { .seviyeler { grid-template-columns: 1fr 1fr; } .seviyeler button:not(.duz) { padding: 8px 10px; } .dil-belge { flex-wrap: wrap; } .dil-belge input { flex-basis: 100%; max-width: none; } }
+
+/* Tarih seçimi ve hazır cümleler */
+.tarih-ic { display: flex; gap: 8px; } .tarih-ic select { flex: 1 1 0; min-width: 0; padding-left: 10px; } .tarih-ic select:disabled { opacity: .5; } .tarih .cipler { margin-top: 8px; } .tarih .cipler button { min-height: 36px; padding: 4px 13px; font-size: 14.5px; } .tarih .cipler .ikon { width: 15px; height: 15px; }
+.madde-oneri .oneri-ust { margin-top: 12px; flex-wrap: wrap; } .cumle-kur p { font-weight: 600; } .cumle-kur .yapistir { background: var(--r); color: var(--ana-yazi); } .cumle-kur input { max-width: 200px; color: var(--yazi); }

@@ -1,5 +1,6 @@
 // Uydurma kontrolü ve uyum puanı
 import { LISTELER, doluKayit } from "./veri.js";
+import { tersTarih } from "./yazi.js";
 
 export const kucuk = s => s.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/\s+/g, " ");
 export const gecer = (kelime, yazi) => {
@@ -23,6 +24,7 @@ export function kontrol(c, cvler, boy = 0) {
   const r = [], ana = anaCv(c, cvler), butun = butunMetin(c), yazi = anlatim(c), ekle = (agir, y, hedef) => r.push([agir, y, hedef]);
   if (/(^|\D)[1-9]\d{10}(?!\d)/.test(butun)) ekle(true, "T.C. kimlik numarasına benzeyen bir sayı var. Çıkar.", "kisi");
   if (!c.kisi.telefon.trim() && !c.kisi.eposta.trim()) ekle(true, "Telefon ya da e-posta yaz; işveren sana ulaşamaz.", "kisi");
+  for (const [liste, ad] of [["deneyim", "kurum"], ["egitim", "okul"]]) for (const k of c[liste]) if (tersTarih(k)) ekle(true, `${k[ad] || "Bir kayıt"}: bitiş tarihi başlangıçtan önce.`, liste);
   // Tarihlerden hesaplanan deneyim yılı uydurma sayılmaz
   const ilkYil = Math.min(...c.deneyim.map(k => Number(k.bas.match(/\d{4}/)?.[0]) || Infinity)), hesap = new Set([...c.ozet.matchAll(/(\d{1,2})\+?\s*(?:yıl|years?)(?:\s*(?:ve|and)?\s*(\d{1,2})\s*(?:ay|months?))?/gi)].filter(m => Number(m[1]) <= new Date().getFullYear() - ilkYil && Number(m[2] || 0) < 12).flatMap(m => [m[1], m[2]].filter(Boolean))); // "5 yıl 9 ay"
   const sayiYeri = l => l.some(x => sayilar(c.ozet).has(x)) ? "ozet" : l.some(x => sayilar(c.diller.map(k => k.seviye).join()).has(x)) && !l.some(x => sayilar(yazi).has(x)) ? "diller" : "deneyim";

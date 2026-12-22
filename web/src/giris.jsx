@@ -1,3 +1,4 @@
+import * as yaziA from "./yazi.js";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { ANAHTAR, kayitOku, yaz } from "./durum.js";
@@ -14,4 +15,4 @@ let tema = ""; try { tema = localStorage.getItem(ANAHTAR + "-tema"); } catch {}
 yaz({ tema: tema === "koyu" ? "koyu" : "acik", hatirla: kayitOku() });
 const kok = createRoot(document.getElementById("kok"));
 flushSync(() => kok.render(<Uygulama />));
-globalThis.cvUyum = { ...veri, ...puan, ...sablon, ...mesaj, ...beceri, ...dosya, ...durum, flushSync }; // yalnızca web/test.mjs kullanır
+globalThis.cvUyum = { ...veri, ...puan, ...sablon, ...mesaj, ...beceri, ...yaziA, ...dosya, ...durum, flushSync }; // yalnızca web/test.mjs kullanır

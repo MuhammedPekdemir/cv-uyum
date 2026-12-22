@@ -1,4 +1,5 @@
 // Sayfanın ortak durumu ve bütün işlemler. Durum değişmez nesnedir; bileşenler useDurum ile okur.
+import { ozetKur } from "./yazi.js";
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { LISTELER, KISI, DURUMLAR, ORNEK, cvYap, doluCv, doluKayit, ayDuzelt, paketOku } from "./veri.js";
@@ -174,10 +175,10 @@ export function elleBasla() {
       diller: g.diller.filter(x => x.dil.trim()).map(x => ({ dil: x.dil.trim(), seviye: seviyeBirlestir(x).trim() })),
       sertifikalar: g.belge.map(b => { const m = b.match(/^(.*?)[\s,(]*\b((?:19|20)\d{2})\)?$/); return m && m[1] ? { sertifika: m[1], tarih: m[2] } : { sertifika: b }; }),
       diger: [{ etiket: g.ehliyet.length ? "Ehliyet" : "", deger: g.ehliyet.length ? g.ehliyet.join(", ") + " sınıfı" : "" }, { etiket: g.diger.trim() && "Ek bilgi", deger: g.diger.trim() }] }));
-    const yeni = { kisi: y.kisi, egitimOnce: y.egitimOnce }; for (const l of LISTELER) yeni[l.ad] = y[l.ad].filter(doluKayit);
+    const yeni = { kisi: y.kisi, egitimOnce: y.egitimOnce, ozet: ozetKur(y) }; for (const l of LISTELER) yeni[l.ad] = y[l.ad].filter(doluKayit);
     cvYaz(yeni); oldu = true;
   }
-  bolumeGit("kisi"); if (oldu) bildir("Yazdıkların forma taşındı.");
+  bolumeGit("kisi"); if (oldu) bildir(cv().ozet ? "Yazdıkların forma taşındı, kısa bir özet de eklendi." : "Yazdıkların forma taşındı.");
 }
 
 // Cevaptaki CV'leri listeye ekler; "Geri al" her şeyi önceki haline döndürür

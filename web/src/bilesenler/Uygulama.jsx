@@ -1,3 +1,4 @@
+import { ILLER } from "../yazi.js";
 import { useEffect, useLayoutEffect } from "react";
 import { cvHtml } from "../sablon.js";
 import { doluCv } from "../veri.js";
@@ -54,5 +55,5 @@ export function Uygulama() {
   const d = useDurum(), koyu = d.tema === "koyu"; usePencere();
   useLayoutEffect(() => { document.body.dataset.sekme = d.ekran; }, [d.ekran]);
   useLayoutEffect(() => { document.documentElement.dataset.tema = d.tema; document.querySelector('meta[name="theme-color"]').content = koyu ? "#1e2942" : "#ffffff"; }, [d.tema, koyu]);
-  return <><UstCubuk koyu={koyu} />{d.ekran === "ana" && <AnaEkran d={d} />}{d.ekran === "hazirla" && <Akis d={d} />}<Calisma d={d} /><Bildirim b={d.bildirim} /><datalist id="bitisler"><option>Günümüz</option></datalist></>;
+  return <><UstCubuk koyu={koyu} />{d.ekran === "ana" && <AnaEkran d={d} />}{d.ekran === "hazirla" && <Akis d={d} />}<Calisma d={d} /><Bildirim b={d.bildirim} /><datalist id="iller">{ILLER.map(x => <option key={x} value={x} />)}</datalist></>;
 }

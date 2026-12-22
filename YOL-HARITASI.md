@@ -157,6 +157,12 @@ Her şablon tek, bağımsız bir HTML dosyası olur. CSS dosyanın içinde, yazd
 - [x] Dil: istediğin dil, açıklamalı seviyeler, belge puanı
 - [x] İlanda geçip CV'de olmayan beceriler tek dokunuşla eklenir
 
+### Aşama 3e — Yazmak yerine seç (v1.6)
+- [x] Tarihler ay ve yıl listesinden seçilir, "Devam ediyor" düğmesi var
+- [x] 15 meslek alanı için hazır iş cümleleri, isteğe bağlı sayı
+- [x] Yapay zekâsız dolduranlara bilgilerinden özet
+- [x] Bitişi başlangıcından önce olan kayıt için uyarı
+
 ### Aşama 4 — Test
 - [x] 5 örnek CV × 6 şablon, uzun CV, boş bölümler, Türkçe karakterler
 - [ ] Edge, Firefox ve gerçek telefon (Chrome ve telefon boyutu denendi); internet kapalıyken açılış

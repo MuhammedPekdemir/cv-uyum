@@ -37,6 +37,12 @@
 
 ![Sonuç bölümü: uyum puanı, eksikler ve CV önizlemesi](web/ekran.png)
 
+### İş deneyimi
+
+![Tarihi seç, yaptığın işlere dokun](web/is-tarih.png)
+
+Tarihleri listeden seç, süren işte "Devam ediyor"a bas. Pozisyonunu yazınca mesleğine göre hazır cümleler çıkar; gerçekten yaptıklarına dokun, sayısını biliyorsan yaz. Yapay zekâsız dolduruyorsan kısa özeti de sayfa senin bilgilerinden yazar.
+
 ### Beceri ve diller
 
 ![Becerini yaz ya da öneriden seç, nerede öğrendiğini işaretle](web/beceri-dil.png)

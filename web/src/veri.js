@@ -7,17 +7,17 @@ export const KISI = [
   ["unvan", "Unvan veya alan", "Ör. Satış Temsilcisi"],
   ["telefon", "Telefon", "", { oto: "tel", tip: "tel" }],
   ["eposta", "E-posta", "", { oto: "email", tip: "email" }],
-  ["konum", "Şehir", "Ör. İzmir"],
+  ["konum", "Şehir", "Ör. İzmir", { liste: "iller" }],
 ];
-export const TARIH = [["bas", "Başlangıç", "Ör. Mar 2021"], ["bit", "Bitiş", "Ör. Ağu 2023 veya Günümüz", { liste: "bitisler" }]];
+export const TARIH = [["bas", "Başlangıç", "", { tarih: {} }], ["bit", "Bitiş", "", { tarih: { devam: true } }]];
 export const MADDE = ["maddeler", "Neler yaptın? (her satıra bir madde)", "Ör. 3 kişilik ekiple mağazanın stok takibini yönettim.", { cok: true }];
 export const LISTELER = [
-  { ad: "deneyim", baslik: "İş deneyimi ve staj", birim: "Deneyim", acik: true, alanlar: [["pozisyon", "Pozisyon"], ["kurum", "Şirket veya kurum"], ["yer", "Şehir"], ...TARIH, MADDE] },
-  { ad: "egitim", baslik: "Eğitim", birim: "Eğitim", acik: true, alanlar: [["bolum", "Bölüm", "Ör. İşletme (Lisans)"], ["okul", "Okul"], ...TARIH, ["egitim_detay", "Ek bilgi", "Ör. GNO: 3.12"]] },
-  { ad: "projeler", baslik: "Projeler", birim: "Proje", alanlar: [["proje_adi", "Proje adı"], ["tarih", "Tarih", "Ör. 2024"], ["proje_detay", "Kısa bilgi", "Ör. Excel · 3 kişilik ekip"], MADDE] },
+  { ad: "deneyim", baslik: "İş deneyimi ve staj", birim: "Deneyim", acik: true, alanlar: [["pozisyon", "Pozisyon"], ["kurum", "Şirket veya kurum"], ...TARIH, ["yer", "Şehir", "Ör. İzmir", { liste: "iller" }], MADDE] },
+  { ad: "egitim", baslik: "Eğitim", birim: "Eğitim", acik: true, alanlar: [["bolum", "Bölüm", "Ör. İşletme (Lisans)"], ["okul", "Okul"], TARIH[0], ["bit", "Bitiş", "", { tarih: { devam: true, ileri: 7 } }], ["egitim_detay", "Ek bilgi", "Ör. GNO: 3.12"]] },
+  { ad: "projeler", baslik: "Projeler", birim: "Proje", alanlar: [["proje_adi", "Proje adı"], ["tarih", "Tarih", "", { tarih: {} }], ["proje_detay", "Kısa bilgi", "Ör. Excel · 3 kişilik ekip"], MADDE] },
   { ad: "yetenekler", baslik: "Yetenekler", birim: "Yetenek grubu", acik: true, alanlar: [["grup", "Grup", "Ör. Ofis programları"], ["yetenekler", "Yetenekler (virgülle ayır)", "Ör. Excel, Word"]] },
   { ad: "diller", baslik: "Diller", birim: "Dil", alanlar: [["dil", "Dil", "Ör. İngilizce"], ["seviye", "Seviye", "Ör. Orta (B1)", { liste: "seviyeler" }]] },
-  { ad: "sertifikalar", baslik: "Sertifikalar", birim: "Sertifika", alanlar: [["sertifika", "Sertifika"], ["veren", "Veren kurum"], ["tarih", "Tarih", "Ör. May 2023"]] },
+  { ad: "sertifikalar", baslik: "Sertifikalar", birim: "Sertifika", alanlar: [["sertifika", "Sertifika"], ["veren", "Veren kurum"], ["tarih", "Tarih", "", { tarih: {} }]] },
   { ad: "baglantilar", baslik: "Bağlantılar", birim: "Bağlantı", alanlar: [["baglanti", "Adres", "Ör. linkedin.com/in/adsoyad"]] },
   { ad: "diger", baslik: "Diğer", birim: "Bilgi", alanlar: [["etiket", "Başlık", "Ör. Ehliyet"], ["deger", "Bilgi", "Ör. B sınıfı"]] },
 ];
